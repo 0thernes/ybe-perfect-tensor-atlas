@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1.
+standard: "1.2.0"
+name: "ybe-perfect-tensor-atlas"
+description: "Yang-Baxter perfect tensors, Artin-Schreier and SL_4(Z) braiding rigidity, and a 6-kernel Lean 4 25,600-theorem Cycle-Set Equational Atlas"
+owner: "Alexander Stephen Donahue (0thernes)"
+year: "2026"
+project_type: research
+stack: [python, rust, c-cpp, zig, node, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: true
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done, note: "README.md with one-line purpose and headline table"}
+  A02: {status: done, note: "shields.io badge ribbon in README.md"}
+  A03: {status: done, note: "Clean-clone Quickstart in README.md"}
+  A04: {status: done, note: "Usage examples in README.md and examples/"}
+  A05: {status: done, note: "Embedded publication figures in README.md and docs/media/"}
+  A06: {status: done, note: "Apache-2.0 LICENSE and CC-BY-4.0 LICENSE-DOCS"}
+  A07: {status: done, note: "Keep-a-Changelog CHANGELOG.md for 1.0.0"}
+  A08: {status: done, note: "VERSION 1.0.0 synced with CHANGELOG.md, CITATION.cff, pyproject.toml, Cargo.toml"}
+  A09: {status: done, note: "pytest + Hypothesis + Rust cargo test + 6-kernel Lean suite"}
+  A10: {status: done, note: "Informational .github/workflows/ci.yml on push and tags"}
+  A11: {status: done, note: "Tag-triggered release checksum and provenance job in ci.yml"}
+  A12: {status: done, note: ".gitignore covering .venv, .lake, target, binaries, paper/build"}
+  A13: {status: done, note: ".gitattributes and .editorconfig"}
+  A14: {status: done, note: "CONTRIBUTING.md"}
+  A15: {status: done, note: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, note: "SECURITY.md"}
+  A17: {status: done, note: "SUPPORT.md"}
+  A18: {status: done, note: ".github/ISSUE_TEMPLATE/{bug_report,replication_report}.yml (zero PR template per R4)"}
+  A19: {status: done, note: "About metadata documented in CITATION.cff and repo.yaml; set on GitHub upon push"}
+  A20: {status: done, note: "docs/index.md, architecture.md, configuration.md, operations.md, benchmarks.md, threat-model.md"}
+  A21: {status: done, note: "docs/adr/0001 and 0002"}
+  A22: {status: done, note: "CITATION.cff with ORCID 0009-0006-8168-9648"}
+  A23: {status: done, note: "Clean history on main with Alexander Stephen Donahue <0_0@0thernes.art>"}
+  A24: {status: done, note: "No secrets, binaries, or >5MB files committed"}
+  A25: {status: done, note: "Cross-platform matrix (ubuntu-latest, macos-latest, windows-latest) in ci.yml"}
+  A26: {status: done, note: "docs/media/social-preview.png (1280x640)"}
+  A27: {status: done, note: "deploy-pages job publishing site/ and blueprint/web/"}
+  A28: {status: done, note: "pyproject.toml and rust/Cargo.toml"}
+  A29: {status: done, note: "ROADMAP.md"}
+  A30: {status: done, note: ".github/labels.tsv with all 10 finding classes"}
+  A31: {status: done, note: "justfile with one-word commands"}
+  A32: {status: done, note: "AGENTS.md canonical + CLAUDE.md + GEMINI.md + .cursor/rules + llms.txt + llms-full.txt"}
+  A33: {status: done, note: "docs/configuration.md (zero secrets needed)"}
+  A34: {status: n/a, note: "Stateless offline scientific verification repo, not a running service"}
+  A35: {status: done, note: "docs/operations.md documenting git bundle backups and offsite mirrors"}
+  A36: {status: n/a, note: "Not a deployed runtime service; static Pages deployed via GitHub Actions"}
+  A37: {status: done, note: "Lean clean build <15s and C11/ASM microbenchmark parity recorded in docs/benchmarks.md"}
+  A38: {status: done, note: "Semantic HTML5, ARIA labels, high-contrast accessible palette in site/index.html and figures"}
+  A39: {status: done, note: "THIRD_PARTY_NOTICES.md and third_party/moonlab/PROVENANCE.md"}
+  A40: {status: n/a, note: "No runtime AI/LLM API calls or bundled AI models (flag ai=false)"}
+  A41: {status: done, note: "UPGRADING.md"}
+  A42: {status: done, note: "status: active and repostatus badge in README.md"}
+  A43: {status: done, note: "examples/check_universal_sl4.py and examples/query_25600_atlas.py"}
+  A44: {status: done, note: "docs/faq.md and docs/glossary.md"}
+  A45: {status: n/a, note: "Collects and processes zero personal data (flag personal_data=false)"}
+  B01: {status: done, note: "just reproduce target in justfile"}
+  B02: {status: done, note: "requirements-lock.txt, rust/Cargo.lock, lean/lean-toolchain, lean/lake-manifest.json"}
+  B03: {status: done, note: "Deterministic bit-exact FNV-1a-64 digest 0a294da7a02a5110 across engines"}
+  B04: {status: done, note: "CLAIMS.md"}
+  B05: {status: done, note: "Falsifiable claim tests in tests/test_atlas.py"}
+  B06: {status: done, note: "Negative tamper tests in Lean, Moonlab WASM, Rust, and tests/test_atlas.py"}
+  B07: {status: done, note: "test_regression_b07_oeis_a292241_counts guarding fixed C11 row-0 bug"}
+  B08: {status: done, note: "Golden FNV-1a-64 and verbatim axiom snapshot tests"}
+  B09: {status: n/a, note: "No network API or external protocol exposed (flag api=false)"}
+  B10: {status: done, note: "Hypothesis property-based tests in tests/test_atlas.py"}
+  B11: {status: done, note: "5-language differential parity (ASM, C11, C++20, Zig, Safe Rust, Python)"}
+  B12: {status: done, note: "Safe Rust forbid(unsafe_code) reference oracle matching C++20 and Lean"}
+  B13: {status: done, note: "Live mutant-killing checks in tests/test_atlas.py and Lean tamper harness"}
+  B14: {status: done, note: "Metamorphic S_4 relabeling invariance test in tests/test_atlas.py"}
+  B15: {status: done, note: "Fuzz stress target in c/Makefile and randomized property fuzzing in Hypothesis"}
+  B16: {status: done, note: "ASan/UBSan (-fsanitize=address,undefined) target in c/Makefile and ci.yml"}
+  B17: {status: done, note: "cargo clippy -- -D warnings, -Wall -Wextra -Werror, Lean unused/deprecated linters"}
+  B18: {status: done, note: "Lean dependent types, Rust strict typecheck, Zig, C11/C++20 -Wall -Werror"}
+  B19: {status: n/a, note: "Single-threaded deterministic kernels without shared mutable concurrency"}
+  B20: {status: done, note: "All exact algebra in Z/Fin; float64 QGTL & Moonlab verified against analytic targets <1e-9"}
+  B21: {status: n/a, note: "Offline verification software, not a networked service"}
+  B22: {status: done, note: "Lean 4.35.0 zero-Mathlib, zero-Classical.choice formalization verified by 6 kernels"}
+  B23: {status: n/a, note: "Mathematical algebra/circuit verification uses Lean 4 + CaDiCaL SAT rather than TLA+"}
+  B24: {status: done, note: "Safe Rust forbid(unsafe_code) and Lean 4 constructive executable definitions"}
+  B25: {status: n/a, note: "Finite algebraic exhaustive/SAT checks plus Lean 4 theorem proving used instead of Kani/CBMC"}
+  B26: {status: done, note: "docs/benchmarks.md with live measured timings and honest C11 vs ASM caveat"}
+  B27: {status: done, note: "Reproducible JSON benchmark receipts in results/ tracked across releases"}
+  B28: {status: done, note: "10 independent fixed seeds and SWAP/Identity/Tamper controls in Moonlab & Haar MC"}
+  B29: {status: done, note: "Exact Student-t df=9 tests in scripts/run_qgt_and_haar.py"}
+  B30: {status: done, note: "2,000-resample bootstrap 95% CIs and SEs in results/qgt_and_haar_receipt.json"}
+  B31: {status: done, note: "Holm-Bonferroni step-down familywise correction at alpha=0.05"}
+  B32: {status: done, note: "PREREGISTRATION.md registered prior to executing empirical scripts"}
+  B33: {status: n/a, note: "No ML model training or held-out evaluation (flag ml=false)"}
+  B34: {status: n/a, note: "No runtime AI model inference (flag ai=false)"}
+  B35: {status: done, note: "Report-only gitleaks scan in .github/workflows/ci.yml"}
+  B36: {status: done, note: "docs/threat-model.md"}
+  B37: {status: done, note: "MANIFEST.sha256, CHECKSUMS.sha256, and SHA256SUMS in ci.yml"}
+  B38: {status: done, note: "actions/attest-build-provenance@v2 on tagged releases in ci.yml"}
+  B39: {status: done, note: "data/MANIFEST.sha256 and root MANIFEST.sha256"}
+  B40: {status: done, note: "docs/run-log.md and HARDENING_LOG.md"}
+  B41: {status: done, note: "LIMITATIONS.md with explicit real-vs-metaphor section"}
+  B42: {status: done, note: "Explicit What Would Falsify column in CLAIMS.md"}
+  B43: {status: done, note: "REPLICATION.md clean-clone protocol"}
+  B44: {status: done, note: "Dated baseline replication table in REPLICATION.md and issue form"}
+  B45: {status: done, note: "docs/reviews/0001-internal-red-team-review.md and 3-cycle HARDENING_LOG.md"}

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "YbeAtlas.Palomar.prove_t1_universal_dual_unitarity",
+    "YbeAtlas.Palomar.prove_t2a_collision_lower_bound",
+    "YbeAtlas.Palomar.prove_t2b_collision_upper_bound",
+    "YbeAtlas.Palomar.prove_t2c_lyubashenko_iff_max_collision",
+    "YbeAtlas.Palomar.prove_t2d_bilatin_iff_min_collision",
+    "YbeAtlas.Palomar.prove_t3a_bilatin_implies_indecomposable",
+    "YbeAtlas.Palomar.prove_t3b_bilatin_implies_irretractable",
+    "YbeAtlas.Palomar.prove_t3c_rump_bijection_ybe_involutive",
+    "YbeAtlas.Palomar.prove_t3d_no_bilatin_bijection_d2",
+    "YbeAtlas.Palomar.prove_t3e_prod_preserves_bilatin_involutive",
+    "YbeAtlas.Palomar.prove_t4a_char0_involutive_linear_bilatin_impossible",
+    "YbeAtlas.Palomar.prove_t4b_charp_involutive_linear_bilatin_divisibility",
+    "YbeAtlas.Palomar.prove_t4c_artin_schreier_d4_and_d27_certified",
+    "YbeAtlas.Palomar.prove_t5b_universal_sl4_all_n_and_ame36",
+    "YbeAtlas.Palomar.prove_t5c_unipotent_companion_over_z",
+    "YbeAtlas.Palomar.prove_t6_four_tier_entanglement_hierarchy",
+    "YbeAtlas.Palomar.prove_t7_landmark_equational_atlas_bundle",
+    "YbeAtlas.Palomar.prove_t8a_d4_perfect_tensor_14cnot_clifford",
+    "YbeAtlas.Palomar.prove_t8b_d4_six_qubit_braid_verified",
+    "YbeAtlas.Palomar.prove_t8c_involutive_braiding_qgt_algebra"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

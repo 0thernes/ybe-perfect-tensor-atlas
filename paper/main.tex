@@ -1,0 +1,558 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\mpl}{\mathrm{mpl}}
+
+\title[Yang--Baxter Perfect Tensors and the Cycle-Set Equational Atlas]{Yang--Baxter Perfect Tensors, Artin--Schreier and Unimodular Braiding Rigidity, and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 3, 2026}
+\subjclass[2020]{Primary 16T25, 81P45; Secondary 05B15, 08B05, 68V15}
+\keywords{Yang--Baxter equation, cycle sets, 2-unitary matrices, perfect tensors, AME states, Artin--Schreier extensions, unimodular matrices, equational theories, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Set-theoretic solutions $(X, r)$ of the quantum Yang--Baxter equation (YBE) bridge low-dimensional algebra, combinatorial designs, and maximally entangling quantum circuits. We establish an eight-link, machine-checked mathematical and computational framework connecting finite non-degenerate YBE solutions, 2-unitary perfect tensors ($\AME(4,d)$ states), linear braiding rigidity over $\Z$ and $\Z/p\Z$, and universal-algebraic equational logic on Rump's cycle sets.
+
+First, we prove in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}, strictly within \texttt{propext} and \texttt{Quot.sound}) that every finite non-degenerate set-theoretic YBE solution induces a dual-unitary quantum gate (Theorem~T1), and that its quartic partial-transpose collision count $K(r) = \Tr((R^\Gamma (R^\Gamma)^\dagger)^2) \in [d^2, d^4]$ yields exact boundary dichotomies characterizing zero entangling power ($K(r)=d^4 \iff \text{Lyubashenko}$) and 2-unitary perfect tensors ($K(r)=d^2 \iff \text{bi-Latin}$, Theorems~T2a--T2d). Every 2-unitary YBE perfect tensor is rigid: both indecomposable and irretractable ($\mpl=\infty$, Theorems~T3a--T3b).
+
+Second, we resolve linear involutive vs.\ non-involutive 2-unitary YBE realizability. By a five-line Weyl trace obstruction $B^{-1} A^{-1} B = A^{-1} - I_m$, linear involutive 2-unitary YBE solutions are universally impossible in characteristic~$0$ (Theorem~T4a) and require $p \mid m$ in characteristic~$p$, forcing $d = p^m \ge p^p$ (Theorem~T4b), which is achieved by explicit Artin--Schreier realizations over $\F_p[t]/(t^p - t - 1)$ (Theorem~T4c). Dropping involutivity shatters this $p^p$ threshold down to $d = n^2$ for \emph{every} integer $n \ge 1$ via a single discovered universal unimodular matrix $M_{\Z} \in \SL_4(\Z)$ satisfying $(M_{\Z}^2 - I_4)^2 = 0$ (Theorems~T5a--T5b), yielding an explicit classical YBE-certified $\AME(4,36)$ perfect tensor at $n = 6$ together with a pure-unipotent companion $M_{\mathrm{uni}}$ (Theorem~T5c).
+
+Third, we formalize a strict four-tier entanglement hierarchy (Theorem~T6) and construct a 100\%-closed $160 \times 160 = \mathbf{25{,}600}$-theorem Cycle-Set Equational Implication Atlas across 20 landmark classes and 8 syntactically distinct laws per class (Theorem~T7): 6,400 universal positive implications (zero axioms) and 19,200 negative refutations certified by a minimal 14-model finite witness zoo ($d \in \{2,3,4,5,6,9\}$), with zero undecided cells.
+
+Finally, we synthesize the minimal $d=4$ involutive 2-unitary YBE perfect tensor (\texttt{cs\_4\_12}) as an exact 14-CNOT, zero-$X$-gate, zero-ancilla 4-qubit Clifford circuit verified across all 64 six-qubit braid states (Theorems~T8a--T8b), execute it live in unmodified vendored Tsotchke Moonlab WebAssembly on 4, 6, and 8 qubits (certifying $S_2 = 4.000000000000$\,bits across all three balanced $\AME(4,4)$ Choi bipartitions), verify the Fubini--Study Quantum Geometric Tensor and Berry curvature to $2.95 \times 10^{-10}$ (Theorem~T8c), and confirm unbiasedness and strict tier separation in a pre-registered 80,000-state Haar Monte Carlo study. All 87,026 Lean declarations pass six independent typechecker kernels across C++ and Rust, while five native engines (x86-64 Assembly, ISO~C11, ISO~C++20, Zig~0.17.1, and Safe Rust~1.94.1) match bit-for-bit on canonical FNV-1a-64 digest \texttt{0a294da7a02a5110}.
+
+\medskip
+\noindent\textit{Preprint notice.} Not peer reviewed. Code: Apache-2.0; manuscript: CC-BY-4.0. Repository: \url{https://github.com/0thernes/ybe-perfect-tensor-atlas}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Scope Boundaries, and Claims Register}
+\label{sec:intro}
+
+In 1992, Drinfeld~\cite{drinfeld1992} proposed the study of \emph{set-theoretic solutions} $(X, r)$ to the quantum Yang--Baxter equation (YBE),
+\begin{equation}
+  (r \times \id_X)(\id_X \times r)(r \times \id_X)
+  = (\id_X \times r)(r \times \id_X)(\id_X \times r)
+  \quad \text{on } X^3,
+  \label{eq:braid}
+\end{equation}
+a program catalyzed algebraically by Etingof, Schedler, and Soloviev~\cite{ess1999}, Rump's cycle-set bijection and brace theory~\cite{rump2005,rump2007}, Ced\'o, Jespers, and Okni\'nski~\cite{cedok2014}, Vendramin's counterexample to Gateva-Ivanova's conjecture~\cite{vendramin2016}, skew braces~\cite{gv2017}, and large-scale computational enumeration~\cite{amv2022}. Independently, quantum information theory identified \emph{dual-unitary} and \emph{2-unitary} gates~\cite{zzf2000,cgss2005,goyeneche2015,pastawski2015,ral2020} as exact building blocks for holographic error-correcting codes, solvable many-body chaos, and four-party absolutely maximally entangled ($\AME(4,d)$) states, with Gombor and Pozsgay~\cite{gp2022} highlighting dual-unitary gates induced by Yang--Baxter maps and Rather et al.~\cite{rather2022} resolving the quantum 36-officers problem $\AME(4,6)$ despite the classical Euler--Tarry obstruction~\cite{bose1960}.
+
+Despite this deep convergence, five structural questions at the intersection of set-theoretic YBE algebra, perfect-tensor quantum circuits, and mechanized universal algebra remained fragmented or unformalized:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item What exact, integer-valued combinatorial invariant governs the full entangling-power spectrum of finite non-degenerate YBE permutation gates, and how tightly does it force algebraic rigidity (indecomposability and irretractability)?
+  \item Why do linear \emph{involutive} 2-unitary YBE solutions over $\F_p^m$ hit an exponential dimension barrier $d = p^m \ge p^p$ (observed via Weyl algebras in~\cite{bonatto2025}), and can non-involutive linear solutions shatter this barrier across \emph{all} square orders $d = n^2$—including composite orders like $d = 36$?
+  \item Can the landscape of equational identities on Rump's cycle sets be completely charted with 100\% closure (zero undecided pairs) at tens-of-thousands-of-theorems scale in a proof assistant, following the methodology of the Equational Theories Project~\cite{bolan2025}?
+  \item Can the minimal involutive 2-unitary YBE perfect tensor ($d=4$) be synthesized with minimal pure-CNOT Clifford resources, verified inside a live statevector quantum simulator across 4, 6, and 8 qubits (direct $\AME(4,4)$ Choi-state certification), and analyzed via its Fubini--Study Quantum Geometric Tensor~\cite{provost1980}?
+  \item Can the entire mathematical chain be audited without Mathlib, without \texttt{Classical.choice}, across six independent Lean typechecker kernels and five compiled systems languages?
+\end{enumerate}
+
+This paper answers all five questions in a unified eight-link pipeline. To preserve strict epistemic transparency, Table~\ref{tab:claims} registers every quantitative claim alongside its exact verification tier and explicit boundaries. In particular, this paper claims \textbf{0 / 1,900} external community grand-challenge problems retired; every claim below is self-contained and bounded strictly to what its cited machine artifact certifies.
+
+\begin{table}[tbp]
+\centering
+\caption{Epistemic claims register separating Lean~4 six-kernel machine-checked theorems, external exact computations, and pre-registered numerical approximations.}
+\label{tab:claims}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.8cm}ll@{}}
+\toprule
+ID & Claim Summary & Verification Tier & Primary Artifact \\
+\midrule
+C1 & Universal dual-unitarity of all finite non-deg.\ YBE (\texttt{T1}) & Lean 4 (6 kernels) & \texttt{Core.lean} \\
+C2 & Exact quartic collision bounds \& iff dichotomies (\texttt{T2a}--\texttt{T2d}) & Lean 4 (6 kernels) & \texttt{Core.lean} \\
+C3 & Indecomposability, irretractability, Rump bijection, $d=2$ no-go (\texttt{T3a}--\texttt{T3e}) & Lean 4 (6 kernels) & \texttt{Core.lean} \\
+C4 & Char-0 no-go, char-$p$ $p \mid m$ barrier, Artin--Schreier $d=4,27$ (\texttt{T4a}--\texttt{T4c}) & Lean 4 (6 kernels) & \texttt{LinearPerfectTensors.lean} \\
+C5 & Universal $\SL_4(\Z)$ perfect tensor for all $n \ge 1$, incl.\ $\AME(4,36)$ (\texttt{T5a}--\texttt{T5c}) & Lean 4 (6 kernels) & \texttt{LinearPerfectTensors.lean} \\
+C6 & Strict 4-tier quantum-algebraic entanglement hierarchy (\texttt{T6}) & Lean 4 (6 kernels) & \texttt{QuantumBridge.lean} \\
+C7 & Complete $160 \times 160 = 25{,}600$-theorem Cycle-Set Atlas (0 undecided, \texttt{T7}) & Lean 4 (6 kernels) & \texttt{Matrix/Block00..15.lean} \\
+C8 & Exact 14-CNOT synthesis, 6q braid (64 states), analytic QGT (\texttt{T8a}--\texttt{T8c}) & Lean 4 (6 kernels) & \texttt{QuantumBridge.lean} \\
+\midrule
+E1 & Exhaustive OEIS A292241 counts ($1,2,5,23,88$) \& full $K(r)$ spectra & Exact C11 + x64 ASM & \texttt{c/ybe\_engine.c} \\
+E2 & Non-existence of 2-unitary YBE at $d \in \{2,3,5,6\}$ (unreduced CNF) & CaDiCaL SAT + DRAT & \texttt{sat\_nogo\_receipts.json} \\
+E3 & Artin--Schreier $p \in \{2..13\}$ \& 5-language digest \texttt{0a294da7a02a5110} & C11/C++20/Zig/Rust & \texttt{native\_engines\_receipt.json} \\
+\midrule
+N1 & Live Moonlab WASM 4q/6q/8q $\AME(4,4)$ Choi cuts ($S_2 = 4.000000$ bits) & Numerical (WASM) & \texttt{moonlab\_replay\_receipt.json} \\
+N2 & 1D/2D QGTL metric \& Berry curvature (max err $2.95 \times 10^{-10}$) & Numerical (float64) & \texttt{qgt\_and\_haar\_receipt.json} \\
+N3 & Pre-registered 80,000-state Haar MC unbiasedness \& Holm separation & Numerical (MC) & \texttt{qgt\_and\_haar\_receipt.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Universal Dual-Unitarity and Exact Entangling-Power Dichotomy (Links~1--2)}
+\label{sec:dual-entangling}
+
+Let $X$ be a set and $r : X \times X \to X \times X$ a map written in coordinates as $r(x,y) = (\lambda_x(y), \rho_y(x))$. The pair $(X,r)$ is a \emph{non-degenerate set-theoretic solution of the YBE} if $r$ satisfies~\eqref{eq:braid} and every left map $\lambda_x : X \to X$ and right map $\rho_y : X \to X$ is a bijection. It is \emph{involutive} if $r^2 = \id_{X \times X}$, \emph{Lyubashenko} (permutation-type) if $\lambda_x$ is independent of $x$ and $\rho_y$ is independent of $y$, and \emph{bi-Latin} if additionally every column map $x \mapsto \lambda_x(y)$ and row map $y \mapsto \rho_y(x)$ is bijective.
+
+For a finite carrier $X = \mathrm{Fin}\,d$, the permutation operator $R \in U(d^2)$ defined by $R |x,y\rangle = |\lambda_x(y), \rho_y(x)\rangle$ admits two canonical reshufflings~\cite{ral2020}: the \emph{realignment} $R^R_{(a,x),(b,y)} = R_{(a,b),(x,y)}$ and the \emph{partial transpose} $R^\Gamma_{(a,y),(x,b)} = R_{(a,b),(x,y)}$. A unitary $R$ is \emph{dual-unitary} if $R^R (R^R)^\dagger = I_{d^2}$, and \emph{2-unitary} (equivalently, a four-party perfect tensor or $\AME(4,d)$ state under the Choi--Jamio\l{}kowski isomorphism~\cite{goyeneche2015,pastawski2015}) if both $R^R$ and $R^\Gamma$ are unitary.
+
+\begin{theorem}[T1: Universal Dual-Unitarity]
+\label{thm:t1}
+For every $d \in \N$ and every non-degenerate set-theoretic YBE solution $r$ on $\mathrm{Fin}\,d$, the realigned Gram matrix satisfies
+\begin{equation}
+  \big(R^R (R^R)^\dagger\big)_{(a,x),(a',x')}
+  = \big|\{y \in \mathrm{Fin}\,d : \lambda_x(y) = a,\; \lambda_{x'}(y) = a',\; \rho_y(x) = \rho_y(x')\}\big|
+  = \delta_{a,a'}\,\delta_{x,x'}.
+\end{equation}
+Hence every finite non-degenerate set-theoretic YBE solution is dual-unitary, with linear operator entanglement $E(R) = E(S) = 1 - 1/d^2$.
+\end{theorem}
+
+\begin{proof}
+If $(a,x) = (a',x')$, bijectivity of $\lambda_x$ yields a unique $y_0 = \lambda_x^{-1}(a)$ satisfying $\lambda_x(y_0)=a$, and $\rho_{y_0}(x)=\rho_{y_0}(x)$ holds trivially, so the count equals~$1$. Conversely, if some $y$ satisfies all three equalities, bijectivity of $\rho_y$ applied to $\rho_y(x) = \rho_y(x')$ forces $x = x'$, whence $a = \lambda_x(y) = \lambda_{x'}(y) = a'$. Thus the count is~$0$ whenever $(a,x) \neq (a',x')$. (Formalized constructively in \texttt{Core.lean:T1\_universal\_dual\_unitarity}.)
+\end{proof}
+
+Define the \emph{quartic partial-transpose collision invariant}
+\begin{equation}
+\begin{split}
+  K(r) \coloneqq \Tr\!\big((R^\Gamma (R^\Gamma)^\dagger)^2\big)
+  = \big|\big\{(x_1, x_2, y_1, y_2) \in (\mathrm{Fin}\,d)^4 :
+    &\;\lambda_{x_1}(y_1)=\lambda_{x_2}(y_1),\; \lambda_{x_1}(y_2)=\lambda_{x_2}(y_2), \\
+    &\;\rho_{y_1}(x_1)=\rho_{y_2}(x_1),\; \rho_{y_1}(x_2)=\rho_{y_2}(x_2)\big\}\big|.
+\end{split}
+  \label{eq:collisionK}
+\end{equation}
+Since $R$ is dual-unitary by Theorem~\ref{thm:t1}, the Zanardi--Zalka--Faoro entangling power~\cite{zzf2000,cgss2005,ral2020} reduces exactly to a linear function of $K(r)$:
+\begin{equation}
+  e_p(R) = \frac{d^4 - K(r)}{d^2(d+1)^2},
+  \qquad
+  \tilde{e}_p(R) \coloneqq \frac{e_p(R)}{e_p(\mathrm{SWAP}_d)} = \frac{d^4 - K(r)}{d^4 - d^2} \in [0, 1].
+  \label{eq:ep-formula}
+\end{equation}
+
+\begin{theorem}[T2a--T2d: Exact Quartic Collision Envelope and Boundary Dichotomies]
+\label{thm:t2}
+For every finite non-degenerate YBE solution $r$ on $\mathrm{Fin}\,d$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $d^2 \le K(r) \le d^4$ (\texttt{T2a}, \texttt{T2b}).
+  \item $K(r) = d^4 \iff r$ is Lyubashenko $\iff e_p(R) = 0$ (\texttt{T2c}).
+  \item $K(r) = d^2 \iff r$ is bi-Latin $\iff R$ is a 2-unitary perfect tensor with maximal entangling power $e_p(R) = (d-1)/(d+1)$ and $\tilde{e}_p(R) = 1$ (\texttt{T2d}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every diagonal tuple $(x,x,y,y)$ contributes $1$ to~\eqref{eq:collisionK}, yielding $d^2 \le K(r)$, while the total number of quadruples is $d^4$. Equality $K(r) = d^4$ holds iff every quadruple satisfies the collision predicate; setting $y_1 = y_2 = y$ gives $\lambda_{x_1}(y)=\lambda_{x_2}(y)$ and setting $x_1 = x_2 = x$ gives $\rho_{y_1}(x)=\rho_{y_2}(x)$, i.e., $r$ is Lyubashenko (and conversely). Equality $K(r) = d^2$ holds iff \emph{only} diagonal tuples $(x,x,y,y)$ collide: if $\lambda_{x_1}(y) = \lambda_{x_2}(y)$ then $(x_1, x_2, y, y)$ collides so $x_1 = x_2$; if $\rho_{y_1}(x) = \rho_{y_2}(x)$ then $(x, x, y_1, y_2)$ collides so $y_1 = y_2$. Conversely, bi-Latin injectivity forces $x_1 = x_2$ from $\lambda_{x_1}(y_1) = \lambda_{x_2}(y_1)$ and then $y_1 = y_2$ from $\rho_{y_1}(x_1) = \rho_{y_2}(x_1)$. (Formalized in \texttt{Core.lean:T2a}--\texttt{T2d}.)
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Exhaustive enumeration of finite involutive non-degenerate YBE solutions (cycle sets, OEIS~A292241) for $d = 1..5$ verified identically by our ISO~C11, x86-64 Assembly, and Python engines.}
+\label{tab:a292241}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & Total (A292241) & Square-Free & Indec. & Irretr. & Bi-Latin & $\min K(r)$ ($d^2..d^4$) & $\max e_p(R)$ \\
+\midrule
+1 & 1 & 1 & 1 & 0 & 1 & 1 ($1..1$) & $0$ \\
+2 & 2 & 1 & 1 & 0 & 0 & 16 ($4..16$) & $0$ \\
+3 & 5 & 2 & 1 & 0 & 0 & 33 ($9..81$) & $1/3$ \\
+4 & 23 & 5 & 5 & 2 & 2 & 16 ($16..256$) & $3/5$ \\
+5 & 88 & 23 & 6 & 4 & 0 & 89 ($25..625$) & $134/225$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Rigidity, Rump's Bijection, Low-Order No-Go, and Product Closure (Link~3)}
+\label{sec:rigidity}
+
+Recall~\cite{ess1999,rump2005} that a solution $(X,r)$ is \emph{decomposable} if $X$ admits a non-trivial $\lambda$-invariant proper subset $\emptyset \neq Y \subsetneq X$ (i.e., $\lambda_x(Y) \subseteq Y$ for all $x \in X$), and \emph{irretractable} ($\mpl(X,r) = \infty$) if $x \mapsto \lambda_x$ is injective. A \emph{non-degenerate cycle set}~\cite{rump2005} is an algebra $(X, \cdot)$ whose left translations $L_x(y) = x \cdot y$ and squaring map $T(x) = x \cdot x$ are bijections satisfying the cycloid identity $(x \cdot y) \cdot (x \cdot z) = (y \cdot x) \cdot (y \cdot z)$.
+
+\clearpage
+\begin{theorem}[T3a--T3e: Rigidity, Rump Bijection, $d=2$ No-Go, and Closure]
+\label{thm:t3}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{Indecomposability rigidity (\texttt{T3a}):} Every strongly bi-Latin YBE solution on any carrier $X$ is indecomposable.
+  \item \emph{Irretractability rigidity (\texttt{T3b}):} Every bi-Latin YBE solution on any non-empty carrier $X$ is irretractable ($\mpl = \infty$).
+  \item \emph{Rump's bijection (\texttt{T3c}):} For any cycle set $(X,\cdot)$, setting $\lambda_x(y) = L_x^{-1}(y)$ and $\rho_y(x) = \lambda_x(y) \cdot x$ yields an involutive non-degenerate YBE solution.
+  \item \emph{Complete $d=2$ no-go (\texttt{T3d}):} No pair of $2 \times 2$ Latin squares $(\lambda, \rho)$ forms a bijection on $(\mathrm{Fin}\,2)^2$; hence no 2-unitary set-theoretic YBE solution exists at $d=2$ (even non-involutive or nonlinear).
+  \item \emph{Cartesian product closure (\texttt{T3e}):} If $(X_1, r_1)$ and $(X_2, r_2)$ are bi-Latin (respectively, involutive), then so is $(X_1 \times X_2, r_1 \times r_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), if $P$ is a $\lambda$-invariant predicate with $P(y)$ and $\neg P(z)$, choosing $x$ with $\lambda_x(y) = z$ by column surjectivity yields $P(z)$, contradiction. For (b), if $\lambda_{x_1} = \lambda_{x_2}$, evaluating at any $y \in X$ gives $x_1 = x_2$ by column injectivity. For (c), involutivity follows immediately from $L_u^{-1}(u \cdot x) = x$, and the three braid coordinates reduce directly to three applications of the cycloid law (formalized axiom-free in \path{Core.lean}, Theorem~\texttt{T3c}). For (d), any $2 \times 2$ Latin square satisfies $f(0,0)=f(1,1)$, colliding $(0,0)$ and $(1,1)$ under $(\lambda,\rho)$. Part (e) holds coordinatewise.
+\end{proof}
+
+Beyond the Lean-kernel-certified $d=2$ no-go, we encoded the exact \emph{unreduced} (zero symmetry breaking) bi-Latin + braid YBE axioms into DIMACS CNF and ran CaDiCaL with DRAT proof logging (Table~\ref{tab:sat}), establishing that no 2-unitary set-theoretic YBE solution—even non-involutive or nonlinear—exists at orders $d \in \{2, 3, 5, 6\}$, while cleanly recovering a witness at $d = 4$ in 44\,ms.
+
+\begin{table}[tbp]
+\centering
+\caption{Unreduced CaDiCaL SAT + DRAT receipts for general (non-involutive) 2-unitary set-theoretic YBE existence across $d \in \{2,3,4,5,6\}$ (zero symmetry breaking; positive control at $d=4$).}
+\label{tab:sat}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Case Label & $d$ & Vars & Clauses & Time (s) & DRAT Size (B) & Result \\
+\midrule
+\texttt{general\_bilatin\_ybe\_d2} & 2 & 112 & 588 & 0.055 & 428 & \textbf{UNSAT} \\
+\texttt{general\_bilatin\_ybe\_d3} & 3 & 540 & 5,220 & 0.030 & 2,946 & \textbf{UNSAT} \\
+\texttt{involutive\_bilatin\_ybe\_d4} (ctrl) & 4 & 1,664 & 26,608 & 0.044 & 3,406 & \textbf{SAT} \\
+\texttt{general\_bilatin\_ybe\_d5} & 5 & 4,000 & 92,925 & 0.566 & 875,764 & \textbf{UNSAT} \\
+\texttt{general\_bilatin\_ybe\_d6\_euler36} & 6 & 8,208 & 265,068 & 15.784 & 14,220,765 & \textbf{UNSAT} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Trace Obstruction, Artin--Schreier Dichotomy, and Universal \texorpdfstring{$\SL_4(\Z)$}{SL\_4(Z)} Perfect Tensors (Links~4--5)}
+\label{sec:linear-sl4}
+
+Consider linear set-theoretic YBE solutions on a free module $V = R^m$ ($R = \Z$ or $\Z/p\Z$), defined by a $2m \times 2m$ block matrix
+\begin{equation}
+  M = \begin{pmatrix} A & B \\ C & D \end{pmatrix},
+  \qquad \lambda_x(y) = Ax + By, \qquad \rho_y(x) = Cx + Dy.
+  \label{eq:blockM}
+\end{equation}
+Non-degeneracy requires $B, C \in \mathrm{GL}_m(R)$, while the 2-unitary bi-Latin condition additionally requires $A, D \in \mathrm{GL}_m(R)$.
+
+\begin{theorem}[T4a--T4c: Trace Obstruction and Artin--Schreier Dichotomy]
+\label{thm:t4}
+Let $A, B, C, D \in \mathrm{GL}_m(R)$ define a linear \emph{involutive} ($M^2 = I_{2m}$) 2-unitary YBE solution. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{Weyl relation and char-$0$ impossibility (\texttt{T4a}):} From the $(1,2)$ involution block $AB + BD = 0$ and the $(1,2)$ braid block $AB + BAD = BA$, one obtains $D = -B^{-1}AB$, $(I_m - A)(B^{-1}AB) = A$, and hence the discrete Weyl conjugation identity
+  \begin{equation}
+    B^{-1} A^{-1} B = A^{-1} - I_m.
+    \label{eq:weyl}
+  \end{equation}
+  Taking traces over $R = \Z$ yields $\Tr(A^{-1}) = \Tr(A^{-1}) - m$, so $m = 0$: \emph{no finite linear involutive 2-unitary YBE solution exists over $\Z$ (or any field of characteristic~$0$) for any $m \ge 1$}.
+  \item \emph{Characteristic-$p$ divisibility threshold (\texttt{T4b}):} Over $R = \Z/p\Z$, taking traces in~\eqref{eq:weyl} forces $m \equiv 0 \pmod p$, i.e., $p \mid m$. For every prime $p$ and $m \ge 1$, this imposes the exponential dimension barrier $d = p^m \ge p^p$ (recovering and generalizing the Weyl-algebra threshold of~\cite{bonatto2025} via a five-line constructive trace proof).
+  \item \emph{Artin--Schreier sufficiency (\texttt{T4c}):} Over the Artin--Schreier quotient algebra $\mathcal{A}_p = \F_p[t]/(t^p - t - 1)$ of dimension $m = p$ ($d = p^p$), let $U$ be multiplication by $t$ (invertible since $t(t^{p-1}-1)=1$), $A = U^{-1}$, $B$ the Frobenius-shift automorphism $t \mapsto t + 1$ (so $B^{-1} U B = U + I_p$ and $B^{-1} A^{-1} B = A^{-1} - I_p$ after sign convention $t \mapsto t - 1$), $C = B^{-1}(I_p - A^2)$, and $D = -B^{-1} A B$. Then $M$ is a certified linear involutive 2-unitary YBE perfect tensor of order $d = p^p$. This is machine-checked in Lean~4 for $p=2$ ($d=4$) and $p=3$ ($d=27$) and computationally verified in Zig~0.17.1 and Safe Rust~1.94.1 for all primes $p \in \{2,3,5,7,11,13\}$.
+\end{enumerate}
+\end{theorem}
+
+The exponential $p^p$ threshold of Theorem~\ref{thm:t4}(b) raises an immediate frontier question: \emph{is $d \ge p^p$ an intrinsic barrier for all linear 2-unitary YBE perfect tensors, or an artifact of involutivity?} We prove it is purely an artifact of involutivity, shattered to $d = n^2$ for \emph{every} integer $n \ge 1$ simultaneously by a single integer matrix.
+
+\begin{theorem}[T5a--T5b: The Universal Unimodular $\SL_4(\Z)$ Perfect-Tensor Theorem]
+\label{thm:t5}
+Define the $4 \times 4$ integer block matrix $M_{\Z} = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr) \in \SL_4(\Z)$ by
+\begin{equation}
+  A = \begin{pmatrix} -1 & -1 \\ -1 & 0 \end{pmatrix}, \quad
+  B = \begin{pmatrix} -1 & -1 \\ 0 & -1 \end{pmatrix}, \quad
+  C = \begin{pmatrix} -2 & -1 \\ 1 & 0 \end{pmatrix}, \quad
+  D = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}.
+  \label{eq:sl4}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Every $2 \times 2$ block is unimodular over $\Z$: $\det A = -1$ (golden-ratio relation $A^2 + A = I_2$), $\det B = \det C = \det D = +1$ (sixth-root relation $D^2 - D + I_2 = 0$), and $\det M_{\Z} = +1$.
+  \item Over $\Z^2 \times \Z^2$, $M_{\Z}$ satisfies the exact Yang--Baxter braid relation~\eqref{eq:braid} together with the quasi-involutive Jordan identity $(M_{\Z}^2 - I_4)^2 = 0$ (\texttt{T5a}).
+  \item For \textbf{every} integer $n \ge 1$, reducing $M_{\Z} \bmod n$ defines an explicit, constructively bi-Latin, indecomposable, irretractable, non-degenerate 2-unitary YBE perfect tensor of order $d = n^2$ on $(\Z/n\Z)^2$ (\texttt{T5b}).
+  \item At $n = 6$, this yields an explicit classical YBE-certified $\AME(4,36)$ perfect tensor of local dimension $d = 36$ (bypassing Euler's 36-officers obstruction at $d=6$ by lifting to $(\Z/6\Z)^2$), certified indecomposable in Lean~4 (\texttt{T5b\_corollary\_ame4\_36\_indecomposable}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[T5c: Pure-Unipotent Companion over $\Z$]
+\label{thm:t5c}
+The integer matrix $M_{\mathrm{uni}}$ defined by $\lambda_x(y) = (x_2+y_2,\, -x_1+x_2+y_1)$ and $\rho_y(x) = (-x_1+x_2+y_1+y_2,\, x_2-y_1+2y_2)$ satisfies the exact braid YBE over $\Z^2 \times \Z^2$ and is pure unipotent: $(M_{\mathrm{uni}} - I_4)^2 = 0$. Since $\det A = \det B = \det C = 1$ and $\det D = 3$, reducing $M_{\mathrm{uni}} \bmod n$ yields a second distinct linear 2-unitary YBE perfect-tensor family of order $d = n^2$ for every $n$ coprime to~$3$.
+\end{theorem}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_entangling_spectrum.pdf}
+  \caption{(a) Exhaustive normalized entangling-power spectrum $\tilde{e}_p(R)$ across all 118 non-trivial cycle sets of orders $d = 2..5$ (OEIS~A292241), marking our four-tier witnesses. (b) Exponential linear-involutive dimension barrier $d_{\min} = p^p$ (Theorem~\ref{thm:t4}(b)) shattered to $d = n^2$ for all $n \ge 1$ by the universal unimodular $\SL_4(\Z)$ matrix $M_{\Z}$ (Theorem~\ref{thm:t5}), including classical YBE-$\AME(4,36)$ at $n=6$.}
+  \label{fig:spectrum}
+\end{figure}
+
+\FloatBarrier
+
+\section{Strict Four-Tier Quantum-Algebraic Entanglement Hierarchy (Link~6)}
+\label{sec:tiers}
+
+Combining Theorems~\ref{thm:t2}, \ref{thm:t3}, and the exhaustive $d=1..5$ spectrum reveals a strict four-tier stratification separating algebraic retractability from quantum entangling power.
+
+\begin{theorem}[T6: Strict Four-Tier Quantum-Algebraic Hierarchy]
+\label{thm:t6}
+The four classes
+\begin{multline}
+  \text{Tier 1 (Lyubashenko, } e_p=0\text{)}
+  \;\subsetneq\;
+  \text{Tier 2 (Retractable, } 0 < e_p < e_p^{\max}\text{)} \\
+  \;\subsetneq\;
+  \text{Tier 3 (Irretractable, non-bi-Latin)}
+  \;\subsetneq\;
+  \text{Tier 4 (2-Unitary Bi-Latin, } \tilde{e}_p = 1\text{)}
+\end{multline}
+are pairwise strictly separated by explicit finite involutive YBE witnesses verified in Lean~4 (\texttt{QuantumBridge.lean}, Theorem~\texttt{T6}), summarized in Table~\ref{tab:tiers}. In particular, \texttt{cs\_5\_28} ($d=5$) proves that irretractability ($\mpl = \infty$) does \emph{not} suffice for 2-unitarity.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Lean-certified witnesses of the strict four-tier quantum-algebraic entanglement hierarchy (\texttt{T6}).}
+\label{tab:tiers}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllrrrr@{}}
+\toprule
+Tier & Witness & $d$ & Algebraic Class & $\mpl$ & $K(r)$ & $e_p(R)$ & $\tilde{e}_p(R)$ \\
+\midrule
+Tier 1 & \texttt{tier1\_ybe} (\texttt{cs\_2\_1}) & 2 & Lyubashenko & $1$ & $16 = d^4$ & $0$ & $0$ \\
+Tier 2 & \texttt{tier2\_ybe} (\texttt{cs\_3\_1}) & 3 & Retractable entangling & $2$ & $33$ & $1/3$ & $2/3$ \\
+Tier 3 & \texttt{tier3\_ybe} (\texttt{cs\_5\_28}) & 5 & Irretractable, non-bi-Latin & $\infty$ & $89$ & $134/225$ & $67/75$ \\
+Tier 4 & \texttt{tier4\_ybe} (\texttt{cs\_4\_12}) & 4 & Bi-Latin 2-unitary & $\infty$ & $16 = d^2$ & $3/5$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{The Complete \texorpdfstring{$160 \times 160 = 25{,}600$}{160 x 160 = 25,600}-Theorem Cycle-Set Equational Atlas (Link~7)}
+\label{sec:atlas}
+
+Inspired by the Equational Theories Project for magmas~\cite{bolan2025}, we chart the complete universal-algebraic implication graph of equational laws over Rump's non-degenerate cycle sets. Unlike magmas—where no background identities hold—cycle sets satisfy left cancellation, diagonal bijectivity, and the cycloid law $(x \cdot y) \cdot (x \cdot z) = (y \cdot x) \cdot (y \cdot z)$, inducing rich algebraic collapses alongside deep periodic non-implications.
+
+We organize \textbf{160 syntactically distinct cycle-set laws} (\texttt{Law000}--\texttt{Law159}) into \textbf{20 landmark equivalence classes} (\texttt{C00}--\texttt{C19}), with exactly 8 distinct laws per class (Table~\ref{tab:classes}):
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Collapses proven universally over all (finite and infinite) cycle sets:} Commutativity ($x \cdot y = y \cdot x$, \texttt{Law001}) and the Ward law ($(x \cdot y) \cdot (x \cdot z) = y \cdot z$, \texttt{Law003}) collapse to Triviality ($|X| \le 1$, \texttt{C00}). Associativity ($(x \cdot y) \cdot z = x \cdot (y \cdot z)$, \texttt{Law009}) collapses to Swap-Triviality ($x \cdot y = y$, \texttt{C01}). Symmetric Retraction ($(x \cdot y) \cdot z = (y \cdot x) \cdot z$, \texttt{Law017}) collapses to Lyubashenko zero entangling power ($x \cdot y = z \cdot y$, \texttt{C02}). Left Self-Distributivity / Rack ($x \cdot (y \cdot z) = (x \cdot y) \cdot (x \cdot z)$, \texttt{Law033}) is \emph{strictly equivalent} to 2-Reductivity ($(x \cdot y) \cdot z = y \cdot z$, \texttt{C04}). Mediality / Entropicity ($(x \cdot y) \cdot (z \cdot w) = (x \cdot z) \cdot (y \cdot w)$, \texttt{Law041}) is \emph{strictly equivalent} to multipermutation level $\mpl \le 2$ (\texttt{C05}).
+  \item \textbf{Subtle periodic separations discovered via SAT and finite dihedral models:} Left-involutivity ($L_x^2 = \id$, \texttt{C08}) does \emph{not} imply $T^4 = \id$ (\texttt{C14}), refuted by an explicit $d=6$ dihedral-parity cycle set (\texttt{W10}) whose squaring map $T$ has order $6$. Left-order-$3$ ($L_x^3 = \id$, \texttt{C09}) implies neither Abelian permutation group (\texttt{C06}, refuted by $d=6$ SAT witness \texttt{W11}), nor $\mpl \le 2$ (\texttt{C05}, refuted by $d=6$ SAT witness \texttt{W12}), nor $T^6 = \id$ (\texttt{C15}, refuted by a discovered $d=9$ SAT witness \texttt{W13} with $T$-order $9$).
+\end{itemize}
+
+\begin{theorem}[T7: Complete 100\%-Closed 25,600-Theorem Cycle-Set Equational Atlas]
+\label{thm:t7}
+Across all $160 \times 160 = \mathbf{25{,}600}$ ordered pairs $(\texttt{Law}_i, \texttt{Law}_j)$ ($0 \le i, j \le 159$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Exactly $\mathbf{6{,}400}$ pairs are universally valid implications $\forall (X : \mathrm{Type})\;[\mathrm{CycleSet}\;X],\; \texttt{Law}_i(X) \to \texttt{Law}_j(X)$, each proved in Lean~4 across 16 sharded modules (\texttt{Matrix/Block00..Block15.lean}) with \emph{zero axioms}.
+  \item Exactly $\mathbf{19{,}200}$ pairs are refuted by $\neg(\forall X\;[\mathrm{CycleSet}\;X],\; \texttt{Law}_i(X) \to \texttt{Law}_j(X))$, each certified in Lean~4 by an explicit model in our minimal 14-witness zoo \texttt{W00}--\texttt{W13} (Table~\ref{tab:witnesses}) using only \texttt{[propext]}.
+  \item Exactly $\mathbf{0}$ pairs remain undecided. The quotient poset has 20 Tarjan strongly connected components, 32 Hasse cover edges, and canonical FNV-1a-64 digest \texttt{0a294da7a02a5110}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[tbp]
+\centering
+\caption{The 20 landmark cycle-set classes (\texttt{C00}--\texttt{C19}, 8 distinct laws each = 160 laws) and their canonical identities ($T(x) \coloneqq x \cdot x$).}
+\label{tab:classes}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+ID & Class Name & Canonical Identity & ID & Class Name & Canonical Identity \\
+\midrule
+\texttt{C00} & Triviality & $x = y$ & \texttt{C10} & LeftPerP4 & $L_x^4(y) = y$ \\
+\texttt{C01} & SwapTrivial & $x \cdot y = y$ & \texttt{C11} & LeftPerP6 & $L_x^6(y) = y$ \\
+\texttt{C02} & Lyubashenko & $x \cdot y = z \cdot y$ & \texttt{C12} & DiagPerT2 & $T^2(x) = x$ \\
+\texttt{C03} & SquareFree & $x \cdot x = x$ & \texttt{C13} & DiagPerT3 & $T^3(x) = x$ \\
+\texttt{C04} & Reductive2/Rack & $(x \cdot y) \cdot z = y \cdot z$ & \texttt{C14} & DiagPerT4 & $T^4(x) = x$ \\
+\texttt{C05} & MPL2/Medial & $(x \cdot y) \cdot z = (w \cdot y) \cdot z$ & \texttt{C15} & DiagPerT6 & $T^6(x) = x$ \\
+\texttt{C06} & AbelianPermGroup & $x \cdot (y \cdot z) = y \cdot (x \cdot z)$ & \texttt{C16} & LeftSqAbsorb & $L_x^2(y) = L_z^2(y)$ \\
+\texttt{C07} & DiagConstRow & $(x \cdot x) \cdot y = x \cdot y$ & \texttt{C17} & LeftCubeAbsorb & $L_x^3(y) = L_z^3(y)$ \\
+\texttt{C08} & LeftInvP2 & $x \cdot (x \cdot y) = y$ & \texttt{C18} & LeftQuadAbsorb & $L_x^4(y) = L_z^4(y)$ \\
+\texttt{C09} & LeftPerP3 & $L_x^3(y) = y$ & \texttt{C19} & CycloidTautology & $(x \cdot y) \cdot (x \cdot z) = (y \cdot x) \cdot (y \cdot z)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Minimal 14-model kernel-certified finite witness zoo (\texttt{W00}--\texttt{W13}) closing all 300 class-level and 19,200 law-level refutations in Lean~4.}
+\label{tab:witnesses}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrrr>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+ID & Name & Origin & $d$ & $K$ & $e_p$ & Key Role in Atlas Separation \\
+\midrule
+\texttt{W00} & \texttt{cs\_2\_0} & Exh.\ $d=2$ & 2 & 16 & $0$ & Separates \texttt{C01} (Swap) from \texttt{C00} (Triv) \\
+\texttt{W01} & \texttt{cs\_2\_1} & Exh.\ $d=2$ & 2 & 16 & $0$ & Separates \texttt{C02} (Lyub) from \texttt{C01}, \texttt{C03}, \texttt{C09} \\
+\texttt{W02} & \texttt{cs\_3\_1} & Exh.\ $d=3$ & 3 & 33 & $1/3$ & Tier~2; separates \texttt{C03}/\texttt{C04} from Lyubashenko \\
+\texttt{W03} & \texttt{cs\_3\_4} & Exh.\ $d=3$ & 3 & 81 & $0$ & Lyubashenko order-3 shift ($L_x^3 = T^3 = \id$) \\
+\texttt{W04} & \texttt{cs\_4\_12} & Exh.\ $d=4$ & 4 & 16 & $3/5$ & Tier~4 2-unitary perfect tensor ($T^2=\id$, $\mpl=\infty$) \\
+\texttt{W05} & \texttt{cs\_4\_2} & Exh.\ $d=4$ & 4 & 112 & $9/25$ & Square-free Rack (\texttt{C03}/\texttt{C04}) with $L_x^3=\id$ (refutes $\texttt{C03}\to\texttt{C08}$) \\
+\texttt{W06} & \texttt{cs\_4\_20} & Exh.\ $d=4$ & 4 & 64 & $12/25$ & Medial ($\mpl=2$), non-Rack, $T^4 = \id$ separator \\
+\texttt{W07} & \texttt{cs\_4\_21} & Exh.\ $d=4$ & 4 & 256 & $0$ & Lyubashenko order-4 shift ($L_x^4 = T^4 = \id$) \\
+\texttt{W08} & \texttt{cs\_5\_4} & Exh.\ $d=5$ & 5 & 305 & $16/45$ & Square-free Rack (\texttt{C03}/\texttt{C04}) with $L_x^4=\id$ (refutes $\texttt{C03}\to\texttt{C11}$) \\
+\texttt{W09} & \texttt{cs\_5\_49} & Exh.\ $d=5$ & 5 & 113 & $128/225$ & Square-free (\texttt{C03}), $\mpl=3$, refutes $\texttt{C03}\to\texttt{C05}$ \\
+\texttt{W10} & \texttt{inv\_2k\_d6} & Dihedral & 6 & 324 & $27/49$ & $L_x^2 = \id$ (\texttt{C08}), $T$-order $6$ (refutes $\texttt{C08}\to\texttt{C14}$) \\
+\texttt{W11} & \texttt{sat\_d6\_p3\_nonab} & SAT & 6 & 336 & $80/147$ & $L_x^3 = \id$ (\texttt{C09}), non-Abelian (refutes $\texttt{C09}\to\texttt{C06}$) \\
+\texttt{W12} & \texttt{sat\_d6\_p3\_not\_mpl2} & SAT & 6 & 324 & $27/49$ & $L_x^3 = \id$, Abelian, $\mpl=3$ (refutes $\texttt{C06}\to\texttt{C05}$) \\
+\texttt{W13} & \texttt{sat\_d9\_p3\_not\_t6} & SAT & 9 & 1701 & $3/5$ & $L_x^3 = \id$ (\texttt{C09}), $T$-order $9$ (refutes $\texttt{C09}\to\texttt{C15}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_hasse_20class.pdf}
+  \caption{(a) Complete 20-class Cycle-Set Hasse poset with 32 cover edges and 14 minimal finite countermodels. (b) Full $160 \times 160 = 25{,}600$-theorem implication matrix: 6,400 positive universal theorems (blue, zero axioms) and 19,200 negative witness refutations (cream, \texttt{[propext]}), with 0 undecided entries.}
+  \label{fig:hasse}
+\end{figure}
+
+\FloatBarrier
+
+\section{Quantum Synthesis, Live Moonlab WASM Replay, QGTL Geometry, and Haar Monte Carlo (Link~8)}
+\label{sec:quantum}
+
+We now connect the algebraic perfect tensor \texttt{tier4\_ybe} (\texttt{cs\_4\_12}, order $d = 4 = 2^2$) directly to executable quantum circuits, differential state-manifold geometry, and empirical Haar sampling.
+
+\begin{theorem}[T8a--T8c: 14-CNOT Pure-CNOT Synthesis, 6-Qubit Braid, and Analytic QGT]
+\label{thm:t8}
+Encoding $(x,y) \in (\mathrm{Fin}\,4)^2$ as four qubits $(q_0,q_1,q_2,q_3) \in \F_2^4$ via $x = 2q_0 + q_1$ and $y = 2q_2 + q_3$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{Zero-$X$-gate linear synthesis (\texttt{T8a}):} The permutation $R_4 = \texttt{tier4\_ybe}$ is a homogeneous linear involution in $\mathrm{GL}_4(\F_2)$ given by $(q_1 \oplus q_2,\; q_0 \oplus q_1 \oplus q_2 \oplus q_3,\; q_1 \oplus q_2 \oplus q_3,\; q_0 \oplus q_2)$, realized exactly with \textbf{zero $X$ gates and zero ancillas} by the 14-CNOT sequence
+  \begin{gather*}
+    (3{\to}2),\;(3{\to}1),\;(3{\to}0),\;(2{\to}1),\;(2{\to}3),\;(3{\to}2),\;(2{\to}3), \\
+    (1{\to}3),\;(1{\to}2),\;(1{\to}0),\;(0{\to}3),\;(0{\to}1),\;(1{\to}0),\;(0{\to}1).
+  \end{gather*}
+  \item \emph{Six-qubit braid identity (\texttt{T8b}):} Applying this 14-CNOT network on wire blocks $(0,1,2,3)$ and $(2,3,4,5)$ satisfies $R_{12} R_{23} R_{12} = R_{23} R_{12} R_{23}$ identically across all 64 six-qubit basis states.
+  \item \emph{Analytic QGT variance (\texttt{T8c}):} For the continuous one-parameter involutive braiding family $U(\theta) = \cos\theta\,I_{16} + i\sin\theta\,R_4$, unitarity holds identically ($c(-s)+sc = 0$) and the Fubini--Study metric~\cite{provost1980} on $|\psi(\theta)\rangle = U(\theta)|\psi_0\rangle$ is constant in $\theta$ and non-negative: $g_{\theta\theta}(\theta) = 1 - \langle \psi_0 | R_4 | \psi_0 \rangle^2 \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Live Unmodified Tsotchke Moonlab WebAssembly Replay (4, 6, and 8 Qubits)}
+We replayed the exact 14-CNOT circuit from Theorem~\ref{thm:t8}(a) inside the unmodified vendored Tsotchke Moonlab WebAssembly runtime (\path{third_party/moonlab/moonlab.wasm}, SHA-256 verified before loading) via \path{scripts/replay_moonlab_wasm.mjs}:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{4-qubit basis \& involution:} Across all 16 basis states, maximum amplitude deviation against Lean \texttt{T8a} is $0.000 \times 10^{0}$, and $R_4^2 = I_{16}$ holds to $0.000 \times 10^{0}$.
+  \item \textbf{6-qubit Yang--Baxter braid:} Across all 64 basis states plus 4 entangled non-Clifford superposition states, $\max \|R_{12}R_{23}R_{12}|\psi\rangle - R_{23}R_{12}R_{23}|\psi\rangle\|_\infty = 0.000 \times 10^{0}$.
+  \item \textbf{8-qubit $\AME(4,4)$ Choi perfect-tensor certification:} Preparing the Choi state $|\Psi_{R_4}\rangle = \frac{1}{4}\sum_{x,y} |x\rangle_A |y\rangle_B R_4|x,y\rangle_{CD}$ on 8 qubits ($\dim = 256$) inside Moonlab WASM yields reduced R\'enyi-2 entropies $S_2(\rho_{AB}) = S_2(\rho_{AC}) = S_2(\rho_{AD}) = 4.000000000000$\,bits ($2.0$ base-4 dits; Frobenius distance to $\frac{1}{16}I_{16}$ below $10^{-15}$) across all three balanced 2-ququart cuts. By contrast, the dual-unitary $\mathrm{SWAP}_4$ baseline ($e_p=0$) achieves $4.0$\,bits on $AB|CD$ and $AC|BD$ but $0.0$\,bits on $AD|BC$ (Figure~\ref{fig:moonlab}).
+  \item \textbf{Negative tamper control:} Dropping the final CNOT $(0 \to 1)$ immediately breaks the 6-qubit braid identity (maximum amplitude discrepancy jumps from $0.0$ to $1.000000$).
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_moonlab_4q_6q_braid.pdf}
+  \caption{(a) Live unmodified Tsotchke Moonlab WASM 8-qubit Choi R\'enyi-2 cut entropies $S_2(\rho_S)$ comparing Tier~4 \texttt{cs\_4\_12} (4.0 bits on all three balanced cuts = $\AME(4,4)$ perfect tensor), dual-unitary $\mathrm{SWAP}_4$ ($0.0$ bits on $AD|BC$), and $I_{16}$ ($0.0$ bits on $AC|BD$). (b) Exact 14-CNOT zero-$X$-gate Clifford network certified in Lean~4 (\texttt{T8a}) and Moonlab WASM.}
+  \label{fig:moonlab}
+\end{figure}
+
+\subsection{QGTL Differential Geometry and Pre-Registered Haar Monte Carlo}
+All numerical tests below were pre-registered in \path{PREREGISTRATION.md} prior to execution and tagged \texttt{numerical\_approximation}. On the 1D braiding family $U(\theta)$, central finite-difference QGT calculations ($\Delta\theta = 10^{-6}$, 25 angles $\times$ 6 probe states) match the exact analytic variance $1 - \langle\psi_0|R_4|\psi_0\rangle^2$ to maximum absolute error $3.30 \times 10^{-10}$. Extending to the 2D braiding + local phase manifold $U(\theta,\phi) = e^{i\phi Z_0} U(\theta)$ yields positive-semidefinite metric components matching exact Hermitian-generator formulas to $2.95 \times 10^{-10}$ and non-trivial Berry curvature reaching $|\Omega_{\theta\phi}| = 0.821625$ (Figure~\ref{fig:qgt-haar}(a)).
+
+For empirical entangling power, we drew 10 independent PCG64 seed streams $\times$ 2,000 Haar-random product states per tier ($80{,}000$ states total). Table~\ref{tab:haar} and Figure~\ref{fig:qgt-haar}(b) confirm complete statistical unbiasedness against all four exact rational targets (every Holm-adjusted unbiasedness $p_{\mathrm{Holm}} \ge 0.3574$) alongside decisive Holm-corrected paired separation across all adjacent normalized tiers ($t = 366.76, 140.96, 150.01$; all $p_{\mathrm{Holm}} < 10^{-15}$).
+
+\begin{table}[tbp]
+\centering
+\caption{Pre-registered multi-seed Haar Monte Carlo entangling-power results (10 independent seeds $\times$ 2,000 product states = 20,000 states per tier; all float64 values labeled \texttt{numerical\_approximation}).}
+\label{tab:haar}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Tier & Exact $e_p$ & Empirical $\hat{e}_p \pm \mathrm{SE}$ & 95\% Boot CI & Abs.\ Err. & $p_{\mathrm{Holm}}$ & Adj.\ $t$ ($p_{\mathrm{Holm}}$) \\
+\midrule
+Tier 1 ($d=2$) & $0$ ($0.000000$) & $0.000000 \pm 0.000000$ & $[0.0000, 0.0000]$ & $0.000000$ & $1.0000$ & --- \\
+Tier 2 ($d=3$) & $1/3$ ($0.333333$) & $0.332455 \pm 0.000906$ & $[0.3309, 0.3340]$ & $0.000879$ & $1.0000$ & $366.76$ ($<10^{-15}$) \\
+Tier 3 ($d=5$) & $134/225$ ($0.595556$) & $0.595509 \pm 0.000499$ & $[0.5947, 0.5964]$ & $0.000047$ & $1.0000$ & $140.96$ ($4.4{\times}10^{-16}$) \\
+Tier 4 ($d=4$) & $3/5$ ($0.600000$) & $0.599629 \pm 0.000195$ & $[0.5993, 0.6000]$ & $0.000371$ & $0.3574$ & $150.01$ ($<10^{-15}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_qgt_haar_convergence.pdf}
+  \caption{(a) QGTL Fubini--Study metric components ($g_{\theta\theta}, g_{\phi\phi}, g_{\theta\phi}$) and Berry curvature $\Omega_{\theta\phi}(\theta)$ on $U(\theta,\phi) = e^{i\phi Z_0}(\cos\theta I + i\sin\theta R_4)$, agreeing with exact analytic formulas to $2.95 \times 10^{-10}$. (b) Pre-registered 80,000-state Haar Monte Carlo convergence across the four entanglement tiers.}
+  \label{fig:qgt-haar}
+\end{figure}
+
+\FloatBarrier
+
+\section{Six-Kernel Formal Verification and Five-Language Native Parity}
+\label{sec:verification}
+
+Every formal theorem in this paper (all 20 Palomar Comparator targets, 8 non-vacuity satisfiability witnesses, 10 adversarial refutations, and all 25,600 atomic Cycle-Set Atlas theorems---totalling \textbf{87,026 exported kernel declarations} across 365.52\,MiB of NDJSON) is compiled under Lean~4.35.0 using the \texttt{module} system with zero Mathlib dependencies and audited via \texttt{lean/VerifyAxioms.lean} (54 audited declarations, strictly within \texttt{[propext, Quot.sound]}, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Table~\ref{tab:kernels} summarizes independent multi-kernel verification and five-language native cross-checking. A live negative tamper harness injecting \texttt{by sorry} into a temporary copy of \texttt{PalomarSolution.lean} is detected and rejected automatically.
+
+\begin{table}[htbp]
+\centering
+\caption{Independent multi-kernel Lean~4.35.0 verification (87,026 declarations) and five-language compiled native parity.}
+\label{tab:kernels}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{4.3cm}r@{}}
+\toprule
+Layer & Engine / Kernel & Impl. & Scope Verified & Result \\
+\midrule
+Kernel 1 & Lean 4.35.0 core & C++ & Full library + 25,600 Matrix thms & PASS (8.0\,s) \\
+Kernel 2 & \texttt{leanchecker --fresh} & C++ & \texttt{PalomarSolution} transitive & PASS (54.51\,s) \\
+Kernel 3 & \texttt{leanchecker-paranoid} & C++ & \texttt{PalomarSolution} paranoid & PASS (66.09\,s) \\
+Kernel 4 & \texttt{con-leche --verified} & Rust & 365.52\,MiB \texttt{leanexport} NDJSON & PASS (12.10\,s) \\
+Kernel 5 & \texttt{con-ron --verified} & Rust & 365.52\,MiB arena-DAG NDJSON & PASS (12.50\,s) \\
+Kernel 6 & \texttt{nanoda\_bin 0.4.19} & Rust & 87,026 decls, 0 typechecker errs & PASS (67.08\,s) \\
+\midrule
+Native 1 & x86-64 Assembly & GAS x64 & $K(r)$ inner loop (200k iters) & 13.0\,ms (EXACT) \\
+Native 2 & ISO C11 (\texttt{ybe\_engine.c}) & \texttt{zig cc -O3} & Exhaustive A292241 + ASM parity & 9.0\,ms (EXACT) \\
+Native 3 & ISO C++20 (\texttt{atlas\_graph}) & \texttt{zig c++ -O3} & Tarjan SCC, 32 Hasse, 25,600 atlas & \texttt{0a294da7a02a5110} \\
+Native 4 & Zig 0.17.1 (\texttt{ybe\_search}) & ReleaseFast & $\SL_4(\Z)$ $n{=}2..12$ \& AS $p{=}2..11$ & PASS ($K{=}16$) \\
+Native 5 & Safe Rust 1.94.1 & \texttt{forbid(unsafe)} & Atlas + $\SL_4(\Z)$ + AS $p{=}2..13$ & \texttt{0a294da7a02a5110} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Limitations, Open Problems, and Threats to Validity}
+\label{sec:limitations}
+
+We record five explicit boundaries of this work (expanded in \texttt{LIMITATIONS.md}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{SAT non-existence vs.\ Lean kernel proof:} While $d=2$ non-existence (\texttt{T3d}) is proved inside Lean~4, non-existence of general 2-unitary YBE solutions at $d \in \{3, 5, 6\}$ is certified by external CaDiCaL DRAT logs rather than verified inside the Lean kernel.
+  \item \textbf{Finite vs.\ infinite linear Artin--Schreier sufficiency:} Lean~4 certifies $p \mid m$ universally for all $p, m$ (\texttt{T4b}) and explicitly certifies the Artin--Schreier realizations at $p = 2$ ($d=4$) and $p = 3$ ($d=27$) (\texttt{T4c}); primes $p \in \{5, 7, 11, 13\}$ are verified in Zig and Safe Rust, while formalizing the polynomial ring $\F_p[t]/(t^p - t - 1)$ symbolically for arbitrary primes $p$ without Mathlib remains future work.
+  \item \textbf{Open existence spectrum for non-square orders:} Theorem~\ref{thm:t5} populates every square order $d = n^2$ ($d = 4, 9, 16, 25, 36, \dots$) with non-involutive 2-unitary YBE perfect tensors, and Theorem~\ref{thm:t4}(c) supplies $d = p^p$ ($d = 27, 3125, \dots$). Determining the smallest \emph{non-square, non-$p^p$} order (e.g., whether a nonlinear 2-unitary YBE solution exists at $d = 7, 8, 10, 12$) remains an open problem.
+  \item \textbf{External \texttt{lean4lean} toolchain note:} Probing the bundled \texttt{lean4lean} binary returned an \texttt{.olean} header mismatch against Lean~4.35.0 \texttt{Std}; accordingly we claim strictly six verified Lean kernels (Table~\ref{tab:kernels}), not seven.
+  \item \textbf{Excluded local toolchain:} A local directory named \texttt{eshkol} was inspected and found to contain only an empty \texttt{.git} repository without compiler or source code; therefore zero claims or artifacts involving Eshkol are included.
+\end{enumerate}
+
+\section{Reproducibility, AI-Use Disclosure, CRediT, and Availability}
+\label{sec:reproducibility}
+
+\noindent\textbf{Deterministic Reproduction.} Full one-command reproduction instructions are documented in \path{REPLICATION.md} and automated via \path{justfile} and the workflow \path{.github/workflows/ci.yml}. Executing the verification scripts in \path{scripts/} alongside \texttt{pytest -v tests/} reproduces every theorem, digest, figure, and statistical test from source. Cryptographic SHA-256 digests of all source files, fixtures, receipts, and frozen PDF/arXiv artifacts are recorded in \path{MANIFEST.sha256} and \path{CHECKSUMS.sha256}.
+
+\medskip
+\noindent\textbf{AI-Use Disclosure.} Large-language-model coding and theorem-proving assistance (Google Antigravity) was used under the author's direction to draft Lean~4 proof scripts, generate the 16 sharded Matrix modules, author native verification engines, and prepare manuscript typography. Every formal claim is independently checked by six non-AI typechecker kernels; every empirical result is generated by deterministic scripts with pinned seeds and checksummed receipts. No citations, proofs, or numbers were fabricated.
+
+\medskip
+\noindent\textbf{CRediT Author Contribution Statement.} Alexander Stephen Donahue: Conceptualization, Methodology, Formal analysis, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\medskip
+\noindent\textbf{Conflicts of Interest and Data Availability.} The author declares no competing financial or non-financial interests. All code, Lean~4 proofs, fixtures, receipts, and LaTeX sources are archived under Apache-2.0 (code) and CC-BY-4.0 (manuscript, documentation, and figures) at the public repository \url{https://github.com/0thernes/ybe-perfect-tensor-atlas}.
+
+\FloatBarrier
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

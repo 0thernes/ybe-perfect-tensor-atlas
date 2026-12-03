@@ -1,0 +1,18 @@
+name: Independent Replication Report
+description: Log an independent clean-clone verification run (updates REPLICATION.md)
+labels: ["issue"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: OS, CPU, and Toolchain Versions
+      placeholder: "Ubuntu 24.04, Lean 4.35.0, Rust 1.94.1, Zig 0.17.1, Node 22"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed Verification Summary
+      description: Paste canonical FNV-1a-64 digest, #print axioms status, and Moonlab/pytest summary.
+    validations:
+      required: true

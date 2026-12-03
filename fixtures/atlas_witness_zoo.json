@@ -1,0 +1,982 @@
+{
+  "schema_version": "1.0.0",
+  "num_classes": 20,
+  "num_laws_per_class": 8,
+  "total_laws": 160,
+  "total_atomic_theorems": 25600,
+  "proven_class_implications": 100,
+  "separated_class_pairs": 300,
+  "undecided_pairs": 0,
+  "classes": [
+    {
+      "cid": "C00",
+      "name": "Triviality",
+      "equation": "x = y",
+      "description": "Singleton collapse |X| <= 1"
+    },
+    {
+      "cid": "C01",
+      "name": "SwapTrivial",
+      "equation": "x * y = y",
+      "description": "Trivial SWAP gate (R = S)"
+    },
+    {
+      "cid": "C02",
+      "name": "LyubashenkoZeroEnt",
+      "equation": "x * y = z * y",
+      "description": "Lyubashenko / mpl <= 1 / zero entangling power (e_p = 0)"
+    },
+    {
+      "cid": "C03",
+      "name": "SquareFree",
+      "equation": "x * x = x",
+      "description": "Square-free / idempotent (Gateva-Ivanova)"
+    },
+    {
+      "cid": "C04",
+      "name": "Reductive2_Rack",
+      "equation": "(x * y) * z = y * z",
+      "description": "2-reductive <=> Left self-distributive (Rack)"
+    },
+    {
+      "cid": "C05",
+      "name": "MPL2_Medial",
+      "equation": "(x * y) * z = (w * y) * z",
+      "description": "Multipermutation level <= 2 <=> Medial / Entropic"
+    },
+    {
+      "cid": "C06",
+      "name": "AbelianPermGroup",
+      "equation": "x * (y * z) = y * (x * z)",
+      "description": "Abelian permutation group G(X,r)"
+    },
+    {
+      "cid": "C07",
+      "name": "DiagConstRow",
+      "equation": "(x * x) * y = x * y",
+      "description": "Squaring-invariant left translation row (T(x) ~_1 x)"
+    },
+    {
+      "cid": "C08",
+      "name": "LeftInvP2",
+      "equation": "x * (x * y) = y",
+      "description": "Involutive left translations (sigma_x^2 = id)"
+    },
+    {
+      "cid": "C09",
+      "name": "LeftPerP3",
+      "equation": "x * (x * (x * y)) = y",
+      "description": "Period-3 left translations (sigma_x^3 = id)"
+    },
+    {
+      "cid": "C10",
+      "name": "LeftPerP4",
+      "equation": "x * (x * (x * (x * y))) = y",
+      "description": "Period-4 left translations (sigma_x^4 = id)"
+    },
+    {
+      "cid": "C11",
+      "name": "LeftPerP6",
+      "equation": "x * (x * (x * (x * (x * (x * y))))) = y",
+      "description": "Period-6 left translations (sigma_x^6 = id)"
+    },
+    {
+      "cid": "C12",
+      "name": "DiagInvT2",
+      "equation": "(x * x) * (x * x) = x",
+      "description": "Involutive squaring map (T^2 = id)"
+    },
+    {
+      "cid": "C13",
+      "name": "DiagPerT3",
+      "equation": "((x * x) * (x * x)) * ((x * x) * (x * x)) = x",
+      "description": "Period-3 squaring map (T^3 = id)"
+    },
+    {
+      "cid": "C14",
+      "name": "DiagPerT4",
+      "equation": "(((x * x) * (x * x)) * ((x * x) * (x * x))) * (((x * x) * (x * x)) * ((x * x) * (x * x))) = x",
+      "description": "Period-4 squaring map (T^4 = id)"
+    },
+    {
+      "cid": "C15",
+      "name": "DiagPerT6",
+      "equation": "(((((x * x) * (x * x)) * ((x * x) * (x * x))) * (((x * x) * (x * x)) * ((x * x) * (x * x)))) * ((((x * x) * (x * x)) * ((x * x) * (x * x))) * (((x * x) * (x * x)) * ((x * x) * (x * x))))) * (((((x * x) * (x * x)) * ((x * x) * (x * x))) * (((x * x) * (x * x)) * ((x * x) * (x * x)))) * ((((x * x) * (x * x)) * ((x * x) * (x * x))) * (((x * x) * (x * x)) * ((x * x) * (x * x))))) = x",
+      "description": "Period-6 squaring map (T^6 = id)"
+    },
+    {
+      "cid": "C16",
+      "name": "LeftSqAbsorb",
+      "equation": "x * (x * y) = z * (z * y)",
+      "description": "Uniform square action (sigma_x^2 = sigma_z^2)"
+    },
+    {
+      "cid": "C17",
+      "name": "LeftCubeAbsorb",
+      "equation": "x * (x * (x * y)) = z * (z * (z * y))",
+      "description": "Uniform cube action (sigma_x^3 = sigma_z^3)"
+    },
+    {
+      "cid": "C18",
+      "name": "LeftQuadAbsorb",
+      "equation": "x * (x * (x * (x * y))) = z * (z * (z * (z * y)))",
+      "description": "Uniform 4th-power action (sigma_x^4 = sigma_z^4)"
+    },
+    {
+      "cid": "C19",
+      "name": "CycloidTautology",
+      "equation": "(x * y) * (x * z) = (y * x) * (y * z)",
+      "description": "Rump Cycloid Identity (universal tautology)"
+    }
+  ],
+  "hasse_edges": [
+    [
+      "C00",
+      "C01"
+    ],
+    [
+      "C01",
+      "C02"
+    ],
+    [
+      "C01",
+      "C03"
+    ],
+    [
+      "C01",
+      "C08"
+    ],
+    [
+      "C01",
+      "C09"
+    ],
+    [
+      "C02",
+      "C04"
+    ],
+    [
+      "C02",
+      "C16"
+    ],
+    [
+      "C02",
+      "C17"
+    ],
+    [
+      "C03",
+      "C07"
+    ],
+    [
+      "C03",
+      "C12"
+    ],
+    [
+      "C03",
+      "C13"
+    ],
+    [
+      "C04",
+      "C05"
+    ],
+    [
+      "C04",
+      "C06"
+    ],
+    [
+      "C04",
+      "C07"
+    ],
+    [
+      "C05",
+      "C19"
+    ],
+    [
+      "C06",
+      "C19"
+    ],
+    [
+      "C07",
+      "C19"
+    ],
+    [
+      "C08",
+      "C10"
+    ],
+    [
+      "C08",
+      "C11"
+    ],
+    [
+      "C08",
+      "C16"
+    ],
+    [
+      "C09",
+      "C11"
+    ],
+    [
+      "C09",
+      "C17"
+    ],
+    [
+      "C10",
+      "C18"
+    ],
+    [
+      "C11",
+      "C19"
+    ],
+    [
+      "C12",
+      "C14"
+    ],
+    [
+      "C12",
+      "C15"
+    ],
+    [
+      "C13",
+      "C15"
+    ],
+    [
+      "C14",
+      "C19"
+    ],
+    [
+      "C15",
+      "C19"
+    ],
+    [
+      "C16",
+      "C18"
+    ],
+    [
+      "C17",
+      "C19"
+    ],
+    [
+      "C18",
+      "C19"
+    ]
+  ],
+  "witnesses": [
+    {
+      "wid": "W00",
+      "name": "cs_2_0",
+      "d": 2,
+      "origin": "exhaustive_d2",
+      "tbl": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "sat_mask_20": 1048574,
+      "sat_classes": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "K": 16,
+      "ep_num": 0,
+      "ep_den": 1,
+      "mpl": 1,
+      "bi_latin": false,
+      "lyubashenko": true
+    },
+    {
+      "wid": "W01",
+      "name": "cs_2_1",
+      "d": 2,
+      "origin": "exhaustive_d2",
+      "tbl": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "sat_mask_20": 1039860,
+      "sat_classes": [
+        "C02",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C10",
+        "C11",
+        "C12",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "K": 16,
+      "ep_num": 0,
+      "ep_den": 1,
+      "mpl": 1,
+      "bi_latin": false,
+      "lyubashenko": true
+    },
+    {
+      "wid": "W02",
+      "name": "cs_3_1",
+      "d": 3,
+      "origin": "exhaustive_d3",
+      "tbl": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "sat_mask_20": 916984,
+      "sat_classes": [
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C18",
+        "C19"
+      ],
+      "K": 33,
+      "ep_num": 1,
+      "ep_den": 3,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W03",
+      "name": "cs_3_4",
+      "d": 3,
+      "origin": "exhaustive_d3",
+      "tbl": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "sat_mask_20": 1026804,
+      "sat_classes": [
+        "C02",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C11",
+        "C13",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "K": 81,
+      "ep_num": 0,
+      "ep_den": 1,
+      "mpl": 1,
+      "bi_latin": false,
+      "lyubashenko": true
+    },
+    {
+      "wid": "W04",
+      "name": "cs_4_12",
+      "d": 4,
+      "origin": "exhaustive_d4",
+      "tbl": [
+        0,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        2,
+        3,
+        3,
+        2,
+        0,
+        1
+      ],
+      "sat_mask_20": 840704,
+      "sat_classes": [
+        "C10",
+        "C12",
+        "C14",
+        "C15",
+        "C18",
+        "C19"
+      ],
+      "K": 16,
+      "ep_num": 3,
+      "ep_den": 5,
+      "mpl": -1,
+      "bi_latin": true,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W05",
+      "name": "cs_4_2",
+      "d": 4,
+      "origin": "exhaustive_d4",
+      "tbl": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        1,
+        2,
+        0,
+        3
+      ],
+      "sat_mask_20": 719608,
+      "sat_classes": [
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C17",
+        "C19"
+      ],
+      "K": 112,
+      "ep_num": 9,
+      "ep_den": 25,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W06",
+      "name": "cs_4_20",
+      "d": 4,
+      "origin": "exhaustive_d4",
+      "tbl": [
+        1,
+        0,
+        3,
+        2,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        0,
+        3,
+        2
+      ],
+      "sat_mask_20": 871776,
+      "sat_classes": [
+        "C05",
+        "C06",
+        "C08",
+        "C10",
+        "C11",
+        "C14",
+        "C16",
+        "C18",
+        "C19"
+      ],
+      "K": 64,
+      "ep_num": 12,
+      "ep_den": 25,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W07",
+      "name": "cs_4_21",
+      "d": 4,
+      "origin": "exhaustive_d4",
+      "tbl": [
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "sat_mask_20": 1000692,
+      "sat_classes": [
+        "C02",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C10",
+        "C14",
+        "C16",
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "K": 256,
+      "ep_num": 0,
+      "ep_den": 1,
+      "mpl": 1,
+      "bi_latin": false,
+      "lyubashenko": true
+    },
+    {
+      "wid": "W08",
+      "name": "cs_5_4",
+      "d": 5,
+      "origin": "exhaustive_d5",
+      "tbl": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        0,
+        4
+      ],
+      "sat_mask_20": 849144,
+      "sat_classes": [
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C18",
+        "C19"
+      ],
+      "K": 305,
+      "ep_num": 16,
+      "ep_den": 45,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W09",
+      "name": "cs_5_49",
+      "d": 5,
+      "origin": "exhaustive_d5",
+      "tbl": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        4,
+        3,
+        3,
+        4,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        4,
+        1,
+        0,
+        2,
+        3,
+        4
+      ],
+      "sat_mask_20": 916872,
+      "sat_classes": [
+        "C03",
+        "C07",
+        "C08",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C18",
+        "C19"
+      ],
+      "K": 113,
+      "ep_num": 128,
+      "ep_den": 225,
+      "mpl": 3,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W10",
+      "name": "inv_2k_d6",
+      "d": 6,
+      "origin": "dihedral_parity_2k",
+      "tbl": [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        5,
+        2,
+        1,
+        4,
+        3,
+        0,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        5,
+        2,
+        1,
+        4,
+        3,
+        0,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        5,
+        2,
+        1,
+        4,
+        3,
+        0
+      ],
+      "sat_mask_20": 888096,
+      "sat_classes": [
+        "C05",
+        "C08",
+        "C10",
+        "C11",
+        "C15",
+        "C16",
+        "C18",
+        "C19"
+      ],
+      "K": 324,
+      "ep_num": 27,
+      "ep_den": 49,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W11",
+      "name": "sat_d6_p3_nonab",
+      "d": 6,
+      "origin": "cadical_sat",
+      "tbl": [
+        1,
+        4,
+        5,
+        2,
+        0,
+        3,
+        1,
+        5,
+        4,
+        2,
+        3,
+        0,
+        1,
+        5,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        5,
+        2,
+        0,
+        3,
+        2,
+        5,
+        4,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        1,
+        0,
+        3
+      ],
+      "sat_mask_20": 690720,
+      "sat_classes": [
+        "C05",
+        "C09",
+        "C11",
+        "C15",
+        "C17",
+        "C19"
+      ],
+      "K": 336,
+      "ep_num": 80,
+      "ep_den": 147,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W12",
+      "name": "sat_d6_p3_not_mpl2",
+      "d": 6,
+      "origin": "cadical_sat",
+      "tbl": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        2,
+        5,
+        3,
+        4,
+        1,
+        3,
+        2,
+        5,
+        4,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        2,
+        5,
+        0,
+        3,
+        1
+      ],
+      "sat_mask_20": 698944,
+      "sat_classes": [
+        "C06",
+        "C09",
+        "C11",
+        "C13",
+        "C15",
+        "C17",
+        "C19"
+      ],
+      "K": 324,
+      "ep_num": 27,
+      "ep_den": 49,
+      "mpl": 3,
+      "bi_latin": false,
+      "lyubashenko": false
+    },
+    {
+      "wid": "W13",
+      "name": "sat_d9_p3_not_t6",
+      "d": 9,
+      "origin": "cadical_sat",
+      "tbl": [
+        8,
+        3,
+        1,
+        2,
+        6,
+        4,
+        5,
+        0,
+        7,
+        8,
+        6,
+        7,
+        2,
+        0,
+        1,
+        5,
+        3,
+        4,
+        5,
+        6,
+        1,
+        8,
+        0,
+        4,
+        2,
+        3,
+        7,
+        8,
+        3,
+        1,
+        2,
+        6,
+        4,
+        5,
+        0,
+        7,
+        8,
+        6,
+        7,
+        2,
+        0,
+        1,
+        5,
+        3,
+        4,
+        5,
+        6,
+        1,
+        8,
+        0,
+        4,
+        2,
+        3,
+        7,
+        8,
+        3,
+        1,
+        2,
+        6,
+        4,
+        5,
+        0,
+        7,
+        8,
+        6,
+        7,
+        2,
+        0,
+        1,
+        5,
+        3,
+        4,
+        5,
+        6,
+        1,
+        8,
+        0,
+        4,
+        2,
+        3,
+        7
+      ],
+      "sat_mask_20": 657952,
+      "sat_classes": [
+        "C05",
+        "C09",
+        "C11",
+        "C17",
+        "C19"
+      ],
+      "K": 1701,
+      "ep_num": 3,
+      "ep_den": 5,
+      "mpl": 2,
+      "bi_latin": false,
+      "lyubashenko": false
+    }
+  ]
+}

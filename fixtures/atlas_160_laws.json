@@ -1,0 +1,1287 @@
+{
+  "total_laws": 160,
+  "total_atomic_theorems": 25600,
+  "classes": 20,
+  "laws": [
+    {
+      "id": "Law000",
+      "index": 0,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "Triviality_Canonical",
+      "equation": "x = y"
+    },
+    {
+      "id": "Law001",
+      "index": 1,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "Commutativity",
+      "equation": "x * y = y * x"
+    },
+    {
+      "id": "Law002",
+      "index": 2,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "LeftProjection",
+      "equation": "x * y = x"
+    },
+    {
+      "id": "Law003",
+      "index": 3,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "WardLaw",
+      "equation": "(x * z) * (y * z) = x * y"
+    },
+    {
+      "id": "Law004",
+      "index": 4,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "CrossSwap",
+      "equation": "x * y = z * x"
+    },
+    {
+      "id": "Law005",
+      "index": 5,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "ConstantDiagonal",
+      "equation": "x * x = y * y"
+    },
+    {
+      "id": "Law006",
+      "index": 6,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "IterLeftProjection",
+      "equation": "x * (x * y) = x"
+    },
+    {
+      "id": "Law007",
+      "index": 7,
+      "class": "C00",
+      "class_name": "Triviality",
+      "name": "NestedLeftProjection",
+      "equation": "(x * y) * z = x"
+    },
+    {
+      "id": "Law008",
+      "index": 8,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "SwapTrivial_Canonical",
+      "equation": "x * y = y"
+    },
+    {
+      "id": "Law009",
+      "index": 9,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "Associativity",
+      "equation": "(x * y) * z = x * (y * z)"
+    },
+    {
+      "id": "Law010",
+      "index": 10,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "LeftIdempAction",
+      "equation": "x * (x * y) = x * y"
+    },
+    {
+      "id": "Law011",
+      "index": 11,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "DiagLeftFix",
+      "equation": "(x * x) * y = y"
+    },
+    {
+      "id": "Law012",
+      "index": 12,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "DiagRightFix",
+      "equation": "x * (y * y) = y * y"
+    },
+    {
+      "id": "Law013",
+      "index": 13,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "RowLeftFix",
+      "equation": "(x * y) * z = z"
+    },
+    {
+      "id": "Law014",
+      "index": 14,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "RowRightFix",
+      "equation": "x * (y * z) = y * z"
+    },
+    {
+      "id": "Law015",
+      "index": 15,
+      "class": "C01",
+      "class_name": "SwapTrivial",
+      "name": "DiagPairFix",
+      "equation": "(x * x) * (y * y) = y * y"
+    },
+    {
+      "id": "Law016",
+      "index": 16,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "Lyubashenko_Canonical",
+      "equation": "x * y = z * y"
+    },
+    {
+      "id": "Law017",
+      "index": 17,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "SymmetricRetraction",
+      "equation": "(x * y) * z = (y * x) * z"
+    },
+    {
+      "id": "Law018",
+      "index": 18,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "DiagRowConst",
+      "equation": "(x * x) * y = (z * z) * y"
+    },
+    {
+      "id": "Law019",
+      "index": 19,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "RowConstOnDiag",
+      "equation": "x * (y * y) = z * (y * y)"
+    },
+    {
+      "id": "Law020",
+      "index": 20,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "LeftRowConst",
+      "equation": "(x * y) * w = (x * z) * w"
+    },
+    {
+      "id": "Law021",
+      "index": 21,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "RightRowConst",
+      "equation": "x * (y * z) = w * (y * z)"
+    },
+    {
+      "id": "Law022",
+      "index": 22,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "CycloidCancelConst",
+      "equation": "(x * y) * (x * z) = (x * y) * (w * z)"
+    },
+    {
+      "id": "Law023",
+      "index": 23,
+      "class": "C02",
+      "class_name": "LyubashenkoZeroEnt",
+      "name": "DiagPairConst",
+      "equation": "(x * x) * (y * y) = (z * z) * (y * y)"
+    },
+    {
+      "id": "Law024",
+      "index": 24,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "SquareFree_Canonical",
+      "equation": "x * x = x"
+    },
+    {
+      "id": "Law025",
+      "index": 25,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "SelfActIdemp",
+      "equation": "x * (x * x) = x * x"
+    },
+    {
+      "id": "Law026",
+      "index": 26,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "DiagIdemp",
+      "equation": "(x * x) * (x * x) = x * x"
+    },
+    {
+      "id": "Law027",
+      "index": 27,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "LeftActDiag",
+      "equation": "x * (y * y) = x * y"
+    },
+    {
+      "id": "Law028",
+      "index": 28,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "RowSquareFree",
+      "equation": "(x * y) * (x * y) = x * y"
+    },
+    {
+      "id": "Law029",
+      "index": 29,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "CubeSelfEqSq",
+      "equation": "x * (x * (x * x)) = x * (x * x)"
+    },
+    {
+      "id": "Law030",
+      "index": 30,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "DiagCubeEqSq",
+      "equation": "T^3(x) = T^2(x)"
+    },
+    {
+      "id": "Law031",
+      "index": 31,
+      "class": "C03",
+      "class_name": "SquareFree",
+      "name": "RowActDiagEqRow",
+      "equation": "(x * y) * (z * z) = (x * y) * z"
+    },
+    {
+      "id": "Law032",
+      "index": 32,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "Reductive2_Canonical",
+      "equation": "(x * y) * z = y * z"
+    },
+    {
+      "id": "Law033",
+      "index": 33,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "LeftSelfDist_Rack",
+      "equation": "x * (y * z) = (x * y) * (x * z)"
+    },
+    {
+      "id": "Law034",
+      "index": 34,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "ReductiveOnDiag",
+      "equation": "(x * y) * (z * z) = y * (z * z)"
+    },
+    {
+      "id": "Law035",
+      "index": 35,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "ReductiveDiagLeft",
+      "equation": "((x * x) * y) * z = y * z"
+    },
+    {
+      "id": "Law036",
+      "index": 36,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "ReductiveDiagMid",
+      "equation": "(x * (y * y)) * z = (y * y) * z"
+    },
+    {
+      "id": "Law037",
+      "index": 37,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "ReductiveOnProd",
+      "equation": "(x * y) * (w * z) = y * (w * z)"
+    },
+    {
+      "id": "Law038",
+      "index": 38,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "ReductiveWrapCancel",
+      "equation": "w * ((x * y) * z) = w * (y * z)"
+    },
+    {
+      "id": "Law039",
+      "index": 39,
+      "class": "C04",
+      "class_name": "Reductive2_Rack",
+      "name": "RackOnDiag",
+      "equation": "x * (y * (z * z)) = (x * y) * (x * (z * z))"
+    },
+    {
+      "id": "Law040",
+      "index": 40,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2_Canonical",
+      "equation": "(x * y) * z = (w * y) * z"
+    },
+    {
+      "id": "Law041",
+      "index": 41,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "Medial_Entropic",
+      "equation": "(x * y) * (z * w) = (x * z) * (y * w)"
+    },
+    {
+      "id": "Law042",
+      "index": 42,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "DiagAnchorMPL2",
+      "equation": "(x * y) * z = (y * y) * z"
+    },
+    {
+      "id": "Law043",
+      "index": 43,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2OnDiag",
+      "equation": "(x * y) * (z * z) = (w * y) * (z * z)"
+    },
+    {
+      "id": "Law044",
+      "index": 44,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2DiagLeft",
+      "equation": "((x * x) * y) * z = ((w * w) * y) * z"
+    },
+    {
+      "id": "Law045",
+      "index": 45,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2DiagMid",
+      "equation": "(x * (y * y)) * z = (w * (y * y)) * z"
+    },
+    {
+      "id": "Law046",
+      "index": 46,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2OnProd",
+      "equation": "(x * y) * (u * z) = (w * y) * (u * z)"
+    },
+    {
+      "id": "Law047",
+      "index": 47,
+      "class": "C05",
+      "class_name": "MPL2_Medial",
+      "name": "MPL2WrapCancel",
+      "equation": "u * ((x * y) * z) = u * ((w * y) * z)"
+    },
+    {
+      "id": "Law048",
+      "index": 48,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianPerm_Canonical",
+      "equation": "x * (y * z) = y * (x * z)"
+    },
+    {
+      "id": "Law049",
+      "index": 49,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianDiagLeft",
+      "equation": "(x * x) * (y * z) = y * ((x * x) * z)"
+    },
+    {
+      "id": "Law050",
+      "index": 50,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianDiagBoth",
+      "equation": "(x * x) * ((y * y) * z) = (y * y) * ((x * x) * z)"
+    },
+    {
+      "id": "Law051",
+      "index": 51,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianOnDiag",
+      "equation": "x * (y * (z * z)) = y * (x * (z * z))"
+    },
+    {
+      "id": "Law052",
+      "index": 52,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianRowLeft",
+      "equation": "(x * w) * (y * z) = y * ((x * w) * z)"
+    },
+    {
+      "id": "Law053",
+      "index": 53,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianOnProd",
+      "equation": "x * (y * (w * z)) = y * (x * (w * z))"
+    },
+    {
+      "id": "Law054",
+      "index": 54,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianWrapCancel",
+      "equation": "w * (x * (y * z)) = w * (y * (x * z))"
+    },
+    {
+      "id": "Law055",
+      "index": 55,
+      "class": "C06",
+      "class_name": "AbelianPermGroup",
+      "name": "AbelianRowBoth",
+      "equation": "(x * u) * ((y * v) * z) = (y * v) * ((x * u) * z)"
+    },
+    {
+      "id": "Law056",
+      "index": 56,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRow_Canonical",
+      "equation": "(x * x) * y = x * y"
+    },
+    {
+      "id": "Law057",
+      "index": 57,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowOnDiag",
+      "equation": "(x * x) * (y * y) = x * (y * y)"
+    },
+    {
+      "id": "Law058",
+      "index": 58,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowOnProd",
+      "equation": "(x * x) * (z * y) = x * (z * y)"
+    },
+    {
+      "id": "Law059",
+      "index": 59,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowDiagArg",
+      "equation": "T^2(x) * y = T(x) * y"
+    },
+    {
+      "id": "Law060",
+      "index": 60,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowProdArg",
+      "equation": "((x * z) * (x * z)) * y = (x * z) * y"
+    },
+    {
+      "id": "Law061",
+      "index": 61,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowWrap",
+      "equation": "z * ((x * x) * y) = z * (x * y)"
+    },
+    {
+      "id": "Law062",
+      "index": 62,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowSelfWrap",
+      "equation": "x * ((x * x) * y) = x * (x * y)"
+    },
+    {
+      "id": "Law063",
+      "index": 63,
+      "class": "C07",
+      "class_name": "DiagConstRow",
+      "name": "DiagConstRowDiagWrap",
+      "equation": "T((x * x) * y) = T(x * y)"
+    },
+    {
+      "id": "Law064",
+      "index": 64,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_Canonical",
+      "equation": "sigma_x^2(y) = y"
+    },
+    {
+      "id": "Law065",
+      "index": 65,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_Shift1",
+      "equation": "sigma_x^3(y) = x * y"
+    },
+    {
+      "id": "Law066",
+      "index": 66,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_Shift2",
+      "equation": "sigma_x^4(y) = sigma_x^2(y)"
+    },
+    {
+      "id": "Law067",
+      "index": 67,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_DiagLeft",
+      "equation": "sigma_{x*x}^2(y) = y"
+    },
+    {
+      "id": "Law068",
+      "index": 68,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_OnDiag",
+      "equation": "sigma_x^2(y * y) = y * y"
+    },
+    {
+      "id": "Law069",
+      "index": 69,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_RowLeft",
+      "equation": "sigma_{x*z}^2(y) = y"
+    },
+    {
+      "id": "Law070",
+      "index": 70,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_OnProd",
+      "equation": "sigma_x^2(z * y) = z * y"
+    },
+    {
+      "id": "Law071",
+      "index": 71,
+      "class": "C08",
+      "class_name": "LeftInvP2",
+      "name": "LeftInvP2_WrapCancel",
+      "equation": "z * sigma_x^2(y) = z * y"
+    },
+    {
+      "id": "Law072",
+      "index": 72,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_Canonical",
+      "equation": "sigma_x^3(y) = y"
+    },
+    {
+      "id": "Law073",
+      "index": 73,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_Shift1",
+      "equation": "sigma_x^4(y) = x * y"
+    },
+    {
+      "id": "Law074",
+      "index": 74,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_Shift2",
+      "equation": "sigma_x^5(y) = sigma_x^2(y)"
+    },
+    {
+      "id": "Law075",
+      "index": 75,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_DiagLeft",
+      "equation": "sigma_{x*x}^3(y) = y"
+    },
+    {
+      "id": "Law076",
+      "index": 76,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_OnDiag",
+      "equation": "sigma_x^3(y * y) = y * y"
+    },
+    {
+      "id": "Law077",
+      "index": 77,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_RowLeft",
+      "equation": "sigma_{x*z}^3(y) = y"
+    },
+    {
+      "id": "Law078",
+      "index": 78,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_OnProd",
+      "equation": "sigma_x^3(z * y) = z * y"
+    },
+    {
+      "id": "Law079",
+      "index": 79,
+      "class": "C09",
+      "class_name": "LeftPerP3",
+      "name": "LeftPerP3_WrapCancel",
+      "equation": "z * sigma_x^3(y) = z * y"
+    },
+    {
+      "id": "Law080",
+      "index": 80,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_Canonical",
+      "equation": "sigma_x^4(y) = y"
+    },
+    {
+      "id": "Law081",
+      "index": 81,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_Shift1",
+      "equation": "sigma_x^5(y) = x * y"
+    },
+    {
+      "id": "Law082",
+      "index": 82,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_Shift2",
+      "equation": "sigma_x^6(y) = sigma_x^2(y)"
+    },
+    {
+      "id": "Law083",
+      "index": 83,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_DiagLeft",
+      "equation": "sigma_{x*x}^4(y) = y"
+    },
+    {
+      "id": "Law084",
+      "index": 84,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_OnDiag",
+      "equation": "sigma_x^4(y * y) = y * y"
+    },
+    {
+      "id": "Law085",
+      "index": 85,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_RowLeft",
+      "equation": "sigma_{x*z}^4(y) = y"
+    },
+    {
+      "id": "Law086",
+      "index": 86,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_OnProd",
+      "equation": "sigma_x^4(z * y) = z * y"
+    },
+    {
+      "id": "Law087",
+      "index": 87,
+      "class": "C10",
+      "class_name": "LeftPerP4",
+      "name": "LeftPerP4_WrapCancel",
+      "equation": "z * sigma_x^4(y) = z * y"
+    },
+    {
+      "id": "Law088",
+      "index": 88,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_Canonical",
+      "equation": "sigma_x^6(y) = y"
+    },
+    {
+      "id": "Law089",
+      "index": 89,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_Shift1",
+      "equation": "sigma_x^7(y) = x * y"
+    },
+    {
+      "id": "Law090",
+      "index": 90,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_Shift2",
+      "equation": "sigma_x^8(y) = sigma_x^2(y)"
+    },
+    {
+      "id": "Law091",
+      "index": 91,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_DiagLeft",
+      "equation": "sigma_{x*x}^6(y) = y"
+    },
+    {
+      "id": "Law092",
+      "index": 92,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_OnDiag",
+      "equation": "sigma_x^6(y * y) = y * y"
+    },
+    {
+      "id": "Law093",
+      "index": 93,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_RowLeft",
+      "equation": "sigma_{x*z}^6(y) = y"
+    },
+    {
+      "id": "Law094",
+      "index": 94,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_OnProd",
+      "equation": "sigma_x^6(z * y) = z * y"
+    },
+    {
+      "id": "Law095",
+      "index": 95,
+      "class": "C11",
+      "class_name": "LeftPerP6",
+      "name": "LeftPerP6_WrapCancel",
+      "equation": "z * sigma_x^6(y) = z * y"
+    },
+    {
+      "id": "Law096",
+      "index": 96,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_Canonical",
+      "equation": "T^2(x) = x"
+    },
+    {
+      "id": "Law097",
+      "index": 97,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_Shift1",
+      "equation": "T^3(x) = T(x)"
+    },
+    {
+      "id": "Law098",
+      "index": 98,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_Shift2",
+      "equation": "T^4(x) = T^2(x)"
+    },
+    {
+      "id": "Law099",
+      "index": 99,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_OnRow",
+      "equation": "T^2(x * y) = x * y"
+    },
+    {
+      "id": "Law100",
+      "index": 100,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_LeftWrap",
+      "equation": "y * T^2(x) = y * x"
+    },
+    {
+      "id": "Law101",
+      "index": 101,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_SelfWrap",
+      "equation": "x * T^2(x) = x * x"
+    },
+    {
+      "id": "Law102",
+      "index": 102,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_DoubleWrap",
+      "equation": "y * (z * T^2(x)) = y * (z * x)"
+    },
+    {
+      "id": "Law103",
+      "index": 103,
+      "class": "C12",
+      "class_name": "DiagInvT2",
+      "name": "DiagInvT2_RowWrap",
+      "equation": "(y * z) * T^2(x) = (y * z) * x"
+    },
+    {
+      "id": "Law104",
+      "index": 104,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_Canonical",
+      "equation": "T^3(x) = x"
+    },
+    {
+      "id": "Law105",
+      "index": 105,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_Shift1",
+      "equation": "T^4(x) = T(x)"
+    },
+    {
+      "id": "Law106",
+      "index": 106,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_Shift2",
+      "equation": "T^5(x) = T^2(x)"
+    },
+    {
+      "id": "Law107",
+      "index": 107,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_OnRow",
+      "equation": "T^3(x * y) = x * y"
+    },
+    {
+      "id": "Law108",
+      "index": 108,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_LeftWrap",
+      "equation": "y * T^3(x) = y * x"
+    },
+    {
+      "id": "Law109",
+      "index": 109,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_SelfWrap",
+      "equation": "x * T^3(x) = x * x"
+    },
+    {
+      "id": "Law110",
+      "index": 110,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_DoubleWrap",
+      "equation": "y * (z * T^3(x)) = y * (z * x)"
+    },
+    {
+      "id": "Law111",
+      "index": 111,
+      "class": "C13",
+      "class_name": "DiagPerT3",
+      "name": "DiagPerT3_RowWrap",
+      "equation": "(y * z) * T^3(x) = (y * z) * x"
+    },
+    {
+      "id": "Law112",
+      "index": 112,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_Canonical",
+      "equation": "T^4(x) = x"
+    },
+    {
+      "id": "Law113",
+      "index": 113,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_Shift1",
+      "equation": "T^5(x) = T(x)"
+    },
+    {
+      "id": "Law114",
+      "index": 114,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_Shift2",
+      "equation": "T^6(x) = T^2(x)"
+    },
+    {
+      "id": "Law115",
+      "index": 115,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_OnRow",
+      "equation": "T^4(x * y) = x * y"
+    },
+    {
+      "id": "Law116",
+      "index": 116,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_LeftWrap",
+      "equation": "y * T^4(x) = y * x"
+    },
+    {
+      "id": "Law117",
+      "index": 117,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_SelfWrap",
+      "equation": "x * T^4(x) = x * x"
+    },
+    {
+      "id": "Law118",
+      "index": 118,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_DoubleWrap",
+      "equation": "y * (z * T^4(x)) = y * (z * x)"
+    },
+    {
+      "id": "Law119",
+      "index": 119,
+      "class": "C14",
+      "class_name": "DiagPerT4",
+      "name": "DiagPerT4_RowWrap",
+      "equation": "(y * z) * T^4(x) = (y * z) * x"
+    },
+    {
+      "id": "Law120",
+      "index": 120,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_Canonical",
+      "equation": "T^6(x) = x"
+    },
+    {
+      "id": "Law121",
+      "index": 121,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_Shift1",
+      "equation": "T^7(x) = T(x)"
+    },
+    {
+      "id": "Law122",
+      "index": 122,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_Shift2",
+      "equation": "T^8(x) = T^2(x)"
+    },
+    {
+      "id": "Law123",
+      "index": 123,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_OnRow",
+      "equation": "T^6(x * y) = x * y"
+    },
+    {
+      "id": "Law124",
+      "index": 124,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_LeftWrap",
+      "equation": "y * T^6(x) = y * x"
+    },
+    {
+      "id": "Law125",
+      "index": 125,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_SelfWrap",
+      "equation": "x * T^6(x) = x * x"
+    },
+    {
+      "id": "Law126",
+      "index": 126,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_DoubleWrap",
+      "equation": "y * (z * T^6(x)) = y * (z * x)"
+    },
+    {
+      "id": "Law127",
+      "index": 127,
+      "class": "C15",
+      "class_name": "DiagPerT6",
+      "name": "DiagPerT6_RowWrap",
+      "equation": "(y * z) * T^6(x) = (y * z) * x"
+    },
+    {
+      "id": "Law128",
+      "index": 128,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_Canonical",
+      "equation": "sigma_x^2(y) = sigma_z^2(y)"
+    },
+    {
+      "id": "Law129",
+      "index": 129,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_DiagLeft",
+      "equation": "sigma_{x*x}^2(y) = sigma_{z*z}^2(y)"
+    },
+    {
+      "id": "Law130",
+      "index": 130,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_OnDiag",
+      "equation": "sigma_x^2(y * y) = sigma_z^2(y * y)"
+    },
+    {
+      "id": "Law131",
+      "index": 131,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_DiagBoth",
+      "equation": "sigma_{x*x}^2(y * y) = sigma_{z*z}^2(y * y)"
+    },
+    {
+      "id": "Law132",
+      "index": 132,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_RowLeft",
+      "equation": "sigma_{w*x}^2(y) = sigma_{w*z}^2(y)"
+    },
+    {
+      "id": "Law133",
+      "index": 133,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_OnProd",
+      "equation": "sigma_x^2(w * y) = sigma_z^2(w * y)"
+    },
+    {
+      "id": "Law134",
+      "index": 134,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_WrapCancel",
+      "equation": "w * sigma_x^2(y) = w * sigma_z^2(y)"
+    },
+    {
+      "id": "Law135",
+      "index": 135,
+      "class": "C16",
+      "class_name": "LeftSqAbsorb",
+      "name": "LeftSqAbsorb_DiagWrap",
+      "equation": "T(sigma_x^2(y)) = T(sigma_z^2(y))"
+    },
+    {
+      "id": "Law136",
+      "index": 136,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_Canonical",
+      "equation": "sigma_x^3(y) = sigma_z^3(y)"
+    },
+    {
+      "id": "Law137",
+      "index": 137,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_DiagLeft",
+      "equation": "sigma_{x*x}^3(y) = sigma_{z*z}^3(y)"
+    },
+    {
+      "id": "Law138",
+      "index": 138,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_OnDiag",
+      "equation": "sigma_x^3(y * y) = sigma_z^3(y * y)"
+    },
+    {
+      "id": "Law139",
+      "index": 139,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_DiagBoth",
+      "equation": "sigma_{x*x}^3(y * y) = sigma_{z*z}^3(y * y)"
+    },
+    {
+      "id": "Law140",
+      "index": 140,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_RowLeft",
+      "equation": "sigma_{w*x}^3(y) = sigma_{w*z}^3(y)"
+    },
+    {
+      "id": "Law141",
+      "index": 141,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_OnProd",
+      "equation": "sigma_x^3(w * y) = sigma_z^3(w * y)"
+    },
+    {
+      "id": "Law142",
+      "index": 142,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_WrapCancel",
+      "equation": "w * sigma_x^3(y) = w * sigma_z^3(y)"
+    },
+    {
+      "id": "Law143",
+      "index": 143,
+      "class": "C17",
+      "class_name": "LeftCubeAbsorb",
+      "name": "LeftCubeAbsorb_DiagWrap",
+      "equation": "T(sigma_x^3(y)) = T(sigma_z^3(y))"
+    },
+    {
+      "id": "Law144",
+      "index": 144,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_Canonical",
+      "equation": "sigma_x^4(y) = sigma_z^4(y)"
+    },
+    {
+      "id": "Law145",
+      "index": 145,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_DiagLeft",
+      "equation": "sigma_{x*x}^4(y) = sigma_{z*z}^4(y)"
+    },
+    {
+      "id": "Law146",
+      "index": 146,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_OnDiag",
+      "equation": "sigma_x^4(y * y) = sigma_z^4(y * y)"
+    },
+    {
+      "id": "Law147",
+      "index": 147,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_DiagBoth",
+      "equation": "sigma_{x*x}^4(y * y) = sigma_{z*z}^4(y * y)"
+    },
+    {
+      "id": "Law148",
+      "index": 148,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_RowLeft",
+      "equation": "sigma_{w*x}^4(y) = sigma_{w*z}^4(y)"
+    },
+    {
+      "id": "Law149",
+      "index": 149,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_OnProd",
+      "equation": "sigma_x^4(w * y) = sigma_z^4(w * y)"
+    },
+    {
+      "id": "Law150",
+      "index": 150,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_WrapCancel",
+      "equation": "w * sigma_x^4(y) = w * sigma_z^4(y)"
+    },
+    {
+      "id": "Law151",
+      "index": 151,
+      "class": "C18",
+      "class_name": "LeftQuadAbsorb",
+      "name": "LeftQuadAbsorb_DiagWrap",
+      "equation": "T(sigma_x^4(y)) = T(sigma_z^4(y))"
+    },
+    {
+      "id": "Law152",
+      "index": 152,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_Canonical",
+      "equation": "(x * y) * (x * z) = (y * x) * (y * z)"
+    },
+    {
+      "id": "Law153",
+      "index": 153,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_DiagLeft",
+      "equation": "((x*x) * y) * ((x*x) * z) = (y * (x*x)) * (y * z)"
+    },
+    {
+      "id": "Law154",
+      "index": 154,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_DiagAll",
+      "equation": "((x*x)*(y*y))*((x*x)*(z*z)) = ((y*y)*(x*x))*((y*y)*(z*z))"
+    },
+    {
+      "id": "Law155",
+      "index": 155,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_Wrap",
+      "equation": "w * ((x * y) * (x * z)) = w * ((y * x) * (y * z))"
+    },
+    {
+      "id": "Law156",
+      "index": 156,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_DiagWrap",
+      "equation": "T((x * y) * (x * z)) = T((y * x) * (y * z))"
+    },
+    {
+      "id": "Law157",
+      "index": 157,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_SelfZ",
+      "equation": "(x * y) * (x * x) = (y * x) * (y * x)"
+    },
+    {
+      "id": "Law158",
+      "index": 158,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_OnProdZ",
+      "equation": "(x * y) * (x * (w * z)) = (y * x) * (y * (w * z))"
+    },
+    {
+      "id": "Law159",
+      "index": 159,
+      "class": "C19",
+      "class_name": "CycloidTautology",
+      "name": "Cycloid_Nested2",
+      "equation": "((x*y)*(x*z)) * ((x*y)*(x*w)) = ((y*x)*(y*z)) * ((y*x)*(y*w))"
+    }
+  ]
+}

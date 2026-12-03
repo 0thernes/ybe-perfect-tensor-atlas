@@ -1,0 +1,11 @@
+# name	color	description (Build Standard v1.2.0 10-class finding taxonomy)
+bug	d73a4a	Wrong behavior in code, proof script, or build output
+error	b60205	Hard failure, crash, typecheck error, or broken invariant
+issue	fbca04	Operational, UX, or usability friction
+problem	d93f0b	External constraint or unsolved obstacle blocking ideal completion
+concern	e99695	Risk, fragility, maintainability, or subtle epistemic caveat
+dilemma	5319e7	Genuine design tradeoff with competing valid options
+conflict	c2e0c6	Contradiction between files, docs, claims, or dependencies
+gap	0075ca	Missing capability, test, or documentation item
+hole	0052cc	Missing edge case, boundary condition, or security/integrity check
+blindspot	1d76db	Unexamined assumption, hidden scope boundary, or subtle bias

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular Braiding Rigidity, and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas"
+message: "If you use this software, Lean 4 formalization, or white paper, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/ybe-perfect-tensor-atlas"
+url: "https://github.com/0thernes/ybe-perfect-tensor-atlas"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+keywords:
+  - "Yang-Baxter equation"
+  - "cycle sets"
+  - "2-unitary matrices"
+  - "perfect tensors"
+  - "AME states"
+  - "Artin-Schreier extensions"
+  - "unimodular matrices"
+  - "equational theories"
+  - "Lean 4"

@@ -1,0 +1,71 @@
+{
+  "solver": "CaDiCaL (bundled with Lean 4.35.0 toolchain)",
+  "epistemic_tag": "external_sat_solver_with_drat_proof_log",
+  "cases": [
+    {
+      "label": "general_bilatin_ybe_d2",
+      "order_d": 2,
+      "involutive_only": false,
+      "symmetry_breaking": "NONE (100% literal unreduced encoding)",
+      "cnf_vars": 112,
+      "cnf_clauses": 588,
+      "cnf_sha256": "dd64c249faac43c4393ddc31d14f58cd178ed9be770d3a424f2c400fb6aad2a5",
+      "status": "UNSAT",
+      "seconds": 0.0552,
+      "drat_bytes": 428,
+      "drat_sha256": "839cf1acf75d026395f331dc7dac398acac7cad316688239121889cd2230a7af"
+    },
+    {
+      "label": "general_bilatin_ybe_d3",
+      "order_d": 3,
+      "involutive_only": false,
+      "symmetry_breaking": "NONE (100% literal unreduced encoding)",
+      "cnf_vars": 540,
+      "cnf_clauses": 5220,
+      "cnf_sha256": "00369455e5babe1d73ba08394637118401e652d586d2659b0383514c13c1ac0a",
+      "status": "UNSAT",
+      "seconds": 0.0305,
+      "drat_bytes": 2946,
+      "drat_sha256": "c22d4f1314ad89d2e181e064cfcffe832cf5de198ce5d6268a4f5a2ee853af7f"
+    },
+    {
+      "label": "involutive_bilatin_ybe_d4_positive_control",
+      "order_d": 4,
+      "involutive_only": true,
+      "symmetry_breaking": "NONE (100% literal unreduced encoding)",
+      "cnf_vars": 1664,
+      "cnf_clauses": 26608,
+      "cnf_sha256": "9a2ed7f608caa199382905d7d3b202d019f09e250eb42937df79d20a4706f82d",
+      "status": "SAT",
+      "seconds": 0.0437,
+      "drat_bytes": 3406,
+      "drat_sha256": "447f2245d393a15eb07ddb1b555705d3b05825e3f40a72681cd363e93aba4bc8"
+    },
+    {
+      "label": "general_bilatin_ybe_d5",
+      "order_d": 5,
+      "involutive_only": false,
+      "symmetry_breaking": "NONE (100% literal unreduced encoding)",
+      "cnf_vars": 4000,
+      "cnf_clauses": 92925,
+      "cnf_sha256": "c090258af36659038c743f729d0225170d8622f2c780a4f9bd744b877604d411",
+      "status": "UNSAT",
+      "seconds": 0.566,
+      "drat_bytes": 875764,
+      "drat_sha256": "ef181846407be0777a3b78442ddf9c384648e7dfb9f5e6964be9c51c369ed54c"
+    },
+    {
+      "label": "general_bilatin_ybe_d6_euler36",
+      "order_d": 6,
+      "involutive_only": false,
+      "symmetry_breaking": "NONE (100% literal unreduced encoding)",
+      "cnf_vars": 8208,
+      "cnf_clauses": 265068,
+      "cnf_sha256": "73f27fcaeda466e8bbdd88da220de5def33ba2c83c1bdf6b248f974879324ed4",
+      "status": "UNSAT",
+      "seconds": 15.7841,
+      "drat_bytes": 14220765,
+      "drat_sha256": "7924e044b8f4707d1b6d8003b08bdf4523e560eafbd8d14ee553188509a08569"
+    }
+  ]
+}

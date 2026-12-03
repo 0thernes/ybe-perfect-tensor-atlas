@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "YbeAtlas"
+version = "1.0.0"
+defaultTargets = ["YbeAtlas", "PalomarSolution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "YbeAtlas"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "PalomarChallenge"

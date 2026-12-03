@@ -1,0 +1,45 @@
+# Build artifacts, local environments, and temporary outputs (Build Standard A12 & A24)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+
+# Lean 4 build cache
+lean/.lake/
+
+# Native compiled binaries & object files
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+c/*.o
+c/ybe_engine
+c/ybe_engine_asan
+c/ybe_fuzz
+cpp/*.o
+cpp/atlas_graph
+zig/*.obj
+zig/ybe_search
+zig/.zig-cache/
+rust/target/
+
+# LaTeX intermediates
+paper/build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+
+# Secrets & OS junk
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,28 @@
+name: Bug or Mathematical Defect Report
+description: Report a bug, Lean fidelity issue, numerical discrepancy, or broken command
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: taxonomy
+    attributes:
+      label: Finding Class (Build Standard 10-Class Taxonomy)
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Reproducible Evidence
+      description: Exact command, Lean theorem name, fixture path, or equation number.
+    validations:
+      required: true

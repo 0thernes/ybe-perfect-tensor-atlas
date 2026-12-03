@@ -1,0 +1,114 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Lean 4 Blueprint Dependency Specification for ybe-perfect-tensor-atlas
+\chapter{Yang--Baxter Perfect Tensors and the 25,600-Theorem Cycle-Set Atlas}
+
+\begin{definition}[YBESolution & StrongBiLatin]
+  \label{def:ybesol}
+  \lean{YbeAtlas.YBESolution}
+  \leanok
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{definition}
+
+\begin{theorem}[Universal Dual-Unitarity]
+  \label{thm:t1}
+  \lean{YbeAtlas.T1_universal_dual_unitarity}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Quartic Collision K(r) Dichotomies]
+  \label{thm:t2}
+  \lean{YbeAtlas.T2d_bilatin_iff_min_collision}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Indecomposability & Irretractability Rigidity]
+  \label{thm:t3ab}
+  \lean{YbeAtlas.T3a_bilatin_implies_indecomposable}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Constructive Rump Cycle-Set Bijection]
+  \label{thm:t3c}
+  \lean{YbeAtlas.T3c_rump_bijection_ybe_involutive}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Complete d=2 No-Go Theorem]
+  \label{thm:t3d}
+  \lean{YbeAtlas.T3d_no_bilatin_bijection_d2}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Cartesian Product Closure]
+  \label{thm:t3e}
+  \lean{YbeAtlas.T3e_prod_preserves_bilatin}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Weyl Trace Obstruction (Char 0 No-Go & p | m)]
+  \label{thm:t4ab}
+  \lean{YbeAtlas.T4b_charp_involutive_linear_bilatin_divisibility}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Artin–Schreier Realizations (d=4, 27)]
+  \label{thm:t4c}
+  \lean{YbeAtlas.T4c_artin_schreier_d4_and_d27_certified}
+  \leanok
+  \uses{thm:t4ab}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Universal Unimodular SL_4(Z) (All n >= 1, AME(4,36))]
+  \label{thm:t5ab}
+  \lean{YbeAtlas.T5b_universal_sl4_strong_bilatin}
+  \leanok
+  \uses{def:ybesol,thm:t3ab}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Pure-Unipotent Companion over Z]
+  \label{thm:t5c}
+  \lean{YbeAtlas.T5c_unipotent_companion_over_z}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Strict 4-Tier Quantum-Algebraic Hierarchy]
+  \label{thm:t6}
+  \lean{YbeAtlas.T6_four_tier_entanglement_hierarchy}
+  \leanok
+  \uses{thm:t2,thm:t3ab,thm:t3c}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Complete 160x160 = 25,600-Theorem Cycle-Set Atlas]
+  \label{thm:t7}
+  \lean{YbeAtlas.AtlasSummary.T7_landmark_equational_atlas_bundle}
+  \leanok
+  \uses{thm:t3c}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[14-CNOT Synthesis, 6q Braid, & Analytic QGT]
+  \label{thm:t8}
+  \lean{YbeAtlas.T8a_d4_perfect_tensor_14cnot_clifford}
+  \leanok
+  \uses{thm:t6}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}

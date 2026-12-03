@@ -1,0 +1,12 @@
+# Threat Model (`docs/threat-model.md`)
+
+Build Standard v1.2.0 (`B36`) threat analysis for a formally verified scientific research repository.
+
+| Threat ID | Asset at Risk | Attack / Failure Vector | Mitigation Implemented | Residual Risk |
+|---|---|---|---|---|
+| **T-01** | Lean 4 theorem soundness | Accidental `sorry`, `Classical.choice`, `native_decide`, or custom `axiom` | `VerifyAxioms.lean` asserts 54 declarations strictly in `[propext, Quot.sound]`; `scripts/verify_lean_six_kernels.py` runs 6 independent C++/Rust kernels + live tamper test; `scripts/check_readme_axioms.py` blocks README drift. | Kernel soundness bugs shared by all 6 kernels (negligible). |
+| **T-02** | Statement vacuity / definition gaming | Proving a tautology over an empty type or mismatched definition vs. paper | `NonVacuity.lean` (8 witnesses), `AdversarialTests.lean` (10 refutations), `PalomarChallenge.lean`/`comparator.json`, and `STATEMENT_FIDELITY.md` line-by-line audit. | Human review still needed to judge mathematical interest of statements. |
+| **T-03** | Vendored WASM tampering (`third_party/moonlab/`) | Supply-chain corruption of `moonlab.wasm` or `moonlab.js` | `scripts/replay_moonlab_wasm.mjs` asserts exact pinned SHA-256 digests before `WebAssembly.instantiate`, plus negative 13-CNOT tamper control. | Upstream Moonlab build provenance documented in `PROVENANCE.md`. |
+| **T-04** | Memory unsafety in native C11 / x86-64 ASM | Out-of-bounds buffer read/write or ABI register clobbering | `-Wall -Wextra -Werror`, ASan/UBSan sanitizer target in `c/Makefile`, bit-exact differential comparison against Safe Rust (`#![forbid(unsafe_code)]`) and Python. | Platform ABI differences outside x86-64 Windows/Linux (ASM guarded by `#ifdef USE_X64_ASM`). |
+| **T-05** | Citation hallucination or numerical drift | Fabricated DOIs, mismatched paper tables, or unpinned seeds | `scripts/check_citations.py` verifies all 19 DOIs/arXiv IDs live via Crossref & arXiv; `PREREGISTRATION.md` locks seeds; `MANIFEST.sha256` checksums all receipts and PDFs. | External API availability during live citation checks (`--offline` mode available). |
+| **T-06** | Secret leakage or build-output pollution | Accidental commit of `.env`, keys, `.lake/`, `target/`, `*.exe` | Strict `.gitignore`, `Audit-Repo.ps1` `hygiene` check, and report-only `gitleaks` in `.github/workflows/ci.yml`. | Low (repository requires zero secrets). |

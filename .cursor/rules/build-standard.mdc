@@ -1,0 +1,11 @@
+---
+description: Canonical project invariants and verification commands for ybe-perfect-tensor-atlas
+alwaysApply: true
+---
+
+Follow `AGENTS.md` as the single source of truth for this repository.
+Key invariants:
+1. Lean 4.35.0 `module` header on line 1, zero Mathlib, zero `Classical.choice`, zero `sorry` outside `PalomarChallenge.lean`, strict `[propext, Quot.sound]` ceiling audited by 6 kernels.
+2. Bit-exact 5-language native parity (`0a294da7a02a5110`) across x86-64 Assembly, ISO C11, ISO C++20, Zig 0.17.1, and Safe Rust 1.94.1 (`#![forbid(unsafe_code)]`).
+3. Never fabricate citations, DOIs, numbers, or test outcomes; tag all float64 numerics `numerical_approximation`.
+4. No git hooks, no commit signing, no PR templates, no Copilot files; informational CI only.

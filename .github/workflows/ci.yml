@@ -1,0 +1,133 @@
+name: CI Verification & Pages Pipeline (Informational)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  lean-six-kernel:
+    name: Lean 4.35.0 25,600-Theorem Atlas & Multi-Kernel Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.35.0 library, PalomarChallenge, and 6-kernel audit
+        run: |
+          python3 scripts/verify_lean_six_kernels.py
+          python3 scripts/check_readme_axioms.py
+
+  native-cross-platform:
+    name: Native Multi-Language Parity (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Safe Rust Clippy, Release Tests, and Canonical Digest
+        working-directory: rust
+        shell: bash
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+          OUT=$(cargo run --release -- ../fixtures/atlas_witness_zoo.json)
+          echo "$OUT"
+          echo "$OUT" | grep -q '"canonical_fnv1a_64": "0a294da7a02a5110"'
+      - name: ISO C11 Strict + ASan/UBSan + ISO C++20 (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror c/ybe_engine.c -o c/ybe_engine
+          ./c/ybe_engine --bench
+          cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined c/ybe_engine.c -o c/ybe_engine_asan
+          ./c/ybe_engine_asan --bench
+          c++ -std=c++20 -O3 -Wall -Wextra -Werror cpp/atlas_graph.cpp -o cpp/atlas_graph
+          ./cpp/atlas_graph fixtures/atlas_witness_zoo.json | grep -q '"canonical_fnv1a_64": "0a294da7a02a5110"'
+
+  python-wasm-and-security:
+    name: Python Pytest, Hypothesis, Moonlab WASM, and Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned Python dependencies
+        run: pip install -r requirements-lock.txt
+      - name: Verify SHA-256 manifest, Moonlab WASM, QGT/Haar, and pytest suite
+        run: |
+          python3 scripts/make_manifest.py --verify
+          node scripts/replay_moonlab_wasm.mjs
+          python3 scripts/run_qgt_and_haar.py
+          pytest -v tests/
+      - name: Secret hygiene scan (gitleaks, report-only)
+        continue-on-error: true
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  latex-and-release-provenance:
+    name: AMS-LaTeX White Paper, Clean-Room arXiv, SHA256SUMS & Provenance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tectonic 0.17.0
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Compile paper/main.tex with zero warnings and verify clean-room arXiv tarball
+        run: |
+          (cd paper && tectonic -X compile main.tex --outdir build --keep-intermediates --keep-logs)
+          ! (grep -E "Warning|Overfull|Underfull|Undefined|Error" paper/build/main.log | grep -v "Package: infwarerr")
+          TMP=$(mktemp -d)
+          tar -xzf dist/arxiv_submission.tar.gz -C "$TMP"
+          (cd "$TMP" && tectonic -X compile main.tex --keep-logs)
+          ! (grep -E "Warning|Overfull|Underfull|Undefined|Error" "$TMP/main.log" | grep -v "Package: infwarerr")
+          sha256sum dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf dist/arxiv_submission.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+      - name: Attest build provenance on tagged releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/*"
+
+  deploy-pages:
+    name: Deploy Interactive Atlas Explorer & Blueprint to GitHub Pages
+    needs: [python-wasm-and-security]
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage static site and Blueprint
+        run: |
+          mkdir -p _site
+          cp -r site/* _site/
+          if [ -d blueprint/web ]; then mkdir -p _site/blueprint && cp -r blueprint/web/* _site/blueprint/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

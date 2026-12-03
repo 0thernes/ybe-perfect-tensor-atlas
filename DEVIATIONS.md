@@ -1,0 +1,6 @@
+# Deviations from Pre-Registration (`DEVIATIONS.md`)
+
+- **Pre-Registration Reference:** `PREREGISTRATION.md` (registered 2026-12-03 prior to running empirical scripts).
+- **Deviations Recorded:**
+  1. **Test 1D (Tamper threshold & Choi cut behavior — clarification, not protocol breach):** Dropping the 14th CNOT `(0 → 1)` from the 14-CNOT `cs_4_12` circuit acts as a local unitary on output ququart `C`, so it preserves the 8-qubit Choi `AD|BC` entropy (`4.0` bits) while violently breaking the 6-qubit Yang–Baxter braid identity (`max_abs_amp_diff = 1.000000`, far exceeding the pre-registered `> 0.5` detection threshold) AND breaking `R_4^2 = I`! In Figure 3(a), we therefore compare `tier4_ybe` (`4.0 / 4.0 / 4.0`) against `SWAP_4` (`4.0 / 4.0 / 0.0`) and `Identity_16` (`4.0 / 0.0 / 4.0`) while reporting the exact `1.000000` tampered 6-qubit braid discrepancy in the panel title and `results/moonlab_replay_receipt.json`.
+  2. **All other pre-registered parameters (`H1`–`H3`):** Zero deviations. Exact seeds `20260401 + 1009 * s` (`s = 0..9`), sample budget `2,000` Haar product states per seed × 4 tiers = `80,000` states, finite-difference step `1e-6`, and Holm–Bonferroni correction at $\alpha = 0.05$ were executed verbatim as pre-registered.

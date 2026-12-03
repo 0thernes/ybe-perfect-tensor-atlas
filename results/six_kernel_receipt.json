@@ -1,0 +1,78 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_4_35_0_core": {
+      "status": "PASS",
+      "seconds": 0.232
+    },
+    "leanchecker_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 54.513
+    },
+    "leanchecker_paranoid_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 66.093
+    },
+    "con_leche_verified": {
+      "status": "PASS",
+      "seconds": 12.104
+    },
+    "con_ron_verified": {
+      "status": "PASS",
+      "seconds": 12.495
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "seconds": 67.079,
+      "stdout": "Checked 87026 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "lean4lean_probe": {
+      "status": "INCOMPATIBLE_OLEAN_HEADER",
+      "returncode": 1,
+      "seconds": 2.541,
+      "note": "lean4lean found a problem in PalomarSolution:\nfailed to read file 'Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\ybe-perfect-tensor-atlas\\lean\\.lake\\build\\lib\\lean\\PalomarSolution.olean', incompatible header"
+    }
+  },
+  "atomic_atlas": {
+    "positive_implications": 6400,
+    "negative_refutations": 19200,
+    "total_atomic_theorems": 25600,
+    "blocks": 16
+  },
+  "palomar_check": {
+    "status": "PASS",
+    "challenge_lines": 180,
+    "challenge_bytes": 8876,
+    "matched_theorems": 20,
+    "zero_sorry_in_solution": true
+  },
+  "tamper_test": {
+    "status": "PASS",
+    "injected_fault": "Replaced prove_t4a body with `by sorry`",
+    "detected_sorryAx": true,
+    "detected_nonzero_exit": false
+  },
+  "axioms_audit": {
+    "status": "PASS",
+    "audited_declarations": 54,
+    "zero_classical_choice": true,
+    "zero_sorryAx": true,
+    "zero_native_decide": true,
+    "max_axiom_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sha256_verbatim": "4b713f5adb6755f29e9b510a70ee1987fdb4e0ff9897c1da003813b1da7331d7"
+  },
+  "passed_kernel_count": 6,
+  "passed_kernels": [
+    "lean_4_35_0_core",
+    "leanchecker_fresh",
+    "leanchecker_paranoid_fresh",
+    "con_leche_verified",
+    "con_ron_verified",
+    "nanoda_bin"
+  ]
+}

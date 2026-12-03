@@ -12,8 +12,8 @@
     "bench_200k_cs4_12": {
       "iters": 200000,
       "K": 16,
-      "c11_ms": 10.0,
-      "x64_asm_ms": 12.0,
+      "c11_ms": 15.0,
+      "x64_asm_ms": 17.0,
       "parity": "EXACT"
     }
   },
@@ -44,6 +44,9 @@
       11
     ],
     "cs_4_12_exact_K": 16,
+    "gl4f2_group_order": 20160,
+    "cs_4_12_exact_min_cnot": 7,
+    "gl4f2_ball3_size": 651,
     "status": "PASS"
   },
   "rust_1_94_1_oracle": {
@@ -63,6 +66,9 @@
       11,
       13
     ],
+    "gl4f2_group_order": 20160,
+    "cs_4_12_exact_min_cnot": 7,
+    "gl4f2_ball3_size": 651,
     "canonical_fnv1a_64": "0a294da7a02a5110"
   }
 }

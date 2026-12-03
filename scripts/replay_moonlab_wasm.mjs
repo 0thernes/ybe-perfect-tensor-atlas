@@ -54,6 +54,11 @@ const GATES_14CNOT = [
   [0, 3], [0, 1], [1, 0], [0, 1],
 ];
 
+// Globally optimal 7-CNOT pure-CNOT circuit from Lean Theorems T10a & T10b (zero X gates, zero ancillas!)
+const GATES_7CNOT_OPT = [
+  [0, 2], [1, 0], [3, 2], [2, 1], [2, 3], [0, 2], [3, 0],
+];
+
 // Reference `tier4_ybe` (`cs_4_12`) tables from Lean QuantumBridge.lean
 const CS4_12_MUL = [
   0, 1, 3, 2,
@@ -374,6 +379,139 @@ for (let idx = 0; idx < 64; idx++) {
 const tamperChoi = runChoi8Qubit(GATES_TAMPERED_13);
 assert.ok(tamperMax6qDiff > 0.5, `Expected tampered 13-CNOT braid failure, got ${tamperMax6qDiff}`);
 
+// ============================================================================
+// TEST 2 (v1.1.0): GLOBALLY OPTIMAL 7-CNOT CIRCUIT REPLAY (T10a & T10b!)
+// ============================================================================
+let opt7Max4qErr = 0;
+let opt7Max4qInvErr = 0;
+let opt7Vs14MaxDiff = 0;
+for (let x = 0; x < 4; x++) {
+  for (let y = 0; y < 4; y++) {
+    const inIdx = encodeXY(x, y);
+    const expIdx = encodeXY(tier4Lam(x, y), tier4Rho(x, y));
+    const ptr7 = allocState(4);
+    const ptr14 = allocState(4);
+    try {
+      for (let q = 0; q < 4; q++) {
+        if ((inIdx >> q) & 1) {
+          mod._gate_pauli_x(ptr7, q);
+          mod._gate_pauli_x(ptr14, q);
+        }
+      }
+      applyR4(ptr7, [0, 1, 2, 3], GATES_7CNOT_OPT);
+      applyR4(ptr14, [0, 1, 2, 3], GATES_14CNOT);
+      const sv7 = readStateVector(ptr7, 4);
+      const sv14 = readStateVector(ptr14, 4);
+      const eqd = maxAmpDiff(sv7, sv14);
+      if (eqd > opt7Vs14MaxDiff) opt7Vs14MaxDiff = eqd;
+      for (let i = 0; i < 16; i++) {
+        const expRe = i === expIdx ? 1.0 : 0.0;
+        const d = Math.hypot(sv7.re[i] - expRe, sv7.im[i]);
+        if (d > opt7Max4qErr) opt7Max4qErr = d;
+      }
+      applyR4(ptr7, [0, 1, 2, 3], GATES_7CNOT_OPT);
+      const sv7Inv = readStateVector(ptr7, 4);
+      for (let i = 0; i < 16; i++) {
+        const expRe = i === inIdx ? 1.0 : 0.0;
+        const d = Math.hypot(sv7Inv.re[i] - expRe, sv7Inv.im[i]);
+        if (d > opt7Max4qInvErr) opt7Max4qInvErr = d;
+      }
+    } finally {
+      freeState(ptr7);
+      freeState(ptr14);
+    }
+  }
+}
+assert.ok(opt7Max4qErr < 1e-12, `Optimal 7-CNOT 4q err: ${opt7Max4qErr}`);
+assert.ok(opt7Max4qInvErr < 1e-12, `Optimal 7-CNOT 4q inv err: ${opt7Max4qInvErr}`);
+assert.ok(opt7Vs14MaxDiff < 1e-12, `Optimal 7-CNOT vs 14-CNOT diff: ${opt7Vs14MaxDiff}`);
+
+let opt7Max6qBasisDiff = 0;
+for (let idx = 0; idx < 64; idx++) {
+  const pL = allocState(6);
+  const pR = allocState(6);
+  try {
+    prep6QubitState(pL, "basis", idx);
+    applyR4(pL, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    applyR4(pL, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    applyR4(pL, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    const svL = readStateVector(pL, 6);
+
+    prep6QubitState(pR, "basis", idx);
+    applyR4(pR, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    applyR4(pR, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    applyR4(pR, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    const svR = readStateVector(pR, 6);
+
+    const d = maxAmpDiff(svL, svR);
+    if (d > opt7Max6qBasisDiff) opt7Max6qBasisDiff = d;
+  } finally {
+    freeState(pL);
+    freeState(pR);
+  }
+}
+assert.ok(opt7Max6qBasisDiff < 1e-12, `Optimal 7-CNOT 6q basis braid diff: ${opt7Max6qBasisDiff}`);
+
+const opt7SuperDiffs = {};
+for (const kind of superKinds) {
+  const pL = allocState(6);
+  const pR = allocState(6);
+  try {
+    prep6QubitState(pL, kind, 0);
+    applyR4(pL, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    applyR4(pL, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    applyR4(pL, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    const svL = readStateVector(pL, 6);
+
+    prep6QubitState(pR, kind, 0);
+    applyR4(pR, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    applyR4(pR, [0, 1, 2, 3], GATES_7CNOT_OPT);
+    applyR4(pR, [2, 3, 4, 5], GATES_7CNOT_OPT);
+    const svR = readStateVector(pR, 6);
+
+    const d = maxAmpDiff(svL, svR);
+    opt7SuperDiffs[kind] = d;
+    assert.ok(d < 1e-12, `Optimal 7-CNOT 6q superposition (${kind}) braid diff: ${d}`);
+  } finally {
+    freeState(pL);
+    freeState(pR);
+  }
+}
+
+const opt7Ame44Cert = runChoi8Qubit(GATES_7CNOT_OPT);
+for (const [cutName, st] of Object.entries(opt7Ame44Cert)) {
+  assert.ok(st.frob_dist_to_max_mixed < 1e-12, `Optimal 7-CNOT AME(4,4) cut ${cutName} err: ${st.frob_dist_to_max_mixed}`);
+  assert.ok(Math.abs(st.renyi2_bits - 4.0) < 1e-12, `Optimal 7-CNOT AME(4,4) cut ${cutName} S2 != 4: ${st.renyi2_bits}`);
+}
+
+const GATES_TAMPERED_6 = GATES_7CNOT_OPT.slice(0, 6);
+let tamper6Max6qDiff = 0;
+for (let idx = 0; idx < 64; idx++) {
+  const pL = allocState(6);
+  const pR = allocState(6);
+  try {
+    prep6QubitState(pL, "basis", idx);
+    applyR4(pL, [0, 1, 2, 3], GATES_TAMPERED_6);
+    applyR4(pL, [2, 3, 4, 5], GATES_TAMPERED_6);
+    applyR4(pL, [0, 1, 2, 3], GATES_TAMPERED_6);
+    const svL = readStateVector(pL, 6);
+
+    prep6QubitState(pR, "basis", idx);
+    applyR4(pR, [2, 3, 4, 5], GATES_TAMPERED_6);
+    applyR4(pR, [0, 1, 2, 3], GATES_TAMPERED_6);
+    applyR4(pR, [2, 3, 4, 5], GATES_TAMPERED_6);
+    const svR = readStateVector(pR, 6);
+
+    const d = maxAmpDiff(svL, svR);
+    if (d > tamper6Max6qDiff) tamper6Max6qDiff = d;
+  } finally {
+    freeState(pL);
+    freeState(pR);
+  }
+}
+const tamper6Choi = runChoi8Qubit(GATES_TAMPERED_6);
+assert.ok(tamper6Max6qDiff > 0.5, `Expected tampered 6-CNOT braid failure, got ${tamper6Max6qDiff}`);
+
 const receipt = {
   engine: "Tsotchke Moonlab WebAssembly (unmodified vendored third_party/moonlab)",
   epistemic_tag: "numerical_approximation_and_live_wasm_statevector_replay",
@@ -383,6 +521,14 @@ const receipt = {
     x_gates: 0,
     ancillas: 0,
     gates_ctrl_tgt: GATES_14CNOT,
+  },
+  circuit_7cnot_optimal: {
+    gate_count: GATES_7CNOT_OPT.length,
+    x_gates: 0,
+    ancillas: 0,
+    globally_optimal_in_gl4f2: true,
+    lean_theorems: ["T10a_d4_perfect_tensor_7cnot_optimal", "T10b_d4_perfect_tensor_no_6cnot_circuit"],
+    gates_ctrl_tgt: GATES_7CNOT_OPT,
   },
   test_1a_4qubit_basis: {
     basis_states_checked: 16,
@@ -410,11 +556,40 @@ const receipt = {
     detected: tamperMax6qDiff > 0.5,
     status: "PASS",
   },
+  test_2a_optimal_7cnot_4qubit_basis: {
+    basis_states_checked: 16,
+    max_abs_amp_err_vs_lean_T10a: opt7Max4qErr,
+    max_abs_involution_err: opt7Max4qInvErr,
+    max_abs_diff_vs_14cnot: opt7Vs14MaxDiff,
+    status: "PASS",
+  },
+  test_2b_optimal_7cnot_6qubit_braid: {
+    basis_states_checked: 64,
+    max_abs_amp_diff_basis: opt7Max6qBasisDiff,
+    superposition_states_max_abs_diff: opt7SuperDiffs,
+    status: "PASS",
+  },
+  test_2c_optimal_7cnot_8qubit_ame44_choi: {
+    qubits: 8,
+    hilbert_dim: 256,
+    tier4_ybe_cs4_12_optimal_7cnot: opt7Ame44Cert,
+    status: "PASS",
+  },
+  test_2d_optimal_7cnot_negative_tamper_control: {
+    fault: "Dropped 7th CNOT (3 -> 0)",
+    tampered_6q_braid_max_diff: tamper6Max6qDiff,
+    tampered_8q_AB_CD_renyi2_bits: tamper6Choi["AB|CD_unitarity"].renyi2_bits,
+    tampered_8q_AC_BD_renyi2_bits: tamper6Choi["AC|BD_dual_unitarity"].renyi2_bits,
+    tampered_8q_AD_BC_renyi2_bits: tamper6Choi["AD|BC_two_unitarity"].renyi2_bits,
+    detected: tamper6Max6qDiff > 0.5,
+    status: "PASS",
+  },
 };
 
 const outPath = fileURLToPath(new URL("moonlab_replay_receipt.json", RESULTS_DIR));
 writeFileSync(outPath, JSON.stringify(receipt, null, 2) + "\n", "utf-8");
-console.log("PASS: Live Tsotchke Moonlab WASM Replay (4q basis, 6q braid, 8q AME(4,4) Choi perfect tensor, negative control)!");
-console.log(`  4q max err: ${max4qErr.toExponential(3)} | 6q braid max diff: ${max6qBasisDiff.toExponential(3)}`);
-console.log(`  8q AME(4,4) S2 bits: AB|CD=${ame44Cert["AB|CD_unitarity"].renyi2_bits.toFixed(12)}, AC|BD=${ame44Cert["AC|BD_dual_unitarity"].renyi2_bits.toFixed(12)}, AD|BC=${ame44Cert["AD|BC_two_unitarity"].renyi2_bits.toFixed(12)}`);
-console.log(`  8q SWAP baseline AD|BC S2 bits: ${swapBaseline["AD|BC_two_unitarity"].renyi2_bits.toFixed(12)} | Tamper 6q diff: ${tamperMax6qDiff.toFixed(6)}`);
+console.log("PASS: Live Tsotchke Moonlab WASM Replay (14-CNOT & Globally Optimal 7-CNOT: 4q basis, 6q braid, 8q AME(4,4) Choi, negative controls)!");
+console.log(`  14-CNOT 4q err: ${max4qErr.toExponential(3)} | 6q braid diff: ${max6qBasisDiff.toExponential(3)} | Tamper13 diff: ${tamperMax6qDiff.toFixed(6)}`);
+console.log(`   7-CNOT 4q err: ${opt7Max4qErr.toExponential(3)} | 6q braid diff: ${opt7Max6qBasisDiff.toExponential(3)} | vs14 diff: ${opt7Vs14MaxDiff.toExponential(3)} | Tamper6 diff: ${tamper6Max6qDiff.toFixed(6)}`);
+console.log(`   7-CNOT 8q AME(4,4) S2 bits: AB|CD=${opt7Ame44Cert["AB|CD_unitarity"].renyi2_bits.toFixed(12)}, AC|BD=${opt7Ame44Cert["AC|BD_dual_unitarity"].renyi2_bits.toFixed(12)}, AD|BC=${opt7Ame44Cert["AD|BC_two_unitarity"].renyi2_bits.toFixed(12)}`);
+console.log(`   8q SWAP baseline AD|BC S2 bits: ${swapBaseline["AD|BC_two_unitarity"].renyi2_bits.toFixed(12)} | Tamper6 AD|BC S2: ${tamper6Choi["AD|BC_two_unitarity"].renyi2_bits.toFixed(6)}`);

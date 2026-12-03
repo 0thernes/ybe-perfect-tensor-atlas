@@ -39,6 +39,9 @@ def main() -> int:
     assert cpp_out["undecided_pairs"] == 0
     assert rust_out["class_positive_pairs"] == 100 and rust_out["class_negative_pairs"] == 300
     assert rust_out["sl4_z_verified"] is True
+    assert rust_out["gl4f2_group_order"] == zig_out["gl4f2_group_order"] == 20160
+    assert rust_out["cs_4_12_exact_min_cnot"] == zig_out["cs_4_12_exact_min_cnot"] == 7
+    assert rust_out["gl4f2_ball3_size"] == zig_out["gl4f2_ball3_size"] == 651
     assert "d=5: total=88" in c_enum_out and "d=4: total=23" in c_enum_out
 
     receipt = {

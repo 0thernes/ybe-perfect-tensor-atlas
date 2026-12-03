@@ -1,7 +1,7 @@
 # AGENTS.md — Canonical Agent Instructions for `ybe-perfect-tensor-atlas`
 
 ## 1. Purpose & Architecture
-`ybe-perfect-tensor-atlas` is a zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization, five-language compiled verification suite (x86-64 Assembly, ISO C11, ISO C++20, Zig 0.17.1, Safe Rust 1.94.1), live Tsotchke Moonlab WebAssembly quantum circuit replay, pre-registered QGTL/Haar empirical benchmark, and AMS-LaTeX academic monograph investigating Yang–Baxter 2-unitary perfect tensors and a 100%-closed $160 \times 160 = 25{,}600$-theorem Cycle-Set Equational Atlas.
+`ybe-perfect-tensor-atlas` (`v1.1.0`) is a zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization (**68,037 atomic theorems** = 25,600 Cycle-Set Equational Atlas + 42,437 strictly irreducible pure-RUP LRAT no-go theorems at $d=3,5,6$, plus global 7-CNOT optimality over $\mathrm{GL}_4(\mathbb{F}_2)$), five-language compiled verification suite (x86-64 Assembly, ISO C11, ISO C++20, Zig 0.17.1, Safe Rust 1.94.1), live Tsotchke Moonlab WebAssembly quantum circuit replay, pre-registered QGTL/Haar empirical benchmark, and 18-page AMS-LaTeX academic monograph.
 
 ## 2. Hard Invariants (NEVER Violate)
 1. **Lean 4.35.0 Trust Ceiling:**
@@ -35,9 +35,9 @@
 - Verify SHA-256 manifest: `python3 scripts/make_manifest.py --verify`
 
 ## 4. Key Map
-- `lean/` — Lean 4.35.0 library (`YbeAtlas.Core`, `LinearPerfectTensors`, `QuantumBridge`, `CycleSetLaws`, `Witnesses`, `Matrix/Block00..15`, `AtlasSummary`, `NonVacuity`, `AdversarialTests`, `PalomarChallenge`, `PalomarSolution`, `VerifyAxioms`, `STATEMENT_FIDELITY.md`).
+- `lean/` — Lean 4.35.0 library (`YbeAtlas.Core`, `LinearPerfectTensors`, `QuantumBridge`, `CycleSetLaws`, `Witnesses`, `Matrix/Block00..15`, `AtlasSummary`, `RupCore`, `NoGoD3`, `NoGoD5/`, `NoGoD6/`, `CnotOptimal`, `NonVacuity`, `AdversarialTests`, `PalomarChallenge`, `PalomarSolution`, `VerifyAxioms`, `STATEMENT_FIDELITY.md`).
 - `asm/`, `c/`, `cpp/`, `zig/`, `rust/` — Five compiled native verification engines.
 - `third_party/moonlab/` — Unmodified SHA-256 pinned Tsotchke Moonlab WASM runtime.
 - `fixtures/` & `results/` — Machine-readable datasets and verification receipts.
-- `paper/` & `dist/` — AMS-LaTeX source, live-verified `references.bib`, 4 vector figures, frozen PDF & arXiv tarball.
-- `blueprint/` & `site/` — Lean Blueprint dependency graph & interactive HTML atlas explorer.
+- `paper/` & `dist/` — AMS-LaTeX source, live-verified `references.bib`, 5 vector figures, frozen 18-page PDF & arXiv tarball.
+- `blueprint/` & `site/` — 20-node Lean Blueprint dependency graph & interactive HTML atlas explorer.

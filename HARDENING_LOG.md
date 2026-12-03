@@ -48,3 +48,42 @@ Complete record of **3 full, distinct, end-to-end hardening cycles** executed ac
 | **H3-03** | `dilemma` | `site/index.html` vs `blueprint/web/index.html` relative links | Deployed GitHub Pages merges `blueprint/web/` into `_site/blueprint/` (`../index.html` resolves cleanly), whereas opening raw files directly from the repo tree puts `site/` and `blueprint/web/` in sibling folders. | Standardized on GitHub Pages deployment paths (verified in `.github/workflows/ci.yml` `deploy-pages` job) and documented local navigation cleanly in `README.md`. |
 | **H3-04** | `issue` | `pytest` on Windows bracketed paths `[Vibe Coded (AI)]` | Passing an absolute bracketed path to `pytest` causes pytest to interpret `[...]` as a parametrize node ID. | Documented in `docs/configuration.md` and `AGENTS.md`; running `pytest -v tests` from repository root passes **11/11 tests in 0.62 s**. |
 | **H3-05** | `gap` | `A23` (Git history on `main`) & `MANIFEST.sha256` | Pre-commit audit flagged `A23` (`no commits yet`) and required final manifest regeneration after Cycle 2 paper/figure updates. | Regenerated `MANIFEST.sha256`, `CHECKSUMS.sha256`, and `data/MANIFEST.sha256`, verified `--verify` (0 mismatches), committed cleanly to `main` with `Alexander Stephen Donahue <0_0@0thernes.art>`, tagged `v1.0.0`, and re-ran `Audit-Repo.ps1` (**100.0% — 79/79 applicable checks PASS**!). |
+
+---
+
+## `v1.1.0` Extension — Three Additional Full Hardening Cycles (Cycles 4–6)
+
+### Cycle 4 (`v1.1.0` Pass 1) — Constructive Zero-Axiom RUP Kernel, `Stab(0)` Classification & `CnotOptimal` Rigor
+
+**Scope:** `lean/YbeAtlas/RupCore.lean`, `scripts/generate_lrat_lean.py`, `lean/YbeAtlas/NoGoD3.lean`, `NoGoD5/`, `NoGoD6/` (66 new Lean files, 42,437 pure-RUP theorems), and `lean/YbeAtlas/CnotOptimal.lean`.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H4-01** | `hole` | `lean/YbeAtlas/RupCore.lean` | Initial finite pigeonhole (`fin_inj_surj_neg`, `fin_pair_inj_surj_neg`) using `List.Nodup` + `List.erase` + `omega` silently pulled `Classical.choice` into every `atleast1` original clause. | Replaced with pure structural `InList` / `Distinct` / `eraseDec` + 2-line `nat_beq_refl` + `rfl` inequality checks. Verified via `#print axioms`: **every single `RupCore` helper and `orig_*` lemma has ZERO axioms (`does not depend on any axioms`)**! |
+| **H4-02** | `hole` | `lean/YbeAtlas/NoGoD6/Stab0.lean` | `Fin.instBEq` (`==`) and simultaneous `match k, hk, hr` splitters pulled `Classical.choice` into `exists_stab0_canon`. | Replaced with structural `beq6` (`Nat.beq`), `nat_eq_of_beq6`, `or_false_elim`, and single-variable `k` recursion. Verified via `#print axioms`: `exists_stab0_canon` dropped cleanly to `[propext]` ONLY (0 `Classical.choice`). |
+| **H4-03** | `bug` | `scripts/generate_lrat_lean.py` | Deduplicating literals in original clauses shrank `W2_def` from 3 literals to 2 when `x = y` and `z = u1 = v`, causing `IndexError` against `orig_W2_def`'s 3 positional arguments; unused `h`/`hr0`/`a_i` binders triggered linter warnings. | Kept positional `hlits` for original clauses (deduplicating only when counting unassigned literals) and prefixed unused binders with `_`. All 42,437 theorems across `NoGoD3`, `NoGoD5`, `NoGoD6` built with **0 warnings, 0 errors**. |
+| **H4-04** | `conflict` | `scripts/generate_lrat_lean.py` (`NoGoD6`) | `S_6` conjugacy under `Stab(0)` (`π(0) = 0`) has **19** exact orbits (`7+5+3+2+1+1`), not 11 (which is full `S_6` conjugacy without fixing row `0`). | Computed exact 19 `Stab(0)` orbits covering all 720 permutations and proved the complete 19-orbit classification constructively inside `Stab0.lean`. |
+| **H4-05** | `dilemma` | `lean/YbeAtlas/CnotOptimal.lean` | Naive `Array`/BFS verification over 65,536 states would bloat kernel checking across Rust checkers (`con-leche`, `con-ron`, `nanoda_bin`). | Invented exact **meet-in-the-middle balanced BST separation** ($\mathrm{Ball}_3(I_4) \cap \mathrm{Ball}_3(\text{target}) = \emptyset$, $651 \cap 651 = \emptyset$) checked over $13^3 + 13^3 = 4{,}394$ padded 3-step paths by pure `rfl` in 22 s (0 `Classical.choice`). |
+
+---
+
+### Cycle 5 (`v1.1.0` Pass 2) — Six-Kernel 130,560-Decl Audit, Live Irreducibility Tamper, Moonlab 7-CNOT & Visual Manuscript Polish
+
+**Scope:** All 6 independent Lean kernels on 130,560 exported declarations, dual live tamper tests, live Moonlab WASM 7-CNOT replay, Rust/Zig `GL_4(𝔽_2)` BFS cross-checks, Figures 3 & 5, `social-preview.png`, and all 18 rendered PDF pages.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H5-01** | `blindspot` | `scripts/make_figures.py` (`make_fig3`) | Initial draft of Figure 3(a) hardcoded `3.0` for the tampered 6-CNOT `AC|BD` cut instead of reading it from `results/moonlab_replay_receipt.json`. | Exported all three tampered 6-CNOT Choi cuts (`AB|CD`, `AC|BD`, `AD|BC`) directly from live Moonlab WASM (`4.0, 3.0, 3.0`) and bound all bars in `make_fig3` strictly to live receipt JSON. |
+| **H5-02** | `issue` | `paper/figures/fig5_lrat_and_gl4f2_optimality.png` | Visual inspection via `read_file` caught the Depth-7 callout box overlapping bar 6 (`7,530`), then its arrow crossing the `"5,316"` bar label on the second pass. | Relocated callout box into the open upper-right quadrant (`x = 6.65, y = 6350`) pointing cleanly straight down to bar 7 (`4,058`); visually re-verified 0 overlaps. |
+| **H5-03** | `issue` | `paper/main.tex` (Tectonic log & Page 1 PNG) | Initial `v1.1.0` compile had 3 overfull `\hbox`es (lines 503, 522, Table 8), and visual inspection of `page_01.png` caught `amsart` pushing the entire Abstract onto Page 2! | Tightened Table 8 column widths & line phrasing (0 Tectonic warnings!) and condensed the Abstract to 3 punchy paragraphs preserving every metric; visually verified Page 1 holds Title + Author + full Abstract + MSC/Keywords cleanly on 18 total pages with **0 warnings / 0 overfull / 0 underfull** on clean-room `arxiv_submission.tar.gz`. |
+| **H5-04** | `gap` | `lean/YbeAtlas/NonVacuity.lean` & `scripts/verify_lean_six_kernels.py` | Needed formal proof that `IsTwoUnitary` is non-vacuously inhabited (so `T9a`–`T9c` are non-vacuous) AND live empirical proof that deleting an irreducible LRAT theorem breaks `T9b`. | Added `nv9_isTwoUnitary_inhabited_at_d4`, `nv10_optimal7cnot_inhabited`, `adv11`, `adv12`, AND live tamper test 2 deleting `YbeAtlas.NoGoD5.s_3500` (fails `lake build YbeAtlas.NoGoD5` with `rc=1` in 7.9 s), plus 100.0% backward-reachability audit over all 42,437 theorems in `deep_hardening_scan.py`. |
+
+---
+
+### Cycle 6 (`v1.1.0` Pass 3) — Full Cross-Repo Sync, Cryptographic Manifests, Pytest & 100% Build Standard Closure
+
+**Scope:** Version sync (`1.1.0`) across all 7 manifests, `deep_hardening_scan.py` (226+ files, 94 `.lean` files, 42,437 backward-reachability graph check), `check_readme_axioms.py` (70 declarations), `check_citations.py`, `pytest -v tests`, `MANIFEST.sha256` / `CHECKSUMS.sha256` / `data/MANIFEST.sha256`, `Audit-Repo.ps1`, and clean `v1.1.0` commit & tag on `main`.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H6-01** | `conflict` | `README.md`, `CHANGELOG.md`, `REPLICATION.md`, `llms*.txt`, `AGENTS.md`, `docs/*`, `formalization.yaml` | Needed every doc and machine manifest synchronized from `v1.0.0` (`25,600` / `54` / `87,026` / `14p`) to `v1.1.0` (`68,037` / `70` / `130,560` / `18p` / `7-CNOT`). | Synchronized all manifests, docs, Blueprint (20/20 nodes), static explorer, and social preview; verified `deep_hardening_scan.py` (**0 findings**), `check_readme_axioms.py` (**70/70 exact match**), `pytest -v tests` (**13/13 PASS**), `make_manifest.py --verify` (**0 mismatches**), and `Audit-Repo.ps1` (**100.0% PASS**). |

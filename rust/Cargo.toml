@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [package]
 name = "ybe_atlas_oracle"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Safe Rust (#![forbid(unsafe_code)]) independent reference verifier for the Yang-Baxter Perfect-Tensor & Cycle-Set Equational Atlas"

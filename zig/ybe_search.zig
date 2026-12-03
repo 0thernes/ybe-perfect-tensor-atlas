@@ -298,6 +298,54 @@ fn verifyArtinSchreierPrime(comptime p: usize) bool {
     return true;
 }
 
+fn applyCnotMat(c: usize, t: usize, m: u16) u16 {
+    var r = [4]u16{ (m >> 12) & 15, (m >> 8) & 15, (m >> 4) & 15, m & 15 };
+    r[t] ^= r[c];
+    return (r[0] << 12) | (r[1] << 8) | (r[2] << 4) | r[3];
+}
+
+const Gl4BfsResult = struct {
+    order: usize,
+    min_cnot: u8,
+    ball3: usize,
+};
+
+fn verifyGl4F2Bfs() Gl4BfsResult {
+    const ident: u16 = (8 << 12) | (4 << 8) | (2 << 4) | 1;
+    const target: u16 = (6 << 12) | (15 << 8) | (7 << 4) | 10;
+    var dist: [65536]u8 = @splat(255);
+    var queue: [20160]u16 = undefined;
+    var head: usize = 0;
+    var tail: usize = 0;
+    dist[ident] = 0;
+    queue[tail] = ident;
+    tail += 1;
+    var ball3: usize = 0;
+    while (head < tail) {
+        const u = queue[head];
+        head += 1;
+        const du = dist[u];
+        if (du <= 3) ball3 += 1;
+        for (0..4) |c| {
+            for (0..4) |t| {
+                if (c != t) {
+                    const v = applyCnotMat(c, t, u);
+                    if (dist[v] == 255) {
+                        dist[v] = du + 1;
+                        queue[tail] = v;
+                        tail += 1;
+                    }
+                }
+            }
+        }
+    }
+    const opt7 = [7][2]usize{ .{ 0, 2 }, .{ 1, 0 }, .{ 3, 2 }, .{ 2, 1 }, .{ 2, 3 }, .{ 0, 2 }, .{ 3, 0 } };
+    var cur: u16 = ident;
+    for (opt7) |g| cur = applyCnotMat(g[0], g[1], cur);
+    if (cur != target) exit(5);
+    return .{ .order = tail, .min_cnot = dist[target], .ball3 = ball3 };
+}
+
 pub fn main() void {
     var unimodular_ok: usize = 0;
     for (2..13) |nu| {
@@ -344,10 +392,13 @@ pub fn main() void {
     }
     if (K4 != 16) exit(3);
 
-    var buf: [512]u8 = @splat(0);
-    const msg = std.fmt.bufPrint(buf[0..511],
-        "{{\n  \"engine\": \"zig_0_17_1_ybe_search\",\n  \"unimodular_sl4_mod_n_verified\": {d},\n  \"unimodular_n_range\": \"2..12 (d=4..144 including d=36)\",\n  \"artin_schreier_primes_verified\": [2, 3, 5, 7, 11],\n  \"cs_4_12_exact_K\": {d},\n  \"status\": \"PASS\"\n}}",
-        .{ unimodular_ok, K4 },
+    const bfs = verifyGl4F2Bfs();
+    if (bfs.order != 20160 or bfs.min_cnot != 7 or bfs.ball3 != 651) exit(6);
+
+    var buf: [640]u8 = @splat(0);
+    const msg = std.fmt.bufPrint(buf[0..639],
+        "{{\n  \"engine\": \"zig_0_17_1_ybe_search\",\n  \"unimodular_sl4_mod_n_verified\": {d},\n  \"unimodular_n_range\": \"2..12 (d=4..144 including d=36)\",\n  \"artin_schreier_primes_verified\": [2, 3, 5, 7, 11],\n  \"cs_4_12_exact_K\": {d},\n  \"gl4f2_group_order\": {d},\n  \"cs_4_12_exact_min_cnot\": {d},\n  \"gl4f2_ball3_size\": {d},\n  \"status\": \"PASS\"\n}}",
+        .{ unimodular_ok, K4, bfs.order, bfs.min_cnot, bfs.ball3 },
     ) catch exit(4);
     buf[msg.len] = 0;
     _ = puts(@ptrCast(&buf[0]));

@@ -2,7 +2,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1.
 standard: "1.2.0"
 name: "ybe-perfect-tensor-atlas"
-description: "Yang-Baxter perfect tensors, Artin-Schreier and SL_4(Z) braiding rigidity, and a 6-kernel Lean 4 25,600-theorem Cycle-Set Equational Atlas"
+description: "Yang-Baxter perfect tensors, Artin-Schreier and SL_4(Z) braiding rigidity, 42,437 irreducible pure-RUP LRAT no-go theorems, global 7-CNOT optimality over GL_4(F_2), and a 6-kernel 68,037-theorem Lean 4 atlas"
 owner: "Alexander Stephen Donahue (0thernes)"
 year: "2026"
 project_type: research
@@ -31,9 +31,9 @@ items:
   A04: {status: done, note: "Usage examples in README.md and examples/"}
   A05: {status: done, note: "Embedded publication figures in README.md and docs/media/"}
   A06: {status: done, note: "Apache-2.0 LICENSE and CC-BY-4.0 LICENSE-DOCS"}
-  A07: {status: done, note: "Keep-a-Changelog CHANGELOG.md for 1.0.0"}
-  A08: {status: done, note: "VERSION 1.0.0 synced with CHANGELOG.md, CITATION.cff, pyproject.toml, Cargo.toml"}
-  A09: {status: done, note: "pytest + Hypothesis + Rust cargo test + 6-kernel Lean suite"}
+  A07: {status: done, note: "Keep-a-Changelog CHANGELOG.md for 1.1.0 and 1.0.0"}
+  A08: {status: done, note: "VERSION 1.1.0 synced with CHANGELOG.md, CITATION.cff, pyproject.toml, Cargo.toml, lakefile.toml, formalization.yaml"}
+  A09: {status: done, note: "pytest + Hypothesis + Rust cargo test + 6-kernel Lean suite (68,037 atomic theorems, 130,560 decls)"}
   A10: {status: done, note: "Informational .github/workflows/ci.yml on push and tags"}
   A11: {status: done, note: "Tag-triggered release checksum and provenance job in ci.yml"}
   A12: {status: done, note: ".gitignore covering .venv, .lake, target, binaries, paper/build"}
@@ -45,7 +45,7 @@ items:
   A18: {status: done, note: ".github/ISSUE_TEMPLATE/{bug_report,replication_report}.yml (zero PR template per R4)"}
   A19: {status: done, note: "About metadata documented in CITATION.cff and repo.yaml; set on GitHub upon push"}
   A20: {status: done, note: "docs/index.md, architecture.md, configuration.md, operations.md, benchmarks.md, threat-model.md"}
-  A21: {status: done, note: "docs/adr/0001 and 0002"}
+  A21: {status: done, note: "docs/adr/0001, 0002, and 0003"}
   A22: {status: done, note: "CITATION.cff with ORCID 0009-0006-8168-9648"}
   A23: {status: done, note: "Clean history on main with Alexander Stephen Donahue <0_0@0thernes.art>"}
   A24: {status: done, note: "No secrets, binaries, or >5MB files committed"}

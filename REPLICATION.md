@@ -41,15 +41,18 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-lock.txt
 .venv/bin/python scripts/check_citations.py
 ```
 
-## 3. Expected Verification Fingerprints
+## 3. Expected Verification Fingerprints (`v1.1.0`)
 - **Canonical 5-language FNV-1a-64 digest:** `0a294da7a02a5110`
-- **Audited Lean `#print axioms` declarations:** `54` (0 `Classical.choice`, 0 `sorryAx`, 0 `_native`)
-- **Atomic Matrix theorems (`Block00..Block15`):** `6,400` positive + `19,200` negative = `25,600` (`0` undecided)
-- **Moonlab WASM 8-qubit $\mathrm{AME}(4,4)$ cut entropies:** `AB|CD = 4.000000000000`, `AC|BD = 4.000000000000`, `AD|BC = 4.000000000000` bits
+- **Audited Lean `#print axioms` declarations:** `70` (25 Palomar targets + 10 non-vacuity + 12 adversarial + 16 Matrix + 7 Link 9; 0 `Classical.choice`, 0 `sorryAx`, 0 `_native`)
+- **Combined atomic Lean 4 theorems:** `68,037` (`25,600` Cycle-Set Atlas [`6,400` imp + `19,200` sep, `0` undecided] + `42,437` strictly irreducible pure-RUP LRAT [`112` $d=3$ + `7,733` $d=5$ + `34,592` $d=6$, `0` RAT hints])
+- **Six independent Lean kernels:** `130,560` declarations (`129,062` in `con-leche`/`con-ron`), `819.18 MiB` NDJSON, dual live tamper tests PASS
+- **$\mathrm{GL}_4(\mathbb{F}_2)$ global CNOT optimality (`T10a`/`T10b`):** group order `20,160`, exact minimum = `7 CNOTs`, $|\mathrm{Ball}_3| = 651$, $\mathrm{Ball}_3(I_4) \cap \mathrm{Ball}_3(T) = \emptyset$
+- **Moonlab WASM 8-qubit $\mathrm{AME}(4,4)$ cut entropies (both 14-CNOT & optimal 7-CNOT):** `AB|CD = 4.000000000000`, `AC|BD = 4.000000000000`, `AD|BC = 4.000000000000` bits (6-CNOT tamper: `4.0, 3.0, 3.0`)
 - **QGTL 2D max metric error:** `2.949e-10`; max $|\Omega_{\theta\phi}| = 0.821625$
 
 ## 4. Replication Log
 
 | Date | Replicator | Platform & Toolchains | Result | Digest / Notes |
 |---|---|---|---|---|
-| 2026-12-03 | Alexander Stephen Donahue (author baseline) | Windows 11 x64, Lean 4.35.0, Rust 1.94.1, Zig 0.17.1, Node 25.8.2, Python 3.13.12, Tectonic 0.17.0 | **PASS (100%)** | `0a294da7a02a5110`, 6 Lean kernels (87,026 decls), 5 native engines, 0 Tectonic warnings |
+| 2026-12-03 | Alexander Stephen Donahue (`v1.0.0` baseline) | Windows 11 x64, Lean 4.35.0, Rust 1.94.1, Zig 0.17.1, Node 25.8.2, Python 3.13.12, Tectonic 0.17.0 | **PASS (100%)** | `0a294da7a02a5110`, 6 Lean kernels (87,026 decls), 5 native engines, 0 Tectonic warnings |
+| 2026-12-03 | Alexander Stephen Donahue (`v1.1.0` baseline) | Windows 11 x64, Lean 4.35.0, Rust 1.94.1, Zig 0.17.1, Node 25.8.2, Python 3.13.12, Tectonic 0.17.0 | **PASS (100%)** | `0a294da7a02a5110`, 6 Lean kernels (130,560 decls, 68,037 atomic thms, 70 axioms audited, dual tamper PASS), 7-CNOT optimal Moonlab replay, 18p 0-warning PDF |

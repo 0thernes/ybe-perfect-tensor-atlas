@@ -1,0 +1,552 @@
+{
+  "d3": {
+    "d": 3,
+    "row0": null,
+    "vars": 540,
+    "orig_clauses": 5220,
+    "used_orig_clauses": 366,
+    "raw_lrat_clauses": 290,
+    "irreducible_rup_theorems": 112,
+    "rat_hints": 0,
+    "empty_clause_id": 5510,
+    "solve_seconds": 0.0374,
+    "trimmed_dag_sha256": "e56f28b50d6ff95b6a1862767f17be94713640d201b1b021fe772ca5c8ca4920",
+    "files": [
+      "lean/YbeAtlas/NoGoD3.lean"
+    ]
+  },
+  "d5": {
+    "d": 5,
+    "row0": null,
+    "vars": 4000,
+    "orig_clauses": 92925,
+    "used_orig_clauses": 19630,
+    "raw_lrat_clauses": 10918,
+    "irreducible_rup_theorems": 7733,
+    "rat_hints": 0,
+    "empty_clause_id": 103843,
+    "solve_seconds": 0.5267,
+    "trimmed_dag_sha256": "580d69f9b44d94d12c4682dc98a1846e6650a60f20ad07f988614b25c9395f51",
+    "files": [
+      "lean/YbeAtlas/NoGoD5/Part00.lean",
+      "lean/YbeAtlas/NoGoD5/Part01.lean",
+      "lean/YbeAtlas/NoGoD5/Part02.lean",
+      "lean/YbeAtlas/NoGoD5/Part03.lean",
+      "lean/YbeAtlas/NoGoD5/Part04.lean",
+      "lean/YbeAtlas/NoGoD5/Part05.lean",
+      "lean/YbeAtlas/NoGoD5/Part06.lean",
+      "lean/YbeAtlas/NoGoD5/Part07.lean",
+      "lean/YbeAtlas/NoGoD5.lean"
+    ],
+    "shards": 8
+  },
+  "d6": {
+    "d": 6,
+    "stab0_orbits": 19,
+    "total_irreducible_rup_theorems": 34592,
+    "total_rat_hints": 0,
+    "cases": [
+      {
+        "d": 6,
+        "row0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 146,
+        "raw_lrat_clauses": 1312,
+        "irreducible_rup_theorems": 81,
+        "rat_hints": 0,
+        "empty_clause_id": 266386,
+        "solve_seconds": 0.262,
+        "trimmed_dag_sha256": "d26fb9eeb54c564390d6aa24e2e6d6a357bbd1ff3c8c4dfb4cd3c8493eb4806c",
+        "case_index": 0,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case00.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 210,
+        "raw_lrat_clauses": 6665,
+        "irreducible_rup_theorems": 131,
+        "rat_hints": 0,
+        "empty_clause_id": 271739,
+        "solve_seconds": 0.3243,
+        "trimmed_dag_sha256": "cbd2df7d1775d0aca2ca977a2684f6ece1cbbec53cca5e149e4c28aa22320618",
+        "case_index": 1,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case01.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 3310,
+        "raw_lrat_clauses": 7523,
+        "irreducible_rup_theorems": 1102,
+        "rat_hints": 0,
+        "empty_clause_id": 272597,
+        "solve_seconds": 0.4114,
+        "trimmed_dag_sha256": "a4c2e3ca6934c455564ccc6493dccaac9eee289515c65416e7da76359dcef940",
+        "case_index": 2,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case02.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 3950,
+        "raw_lrat_clauses": 8549,
+        "irreducible_rup_theorems": 1588,
+        "rat_hints": 0,
+        "empty_clause_id": 273623,
+        "solve_seconds": 0.365,
+        "trimmed_dag_sha256": "aaf78c834a6853bfc2966c8ab89990fadefb4e44daa7315aa723b05f40b85db1",
+        "case_index": 3,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case03/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case03/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case03.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          2
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 4924,
+        "raw_lrat_clauses": 7632,
+        "irreducible_rup_theorems": 1915,
+        "rat_hints": 0,
+        "empty_clause_id": 272706,
+        "solve_seconds": 0.4558,
+        "trimmed_dag_sha256": "d751f6e8017452ca4abc769a6ac9aafab5ac17c0f817d0f57d3db7718642f79e",
+        "case_index": 4,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case04/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case04/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case04.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          2,
+          1,
+          4,
+          5,
+          3
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 1059,
+        "raw_lrat_clauses": 7038,
+        "irreducible_rup_theorems": 556,
+        "rat_hints": 0,
+        "empty_clause_id": 272112,
+        "solve_seconds": 0.3378,
+        "trimmed_dag_sha256": "1097ea7f2ada211762da46f21f4ec35454afdc1211ebdff376491a74417fdae1",
+        "case_index": 5,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case05.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 2290,
+        "raw_lrat_clauses": 7720,
+        "irreducible_rup_theorems": 1046,
+        "rat_hints": 0,
+        "empty_clause_id": 272794,
+        "solve_seconds": 0.3401,
+        "trimmed_dag_sha256": "022327f811c941d9150a0f3fd98104ea13530eb4bc275b6f406b5efc828bced2",
+        "case_index": 6,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case06.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 5993,
+        "raw_lrat_clauses": 8275,
+        "irreducible_rup_theorems": 2244,
+        "rat_hints": 0,
+        "empty_clause_id": 273349,
+        "solve_seconds": 0.4095,
+        "trimmed_dag_sha256": "c1562cfe880fcb54270bc6fda961234f2f9b55b356242bde6cf6cfbdf2f9d3b3",
+        "case_index": 7,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case07/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case07/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case07.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          0,
+          2,
+          3,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 4566,
+        "raw_lrat_clauses": 7997,
+        "irreducible_rup_theorems": 2209,
+        "rat_hints": 0,
+        "empty_clause_id": 273071,
+        "solve_seconds": 0.3818,
+        "trimmed_dag_sha256": "22f71a894033a30937a4dac1d77e669724afcc9ab5af0a842c6697243fdd7e66",
+        "case_index": 8,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case08/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case08/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case08.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          0,
+          2,
+          4,
+          5,
+          3
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 3451,
+        "raw_lrat_clauses": 8895,
+        "irreducible_rup_theorems": 1700,
+        "rat_hints": 0,
+        "empty_clause_id": 273969,
+        "solve_seconds": 0.3924,
+        "trimmed_dag_sha256": "2ba789b99175200ce57fad737a9def35b11e238c29abd48f11fb4303227dbe62",
+        "case_index": 9,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case09/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case09/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case09.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          0,
+          3,
+          2,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 2498,
+        "raw_lrat_clauses": 7927,
+        "irreducible_rup_theorems": 1351,
+        "rat_hints": 0,
+        "empty_clause_id": 273001,
+        "solve_seconds": 0.4052,
+        "trimmed_dag_sha256": "70702a69d95c07ad67a0de3b727c996632deb350d0421a06a0befea6514a2711",
+        "case_index": 10,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case10/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case10/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case10.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          0,
+          3,
+          4,
+          5,
+          2
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 7163,
+        "raw_lrat_clauses": 8163,
+        "irreducible_rup_theorems": 2762,
+        "rat_hints": 0,
+        "empty_clause_id": 273237,
+        "solve_seconds": 0.3577,
+        "trimmed_dag_sha256": "ad0f8df55a7da71df615470df0af1c09e762166822733591600ef9779e1c60ed",
+        "case_index": 11,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case11/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case11/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case11/Part02.lean",
+          "lean/YbeAtlas/NoGoD6/Case11.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          0,
+          3,
+          4,
+          5
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 8100,
+        "raw_lrat_clauses": 13083,
+        "irreducible_rup_theorems": 3557,
+        "rat_hints": 0,
+        "empty_clause_id": 278157,
+        "solve_seconds": 0.4929,
+        "trimmed_dag_sha256": "117111acddcabf0f4672f6dc4bb1e9214ec15fca1af06c43a0e80271d4e78e05",
+        "case_index": 12,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case12/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case12/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case12/Part02.lean",
+          "lean/YbeAtlas/NoGoD6/Case12.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          0,
+          3,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 5631,
+        "raw_lrat_clauses": 9220,
+        "irreducible_rup_theorems": 2661,
+        "rat_hints": 0,
+        "empty_clause_id": 274294,
+        "solve_seconds": 0.408,
+        "trimmed_dag_sha256": "a6d9543bbdf8f1a21baa580f43cb85ba0dbe012e833b33861d179841ac5eadc4",
+        "case_index": 13,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case13/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case13/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case13/Part02.lean",
+          "lean/YbeAtlas/NoGoD6/Case13.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          0,
+          4,
+          5,
+          3
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 5902,
+        "raw_lrat_clauses": 8336,
+        "irreducible_rup_theorems": 2511,
+        "rat_hints": 0,
+        "empty_clause_id": 273410,
+        "solve_seconds": 0.3715,
+        "trimmed_dag_sha256": "8ba2de1e1b7f29a36d702788399bd1a34e4be6775b9ea3df27c748ec3e56c0cf",
+        "case_index": 14,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case14/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case14/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case14/Part02.lean",
+          "lean/YbeAtlas/NoGoD6/Case14.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          5
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 4894,
+        "raw_lrat_clauses": 7834,
+        "irreducible_rup_theorems": 2120,
+        "rat_hints": 0,
+        "empty_clause_id": 272908,
+        "solve_seconds": 0.4203,
+        "trimmed_dag_sha256": "fa5081057be42e46a64cf1dd3fa1953aba0d315e1dc20d23857e1ca88e5dd21a",
+        "case_index": 15,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case15/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case15/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case15.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          3,
+          0,
+          5,
+          4
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 3795,
+        "raw_lrat_clauses": 7431,
+        "irreducible_rup_theorems": 1858,
+        "rat_hints": 0,
+        "empty_clause_id": 272505,
+        "solve_seconds": 0.3051,
+        "trimmed_dag_sha256": "310d4d794278ccfd128d00925ac60c8697e4084ccc02f9e0ebb71c3fd15a93fe",
+        "case_index": 16,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case16/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case16/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case16.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          5
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 4952,
+        "raw_lrat_clauses": 9112,
+        "irreducible_rup_theorems": 2330,
+        "rat_hints": 0,
+        "empty_clause_id": 274186,
+        "solve_seconds": 0.3926,
+        "trimmed_dag_sha256": "c604277380be5752a9cba2eabd7d7ae3fa1a8ba6e00e9bad35d32660b0355d7e",
+        "case_index": 17,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case17/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case17/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case17.lean"
+        ]
+      },
+      {
+        "d": 6,
+        "row0": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ],
+        "vars": 8208,
+        "orig_clauses": 265074,
+        "used_orig_clauses": 6534,
+        "raw_lrat_clauses": 9642,
+        "irreducible_rup_theorems": 2870,
+        "rat_hints": 0,
+        "empty_clause_id": 274716,
+        "solve_seconds": 0.3679,
+        "trimmed_dag_sha256": "9a1d1dab7d553fdd56c8206231a8da1982861a82d0326108e8134e0456797f4d",
+        "case_index": 18,
+        "files": [
+          "lean/YbeAtlas/NoGoD6/Case18/Part00.lean",
+          "lean/YbeAtlas/NoGoD6/Case18/Part01.lean",
+          "lean/YbeAtlas/NoGoD6/Case18/Part02.lean",
+          "lean/YbeAtlas/NoGoD6/Case18.lean"
+        ]
+      }
+    ],
+    "stab0_file": "lean/YbeAtlas/NoGoD6/Stab0.lean",
+    "wrapper_file": "lean/YbeAtlas/NoGoD6.lean"
+  },
+  "summary": {
+    "d3_irreducible_theorems": 112,
+    "d5_irreducible_theorems": 7733,
+    "d6_irreducible_theorems": 34592,
+    "total_irreducible_rup_theorems": 42437,
+    "total_rat_hints": 0,
+    "symmetry_breaking_d3": "none",
+    "symmetry_breaking_d5": "none",
+    "symmetry_breaking_d6": "exact_19_stab0_conjugacy_orbits_proved_in_lean"
+  }
+}

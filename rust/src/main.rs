@@ -438,6 +438,47 @@ fn verify_artin_schreier_prime(p: usize) -> bool {
     lhs == rhs
 }
 
+fn verify_gl4f2_7cnot_optimality() -> (usize, u8, usize) {
+    let apply = |c: usize, t: usize, m: u16| -> u16 {
+        let mut r = [(m >> 12) & 15, (m >> 8) & 15, (m >> 4) & 15, m & 15];
+        r[t] ^= r[c];
+        (r[0] << 12) | (r[1] << 8) | (r[2] << 4) | r[3]
+    };
+    let ident: u16 = (8 << 12) | (4 << 8) | (2 << 4) | 1;
+    let target: u16 = (6 << 12) | (15 << 8) | (7 << 4) | 10;
+    let mut dist = vec![255u8; 65536];
+    let mut queue = std::collections::VecDeque::new();
+    dist[ident as usize] = 0;
+    queue.push_back(ident);
+    let mut count = 0usize;
+    let mut ball3 = 0usize;
+    while let Some(u) = queue.pop_front() {
+        let du = dist[u as usize];
+        count += 1;
+        if du <= 3 {
+            ball3 += 1;
+        }
+        for c in 0..4 {
+            for t in 0..4 {
+                if c != t {
+                    let v = apply(c, t, u);
+                    if dist[v as usize] == 255 {
+                        dist[v as usize] = du + 1;
+                        queue.push_back(v);
+                    }
+                }
+            }
+        }
+    }
+    let opt7 = [(0, 2), (1, 0), (3, 2), (2, 1), (2, 3), (0, 2), (3, 0)];
+    let mut cur = ident;
+    for &(c, t) in &opt7 {
+        cur = apply(c, t, cur);
+    }
+    assert_eq!(cur, target, "7-CNOT optimal circuit mismatch");
+    (count, dist[target as usize], ball3)
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let zoo_path = if args.len() > 1 {
@@ -496,6 +537,11 @@ fn main() {
         );
     }
 
+    let (gl4_order, min_cnot, ball3_size) = verify_gl4f2_7cnot_optimality();
+    assert_eq!(gl4_order, 20160);
+    assert_eq!(min_cnot, 7);
+    assert_eq!(ball3_size, 651);
+
     let law_pos = pos_pairs * LAWS_PER_CLASS * LAWS_PER_CLASS;
     let law_neg = neg_pairs * LAWS_PER_CLASS * LAWS_PER_CLASS;
     println!("{{");
@@ -508,6 +554,9 @@ fn main() {
     println!("  \"law_total_theorems\": {},", law_pos + law_neg);
     println!("  \"sl4_z_verified\": true,");
     println!("  \"artin_schreier_primes_verified\": [2, 3, 5, 7, 11, 13],");
+    println!("  \"gl4f2_group_order\": {},", gl4_order);
+    println!("  \"cs_4_12_exact_min_cnot\": {},", min_cnot);
+    println!("  \"gl4f2_ball3_size\": {},", ball3_size);
     println!("  \"canonical_fnv1a_64\": \"{:016x}\"", digest);
     println!("}}");
 }
@@ -515,6 +564,14 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_gl4f2_optimal_7cnot() {
+        let (order, min_cnot, ball3) = verify_gl4f2_7cnot_optimality();
+        assert_eq!(order, 20160);
+        assert_eq!(min_cnot, 7);
+        assert_eq!(ball3, 651);
+    }
 
     #[test]
     fn test_sl4_universal_over_z() {

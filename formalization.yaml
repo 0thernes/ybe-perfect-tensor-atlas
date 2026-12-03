@@ -1,6 +1,6 @@
 schema_version: 1
 name: ybe-perfect-tensor-atlas
-version: 1.0.0
+version: 1.1.0
 author: Alexander Stephen Donahue
 orcid: 0009-0006-8168-9648
 lean_toolchain: leanprover/lean4:v4.35.0
@@ -14,11 +14,19 @@ forbidden_axioms:
   - Lean.ofReduceBool
   - Lean.trustCompiler
 palomar_config: lean/comparator.json
+palomar_targets: 25
 verify_axioms_script: lean/VerifyAxioms.lean
-audited_declarations: 54
+audited_declarations: 70
 atomic_atlas_theorems: 25600
 atlas_positive_implications: 6400
 atlas_negative_refutations: 19200
 atlas_undecided_pairs: 0
+irreducible_lrat_theorems: 42437
+irreducible_lrat_d3: 112
+irreducible_lrat_d5: 7733
+irreducible_lrat_d6: 34592
+irreducible_lrat_rat_hints: 0
+combined_atomic_theorems: 68037
+optimal_cnot_count_gl4f2: 7
 witness_zoo_size: 14
 canonical_fnv1a_64: 0a294da7a02a5110

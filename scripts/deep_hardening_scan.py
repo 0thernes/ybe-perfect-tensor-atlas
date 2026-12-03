@@ -74,7 +74,51 @@ def main() -> int:
     if len(seen_pairs) != 25600 or imp_total != 6400 or sep_total != 19200:
         findings.append(("error", "lean/YbeAtlas/Matrix/", f"Matrix bijection mismatch: seen={len(seen_pairs)}, imp={imp_total}, sep={sep_total}"))
     else:
-        print(f"  [OK] Lean 4 audit: {len(lean_files)} files, all `module`, 0 sorry/admit/Classical, exact 25,600 unique (i,j) cells ({imp_total} imp + {sep_total} sep).")
+        print(f"  [OK] Lean 4 Matrix audit: {len(lean_files)} total .lean files, all `module`, 0 sorry/admit/Classical, exact 25,600 unique (i,j) cells ({imp_total} imp + {sep_total} sep).")
+
+    # 2b. Link 9 Strict Irreducibility (100% Backward Reachability!) Audit across ALL 42,437 Pure-RUP Theorems
+    def check_lrat_group(label: str, shard_files: list[pathlib.Path], expected_n: int) -> None:
+        defs: dict[int, str] = {}
+        for sf in shard_files:
+            txt = sf.read_text(encoding="utf-8")
+            for m in re.finditer(r"^public theorem s_(\d+)\b[^\n]*:=\s*(.+)$", txt, re.M):
+                idx = int(m.group(1))
+                if idx in defs:
+                    findings.append(("bug", sf.relative_to(ROOT).as_posix(), f"Duplicate LRAT theorem s_{idx}"))
+                defs[idx] = m.group(2)
+        if len(defs) != expected_n or set(defs.keys()) != set(range(expected_n)):
+            findings.append(("error", label, f"Expected exact s_0..s_{expected_n-1}, found {len(defs)} steps"))
+            return
+        # Backward BFS from root s_{expected_n - 1} -> every single s_k MUST be reachable (0 dead theorems!)
+        root_idx = expected_n - 1
+        reached = {root_idx}
+        stack = [root_idx]
+        ref_pat = re.compile(r"\bs_(\d+)\b")
+        while stack:
+            cur = stack.pop()
+            for rm in ref_pat.finditer(defs[cur]):
+                dep = int(rm.group(1))
+                if dep >= cur:
+                    findings.append(("error", label, f"Non-DAG reference s_{dep} inside s_{cur}"))
+                elif dep not in reached:
+                    reached.add(dep)
+                    stack.append(dep)
+        if len(reached) != expected_n:
+            dead = sorted(set(range(expected_n)) - reached)[:5]
+            findings.append(("gap", label, f"{expected_n - len(reached)} dead unreachable LRAT theorem(s): {dead}"))
+
+    lrat_rcpt = json.loads((ROOT / "results" / "lrat_irreducible_receipt.json").read_text(encoding="utf-8"))
+    check_lrat_group("NoGoD3", [ROOT / "lean" / "YbeAtlas" / "NoGoD3.lean"], lrat_rcpt["d3"]["irreducible_rup_theorems"])
+    check_lrat_group("NoGoD5", sorted((ROOT / "lean" / "YbeAtlas" / "NoGoD5").glob("Part*.lean")), lrat_rcpt["d5"]["irreducible_rup_theorems"])
+    for cinfo in lrat_rcpt["d6"]["cases"]:
+        k = cinfo["case_index"]
+        cdir = ROOT / "lean" / "YbeAtlas" / "NoGoD6" / f"Case{k:02d}"
+        if cdir.is_dir():
+            cfiles = sorted(cdir.glob("Part*.lean"))
+        else:
+            cfiles = [ROOT / "lean" / "YbeAtlas" / "NoGoD6" / f"Case{k:02d}.lean"]
+        check_lrat_group(f"NoGoD6.Case{k:02d}", cfiles, cinfo["irreducible_rup_theorems"])
+    print(f"  [OK] Link 9 strict irreducibility audit: 100.0% backward-reachable across all {lrat_rcpt['summary']['total_irreducible_rup_theorems']:,} pure-RUP theorems (0 dead, 0 duplicate, 0 cycles).")
 
     # 3. LaTeX Syntax, Math Linguistics, and Cross-Receipt Number Audit
     tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
@@ -95,7 +139,13 @@ def main() -> int:
 
     required_tokens = [
         nat["canonical_fnv1a_64"],
-        "87,026",
+        "130,560",
+        "68,037",
+        "42,437",
+        "34,592",
+        "7,733",
+        "20,160",
+        "651",
         "25,600",
         "6,400",
         "19,200",

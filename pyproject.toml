@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 [project]
 name = "ybe-perfect-tensor-atlas"
-version = "1.0.0"
-description = "Yang-Baxter perfect tensors, Artin-Schreier & SL_4(Z) rigidity, and a 25,600-theorem Lean 4 Cycle-Set Equational Atlas"
+version = "1.1.0"
+description = "Yang-Baxter perfect tensors, Artin-Schreier & SL_4(Z) rigidity, 42,437 irreducible pure-RUP no-go theorems (d=3,5,6), global 7-CNOT optimality, and a 25,600-theorem Lean 4 Cycle-Set Equational Atlas"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"

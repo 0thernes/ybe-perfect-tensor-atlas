@@ -1,21 +1,24 @@
-# ybe-perfect-tensor-atlas
+# ybe-perfect-tensor-atlas (`v1.1.0`)
 
-> Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular SL_4(Z) Braiding Rigidity, and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas (Lean 4.35.0, 6 independent kernels, 5 native languages, live Moonlab WASM).
+> Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular SL_4(Z) Braiding Rigidity, 42,437 Irreducible Pure-RUP No-Go Theorems at d = 3, 5, 6, Global 7-CNOT Optimality over GL_4(F_2), and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas (Lean 4.35.0, 68,037 atomic theorems, 6 independent kernels, 5 native languages, live Moonlab WASM).
 
 ## Core Documents
-- [README.md](README.md): Project overview, quickstart, architecture, and verbatim Lean 4 `#print axioms` audit.
+- [README.md](README.md): Project overview, 10-link discovery chain, quickstart, and 70-declaration verbatim Lean 4 `#print axioms` audit.
 - [AGENTS.md](AGENTS.md): Canonical instructions and invariants for AI agents and contributors.
-- [CLAIMS.md](CLAIMS.md): Numbered epistemic claims register with explicit falsifiability conditions.
+- [CLAIMS.md](CLAIMS.md): Numbered epistemic claims register (`C1`–`C10`, `E1`–`E3`, `N1`–`N3`) with explicit falsifiability conditions.
 - [LIMITATIONS.md](LIMITATIONS.md): Scope boundaries, open problems, and real-vs-metaphor notes.
+- [GAP-MAP.md](GAP-MAP.md): Frontier gap tracker (`G-02` and `G-05` closed in `v1.1.0`).
 - [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone reproduction commands and verification fingerprints.
 - [PREREGISTRATION.md](PREREGISTRATION.md): Pre-registered protocol for Moonlab WASM, QGTL, and Haar Monte Carlo.
 - [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Theorem-by-theorem mapping between paper statements and Lean 4 declarations.
-- [paper/main.tex](paper/main.tex): 14-page publication-grade AMS-LaTeX white paper (zero warnings).
+- [paper/main.tex](paper/main.tex): 18-page publication-grade AMS-LaTeX white paper (zero warnings, 5 vector figures).
 
 ## Verification Artifacts
-- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 & Palomar formalization metadata.
-- [results/six_kernel_receipt.json](results/six_kernel_receipt.json): 6-kernel verification receipt (87,026 declarations) + tamper test.
+- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 & Palomar formalization metadata (`v1.1.0`).
+- [results/six_kernel_receipt.json](results/six_kernel_receipt.json): 6-kernel verification receipt (130,560 declarations, 68,037 atomic theorems) + dual tamper tests.
+- [results/lrat_irreducible_receipt.json](results/lrat_irreducible_receipt.json): Link 9 pure-RUP LRAT receipt (42,437 strictly irreducible theorems, 0 RAT hints).
+- [results/cnot_gl4f2_optimality.json](results/cnot_gl4f2_optimality.json): Link 10 exact $\mathrm{GL}_4(\mathbb{F}_2)$ BFS (20,160 states, min CNOT = 7, `651 ∩ 651 = ∅`).
 - [results/native_engines_receipt.json](results/native_engines_receipt.json): 5-language native engine parity receipt (`0a294da7a02a5110`).
-- [results/moonlab_replay_receipt.json](results/moonlab_replay_receipt.json): Live Tsotchke Moonlab WASM 4q/6q/8q AME(4,4) replay receipt.
+- [results/moonlab_replay_receipt.json](results/moonlab_replay_receipt.json): Live Tsotchke Moonlab WASM 14-CNOT & optimal 7-CNOT 4q/6q/8q AME(4,4) replay receipt.
 - [results/qgt_and_haar_receipt.json](results/qgt_and_haar_receipt.json): QGTL metric/Berry curvature & 80,000-state Haar MC receipt.
-- [results/sat_nogo_receipts.json](results/sat_nogo_receipts.json): Unreduced CaDiCaL SAT + DRAT receipts for d = 2, 3, 4, 5, 6.
+- [results/sat_nogo_receipts.json](results/sat_nogo_receipts.json): Corroborating unreduced CaDiCaL SAT + DRAT receipts for d = 2, 3, 4, 5, 6.

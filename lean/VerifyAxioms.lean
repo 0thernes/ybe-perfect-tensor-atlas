@@ -5,21 +5,23 @@ module
 public import PalomarSolution
 
 /-!
-# Axiom Audit (`VerifyAxioms.lean`)
+# Axiom Audit (`VerifyAxioms.lean`, v1.1.0)
 
 Audits `#print axioms` on:
-- All 20 Palomar Comparator headline targets (`prove_t1`..`prove_t8c`),
-- All 8 non-vacuity satisfiability witnesses (`nv1`..`nv8`),
-- All 10 adversarial/refutation/sharpness theorems (`adv1`..`adv10`),
+- All 25 Palomar Comparator headline targets (`prove_t1`..`prove_t10b`),
+- All 10 non-vacuity satisfiability witnesses (`nv1`..`nv10`),
+- All 12 adversarial/refutation/sharpness theorems (`adv1`..`adv12`),
 - 16 representative Matrix shard theorems spanning EVERY block `Block00`..`Block15`
-  (covering both positive universal `imp_*` and negative finite-countermodel `sep_*` theorems).
+  (covering both positive universal `imp_*` and negative finite-countermodel `sep_*` theorems),
+- 7 representative Link 9 irreducible pure-RUP LRAT & `Stab(0)` declarations spanning
+  `RupCore`, `NoGoD3`, `NoGoD5`, `NoGoD6.Stab0`, and `NoGoD6.Case12`.
 
-Total: 54 audited declarations.
+Total: 70 audited declarations.
 Strict axiom ceiling: strictly within `[propext, Quot.sound]` (ZERO `Classical.choice`,
 ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom axioms).
 -/
 
--- 20 Palomar Comparator Targets
+-- 25 Palomar Comparator Targets
 #print axioms YbeAtlas.Palomar.prove_t1_universal_dual_unitarity
 #print axioms YbeAtlas.Palomar.prove_t2a_collision_lower_bound
 #print axioms YbeAtlas.Palomar.prove_t2b_collision_upper_bound
@@ -40,8 +42,13 @@ ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom
 #print axioms YbeAtlas.Palomar.prove_t8a_d4_perfect_tensor_14cnot_clifford
 #print axioms YbeAtlas.Palomar.prove_t8b_d4_six_qubit_braid_verified
 #print axioms YbeAtlas.Palomar.prove_t8c_involutive_braiding_qgt_algebra
+#print axioms YbeAtlas.Palomar.prove_t9a_no_twounitary_ybe_d3
+#print axioms YbeAtlas.Palomar.prove_t9b_no_twounitary_ybe_d5
+#print axioms YbeAtlas.Palomar.prove_t9c_no_twounitary_ybe_d6
+#print axioms YbeAtlas.Palomar.prove_t10a_optimal_7cnot_synthesis_and_braid
+#print axioms YbeAtlas.Palomar.prove_t10b_global_7cnot_optimality_gl4f2
 
--- 8 Non-Vacuity Witnesses
+-- 10 Non-Vacuity Witnesses
 #print axioms YbeAtlas.NonVacuity.nv1_ybe_solution_inhabited
 #print axioms YbeAtlas.NonVacuity.nv2_strong_bilatin_d36_inhabited
 #print axioms YbeAtlas.NonVacuity.nv3_cycle_set_inhabited
@@ -50,8 +57,10 @@ ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom
 #print axioms YbeAtlas.NonVacuity.nv6_trivial_model_satisfies_bottom_class
 #print axioms YbeAtlas.NonVacuity.nv7_all_14_witnesses_nonempty
 #print axioms YbeAtlas.NonVacuity.nv8_prod_d16_perfect_tensor
+#print axioms YbeAtlas.NonVacuity.nv9_isTwoUnitary_inhabited_at_d4
+#print axioms YbeAtlas.NonVacuity.nv10_optimal7cnot_inhabited
 
--- 10 Adversarial & Sharpness Refutation Theorems
+-- 12 Adversarial & Sharpness Refutation Theorems
 #print axioms YbeAtlas.AdversarialTests.adv1_not_every_d2_bilatin
 #print axioms YbeAtlas.AdversarialTests.adv2_not_every_d4_lyubashenko
 #print axioms YbeAtlas.AdversarialTests.adv3_char3_m2_blocked_by_trace_obstruction
@@ -62,6 +71,8 @@ ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom
 #print axioms YbeAtlas.AdversarialTests.adv8_leftinv_not_implies_diag_t4
 #print axioms YbeAtlas.AdversarialTests.adv9_left_p3_not_implies_diag_t6
 #print axioms YbeAtlas.AdversarialTests.adv10_tampered_13cnot_fails_synthesis
+#print axioms YbeAtlas.AdversarialTests.adv11_tampered_6cnot_fails_synthesis
+#print axioms YbeAtlas.AdversarialTests.adv12_d4_escapes_d3_d5_d6_nogo
 
 -- 16 Representative Matrix Shard Theorems (1 per block Block00..Block15)
 #print axioms YbeAtlas.Matrix.Block00.imp_009_008
@@ -80,3 +91,12 @@ ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom
 #print axioms YbeAtlas.Matrix.Block13.sep_136_000
 #print axioms YbeAtlas.Matrix.Block14.imp_144_145
 #print axioms YbeAtlas.Matrix.Block15.sep_159_000
+
+-- 7 Representative Link 9 Irreducible Pure-RUP LRAT & Stab(0) Declarations
+#print axioms YbeAtlas.YBESolution.conj_isTwoUnitary
+#print axioms YbeAtlas.NoGoD6.Stab0.exists_stab0_canon
+#print axioms YbeAtlas.NoGoD3.s_0
+#print axioms YbeAtlas.NoGoD3.s_111
+#print axioms YbeAtlas.NoGoD5.s_0
+#print axioms YbeAtlas.NoGoD5.s_7732
+#print axioms YbeAtlas.NoGoD6.Case12.s_3556

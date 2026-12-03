@@ -3,6 +3,21 @@
 All notable changes to `ybe-perfect-tensor-atlas` are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-03
+
+### Added
+- **Link 9 — Kernel-Checked Complete 2-Unitary YBE No-Go at $d \in \{3, 5, 6\}$ (closes `G-02`):**
+  - `lean/YbeAtlas/RupCore.lean`: zero-axiom (`does not depend on any axioms`) constructive finite pigeonhole surjectivity on `Fin d` & `Fin d × Fin d`, pure intuitionistic RUP combinators (`unitTrue`, `unitFalse`), exact `YBESolution.IsTwoUnitary`, all original-clause soundness lemmas, and zero-axiom carrier conjugation invariance `YBESolution.conj_isTwoUnitary`.
+  - `lean/YbeAtlas/NoGoD3.lean` (`T9a_no_twounitary_ybe_d3`): **112** strictly irreducible pure-RUP lambda-calculus theorems (zero symmetry breaking, 0 RAT hints, `[propext]` only).
+  - `lean/YbeAtlas/NoGoD5/` (`T9b_no_twounitary_ybe_d5`): **7,733** strictly irreducible pure-RUP lambda-calculus theorems across 8 shards (zero symmetry breaking, 0 RAT hints, `[propext]` only).
+  - `lean/YbeAtlas/NoGoD6/` (`T9c_no_twounitary_ybe_d6` — Euler's 36 Officers Meets Quantum YBE): constructive zero-`Classical.choice` 19-orbit `Stab(0)` conjugacy classification of all 720 permutations in $S_6$ (`Stab0.lean`) + **34,592** strictly irreducible pure-RUP lambda-calculus theorems across 19 canonical branches (0 RAT hints, `[propext]` only).
+  - Total strictly irreducible, non-deletable Link 9 theorems: **42,437** (combined with Link 7's 25,600 Matrix theorems = **68,037** atomic Lean 4 theorems), plus live irreducibility deletion tamper test proving deleting `YbeAtlas.NoGoD5.s_3500` breaks `YbeAtlas.NoGoD5` (`rc=1`).
+- **Link 10 — Exact 7-CNOT Synthesis & Global Optimality over All 20,160 Matrices of $\mathrm{GL}_4(\mathbb{F}_2)$ (closes `G-05`):**
+  - `lean/YbeAtlas/CnotOptimal.lean` (`T10a_d4_perfect_tensor_7cnot_optimal`, `T10b_d4_perfect_tensor_no_6cnot_circuit`): cuts v1.0.0's 14-CNOT zero-$X$-gate circuit in half to `[(0→2), (1→0), (3→2), (2→1), (2→3), (0→2), (3→0)]` (verified on all 16 four-qubit & 64 six-qubit braid states) AND proves no valid 4-qubit CNOT circuit of length $\le 6$ can synthesize `cs_4_12` via a depth-10 balanced BST meet-in-the-middle separator certifying $\mathrm{Ball}_3(I_4) \cap \mathrm{Ball}_3(\text{target}) = \emptyset$ ($651 \cap 651 = \emptyset$, zero `Classical.choice`).
+  - Independent 20,160-state $\mathrm{GL}_4(\mathbb{F}_2)$ BFS optimality cross-checks added to Safe Rust 1.94.1 and Zig 0.17.1 (`results/cnot_gl4f2_optimality.json`, `results/native_engines_receipt.json`).
+- **Live Moonlab WASM 7-CNOT Replay & 6-CNOT Tamper Control:** `scripts/replay_moonlab_wasm.mjs` now replays BOTH the 14-CNOT and globally optimal 7-CNOT circuits live across 4q basis (`0.0`), 6q braid (`0.0`), 8q $\mathrm{AME}(4,4)$ Choi state ($S_2 = 4.000000000000$ bits on all 3 cuts), and 6-CNOT tamper control (collapsing $AC|BD$ and $AD|BC$ to $3.0$ bits and braid diff to $1.0$).
+- **Expanded Verification & Publication Suite:** 25 Palomar Comparator targets, 70 audited declarations in `VerifyAxioms.lean` (0 `Classical.choice`), **130,560 exported declarations** verified across all 6 independent C++/Rust kernels (`results/six_kernel_receipt.json`), new Figure 5 (`fig5_lrat_and_gl4f2_optimality`), updated Figure 3, 18-page zero-warning AMS-LaTeX monograph (`paper/main.tex`), 20-node Lean Blueprint, `docs/adr/0003-irreducible-lrat-and-7cnot-optimality.md`, and 3 additional full hardening cycles.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

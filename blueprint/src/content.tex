@@ -112,3 +112,51 @@
   \uses{thm:t6}
   Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
 \end{theorem}
+
+\begin{theorem}[Zero-Axiom RUP-Resolution Kernel & Constructive Pigeonhole]
+  \label{def:rupcore}
+  \lean{YbeAtlas.YBESolution.IsTwoUnitary}
+  \leanok
+  \uses{def:ybesol}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Complete d=3 No-Go (112 Irreducible Pure-RUP LRAT Theorems)]
+  \label{thm:t9a}
+  \lean{YbeAtlas.NoGoD3.T9a_no_twounitary_ybe_d3}
+  \leanok
+  \uses{def:rupcore}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Complete d=5 No-Go (7,733 Irreducible Pure-RUP LRAT Theorems)]
+  \label{thm:t9b}
+  \lean{YbeAtlas.NoGoD5.T9b_no_twounitary_ybe_d5}
+  \leanok
+  \uses{def:rupcore}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Euler-36 Meets YBE: d=6 No-Go (19 Stab(0) Orbits, 34,592 Irreducible Theorems)]
+  \label{thm:t9c}
+  \lean{YbeAtlas.NoGoD6.T9c_no_twounitary_ybe_d6}
+  \leanok
+  \uses{def:rupcore}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Exact Globally Optimal 7-CNOT Synthesis & 6q Braid for cs_4_12]
+  \label{thm:t10a}
+  \lean{YbeAtlas.CnotOptimal.T10a_d4_perfect_tensor_7cnot_optimal}
+  \leanok
+  \uses{thm:t6,thm:t8}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{theorem}[Global 7-CNOT Optimality over All 20,160 Matrices of GL_4(F_2) (651 ∩ 651 = ∅)]
+  \label{thm:t10b}
+  \lean{YbeAtlas.CnotOptimal.T10b_d4_perfect_tensor_no_6cnot_circuit}
+  \leanok
+  \uses{thm:t10a}
+  Formalized and 6-kernel verified in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}).
+\end{theorem}

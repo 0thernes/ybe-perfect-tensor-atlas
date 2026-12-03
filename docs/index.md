@@ -10,4 +10,5 @@
 - [Glossary](glossary.md) — Precise mathematical and quantum-information definitions.
 - [ADR 0001: Constructive Zero-Mathlib Cycle-Set Atlas](adr/0001-cycle-set-constructive-atlas.md)
 - [ADR 0002: Universal Unimodular $\mathrm{SL}_4(\mathbb{Z})$ Perfect Tensors](adr/0002-sl4-unimodular-perfect-tensors.md)
+- [ADR 0003: Irreducible Pure-RUP LRAT Proofs & Global 7-CNOT Optimality](adr/0003-irreducible-lrat-and-7cnot-optimality.md)
 - [Internal Red-Team & Hostile-Expert Review](reviews/0001-internal-red-team-review.md)

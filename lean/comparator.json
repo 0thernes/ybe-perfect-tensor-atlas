@@ -21,7 +21,12 @@
     "YbeAtlas.Palomar.prove_t7_landmark_equational_atlas_bundle",
     "YbeAtlas.Palomar.prove_t8a_d4_perfect_tensor_14cnot_clifford",
     "YbeAtlas.Palomar.prove_t8b_d4_six_qubit_braid_verified",
-    "YbeAtlas.Palomar.prove_t8c_involutive_braiding_qgt_algebra"
+    "YbeAtlas.Palomar.prove_t8c_involutive_braiding_qgt_algebra",
+    "YbeAtlas.Palomar.prove_t9a_no_twounitary_ybe_d3",
+    "YbeAtlas.Palomar.prove_t9b_no_twounitary_ybe_d5",
+    "YbeAtlas.Palomar.prove_t9c_no_twounitary_ybe_d6",
+    "YbeAtlas.Palomar.prove_t10a_optimal_7cnot_synthesis_and_braid",
+    "YbeAtlas.Palomar.prove_t10b_global_7cnot_optimality_gl4f2"
   ],
   "definition_names": [],
   "permitted_axioms": [

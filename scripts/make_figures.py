@@ -218,14 +218,15 @@ def make_fig2():
 
 
 def make_fig3():
-    """Fig 3: Live Moonlab WASM 8-qubit AME(4,4) Choi entropies + crisp 14-CNOT circuit diagram."""
+    """Fig 3: Live Moonlab WASM 8-qubit AME(4,4) Choi entropies + globally optimal 7-CNOT circuit."""
     ml = json.loads((ROOT / "results" / "moonlab_replay_receipt.json").read_text(encoding="utf-8"))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.2), gridspec_kw={"width_ratios": [1.0, 1.38]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), gridspec_kw={"width_ratios": [1.08, 1.28]})
 
-    # Panel A: 8-qubit Choi cuts: Tier 4 cs_4_12 (4,4,4) vs Tier 1 SWAP_4 (4,4,0) vs Identity_4 (4,0,4)
+    # Panel A: 8-qubit Choi cuts: Optimal 7-CNOT cs_4_12 vs 6-CNOT Tamper vs SWAP_4 vs Identity_4
     cuts = ["AB|CD\n(Unitarity)", "AC|BD\n(Dual-Unitarity)", "AD|BC\n(2-Unitarity /\nPerfect Tensor)"]
-    t4 = ml["test_1c_8qubit_ame44_choi_perfect_tensor"]["tier4_ybe_cs4_12"]
+    t4 = ml["test_2c_optimal_7cnot_8qubit_ame44_choi"]["tier4_ybe_cs4_12_optimal_7cnot"]
     sw = ml["test_1c_8qubit_ame44_choi_perfect_tensor"]["tier1_swap_d4_baseline"]
+    t6 = ml["test_2d_optimal_7cnot_negative_tamper_control"]
     clean = lambda v: 0.0 if abs(v) < 1e-9 else v
     y_t4 = [clean(t4["AB|CD_unitarity"]["renyi2_bits"]),
             clean(t4["AC|BD_dual_unitarity"]["renyi2_bits"]),
@@ -233,63 +234,73 @@ def make_fig3():
     y_sw = [clean(sw["AB|CD_unitarity"]["renyi2_bits"]),
             clean(sw["AC|BD_dual_unitarity"]["renyi2_bits"]),
             clean(sw["AD|BC_two_unitarity"]["renyi2_bits"])]
-    # Exact analytical Identity_4 Choi cut entropies: AB|CD = 4, AC|BD = 0 (not dual-unitary!), AD|BC = 4
+    y_t6 = [clean(t6["tampered_8q_AB_CD_renyi2_bits"]),
+            clean(t6["tampered_8q_AC_BD_renyi2_bits"]),
+            clean(t6["tampered_8q_AD_BC_renyi2_bits"])]
     y_id = [4.0, 0.0, 4.0]
 
     x = np.arange(3)
-    w = 0.25
-    b1 = ax1.bar(x - w, y_t4, width=w, color=C_GREEN, edgecolor=C_DARK, label=r"Tier 4 $\mathtt{cs\_4\_12}$ (2-Unitary YBE, 14-CNOT)")
-    b2 = ax1.bar(x, y_sw, width=w, color=C_SKY, edgecolor=C_DARK, label=r"Tier 1 $\mathrm{SWAP}_4$ (Dual-Unitary YBE, $e_p=0$)")
-    b3 = ax1.bar(x + w, y_id, width=w, color="#CCCCCC", edgecolor=C_DARK, hatch="///", label=r"Identity $I_{16}$ (Unitary, Non-Dual-Unitary)")
+    w = 0.20
+    b1 = ax1.bar(x - 1.5*w, y_t4, width=w, color=C_GREEN, edgecolor=C_DARK, label=r"Optimal 7-CNOT $\mathtt{cs\_4\_12}$ (T10a/b)")
+    b2 = ax1.bar(x - 0.5*w, y_t6, width=w, color=C_RED, edgecolor=C_DARK, alpha=0.88, label=r"6-CNOT Tamper (drop gate 7)")
+    b3 = ax1.bar(x + 0.5*w, y_sw, width=w, color=C_SKY, edgecolor=C_DARK, label=r"Tier 1 $\mathrm{SWAP}_4$ (Dual-Unitary, $e_p=0$)")
+    b4 = ax1.bar(x + 1.5*w, y_id, width=w, color="#CCCCCC", edgecolor=C_DARK, hatch="///", label=r"Identity $I_{16}$ (Non-Dual-Unitary)")
 
-    for bars in (b1, b2, b3):
+    for bars in (b1, b2, b3, b4):
         for bar in bars:
             h = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width()/2, h + 0.10, f"{h:.1f}", ha="center", va="bottom", fontsize=7.6)
+            ax1.text(bar.get_x() + bar.get_width()/2, h + 0.09, f"{h:.0f}", ha="center", va="bottom", fontsize=7.3)
 
     ax1.axhline(4.0, color=C_DARK, linestyle="--", linewidth=0.9, alpha=0.7)
     ax1.set_xticks(x); ax1.set_xticklabels(cuts)
-    ax1.set_ylim(0, 5.85)
+    ax1.set_ylim(0, 6.1)
     ax1.set_ylabel(r"8-Qubit Choi Rényi-2 Entropy $S_2(\rho_S)$ [bits]")
     ax1.set_title(r"(a) Live Moonlab WASM 8-Qubit AME$(4,4)$ Cuts")
-    ax1.legend(loc="upper center", fontsize=7.4, frameon=True, framealpha=0.96)
+    ax1.legend(loc="upper center", ncol=1, fontsize=7.2, frameon=True, framealpha=0.96)
     ax1.grid(axis="y", linestyle=":", alpha=0.4)
 
-    # Panel B: Exact 14-CNOT circuit with true circular XOR targets
-    gates = ml["circuit_14cnot"]["gates_ctrl_tgt"]
+    # Panel B: Globally Optimal 7-CNOT circuit with true circular XOR targets
+    gates = ml["circuit_7cnot_optimal"]["gates_ctrl_tgt"]
     n_g = len(gates)
-    x_scale = 1.0
-    y_scale = 1.35
+    y_scale = 1.25
+    x_step = 1.45
     for q in range(4):
         y = (3 - q) * y_scale
-        ax2.plot([0.2, n_g + 0.8], [y, y], color=C_DARK, linewidth=1.2, zorder=1)
+        ax2.plot([0.3, n_g * x_step + 0.85], [y, y], color=C_DARK, linewidth=1.35, zorder=1)
         role = f"$q_{q}$ ($x_{'\\mathrm{hi}' if q==0 else '\\mathrm{lo}'}$)" if q < 2 else f"$q_{q}$ ($y_{'\\mathrm{hi}' if q==2 else '\\mathrm{lo}'}$)"
-        ax2.text(0.0, y, role, ha="right", va="center", fontsize=8.4)
+        ax2.text(0.05, y, role, ha="right", va="center", fontsize=8.6)
     ax2.axhline(1.5 * y_scale, color=C_BLUE, linestyle=":", linewidth=1.0, alpha=0.7)
-    ax2.text(n_g + 1.05, 2.5 * y_scale, r"$|\lambda_x(y)\rangle$", va="center", ha="left", fontsize=9.2, color=C_BLUE, fontweight="bold")
-    ax2.text(n_g + 1.05, 0.5 * y_scale, r"$|\rho_y(x)\rangle$", va="center", ha="left", fontsize=9.2, color=C_GREEN, fontweight="bold")
+    ax2.text(n_g * x_step + 1.1, 2.5 * y_scale, r"$|\lambda_x(y)\rangle$", va="center", ha="left", fontsize=9.6, color=C_BLUE, fontweight="bold")
+    ax2.text(n_g * x_step + 1.1, 0.5 * y_scale, r"$|\rho_y(x)\rangle$", va="center", ha="left", fontsize=9.6, color=C_GREEN, fontweight="bold")
 
     rad = 0.28
+    n_cross = 0
+    n_intra = 0
     for step, (c, t) in enumerate(gates, start=1):
+        xp = step * x_step
         yc, yt = (3 - c) * y_scale, (3 - t) * y_scale
         cross = (c < 2) != (t < 2)
+        if cross:
+            n_cross += 1
+        else:
+            n_intra += 1
         col = C_BLUE if cross else C_ORANGE
-        ax2.plot([step, step], [yc, yt], color=col, linewidth=1.6, zorder=2)
-        ax2.scatter([step], [yc], s=42, color=col, zorder=4)
-        circ = patches.Circle((step, yt), radius=rad, facecolor="white", edgecolor=col, linewidth=1.5, zorder=3)
+        ax2.plot([xp, xp], [yc, yt], color=col, linewidth=1.8, zorder=2)
+        ax2.scatter([xp], [yc], s=54, color=col, zorder=4)
+        circ = patches.Circle((xp, yt), radius=rad, facecolor="white", edgecolor=col, linewidth=1.6, zorder=3)
         ax2.add_patch(circ)
-        ax2.plot([step - rad * 0.72, step + rad * 0.72], [yt, yt], color=col, linewidth=1.3, zorder=4)
-        ax2.plot([step, step], [yt - rad * 0.72, yt + rad * 0.72], color=col, linewidth=1.3, zorder=4)
-        ax2.text(step, -0.65, str(step), ha="center", va="center", fontsize=7.2, color="#555555")
+        ax2.plot([xp - rad * 0.72, xp + rad * 0.72], [yt, yt], color=col, linewidth=1.4, zorder=4)
+        ax2.plot([xp, xp], [yt - rad * 0.72, yt + rad * 0.72], color=col, linewidth=1.4, zorder=4)
+        ax2.text(xp, -0.68, f"{step}\n({c}→{t})", ha="center", va="center", fontsize=7.2, color="#444444")
 
     ax2.set_aspect("equal", adjustable="box")
-    ax2.set_xlim(-2.2, n_g + 3.0)
-    ax2.set_ylim(-1.05, 3 * y_scale + 1.45)
+    ax2.set_xlim(-2.25, n_g * x_step + 3.0)
+    ax2.set_ylim(-1.25, 3 * y_scale + 1.45)
     ax2.axis("off")
-    ax2.set_title(r"(b) Exact 14-CNOT Zero-$X$-Gate Synthesis (6q Braid Diff $= 0.0$, Tampered $= 1.0$)")
-    l1 = patches.Patch(facecolor=C_BLUE, label="Cross-ququart entangling CNOT (8)")
-    l2 = patches.Patch(facecolor=C_ORANGE, label="Intra-ququart CNOT (6)")
-    ax2.legend(handles=[l1, l2], loc="upper center", ncol=2, fontsize=7.4, frameon=True, framealpha=0.95)
+    ax2.set_title(r"(b) Globally Optimal 7-CNOT Zero-$X$ Circuit (T10a & T10b; Braid Diff $= 0.0$)")
+    l1 = patches.Patch(facecolor=C_BLUE, label=f"Cross-ququart entangling CNOT ({n_cross})")
+    l2 = patches.Patch(facecolor=C_ORANGE, label=f"Intra-ququart CNOT ({n_intra})")
+    ax2.legend(handles=[l1, l2], loc="upper center", ncol=2, fontsize=7.5, frameon=True, framealpha=0.95)
 
     fig.tight_layout(w_pad=1.4)
     save_both(fig, "fig3_moonlab_4q_6q_braid")
@@ -365,12 +376,93 @@ def make_fig4():
     save_both(fig, "fig4_qgt_haar_convergence")
 
 
+def make_fig5():
+    """Fig 5 (v1.1.0): Irreducible pure-RUP LRAT proof landscape (T9a-T9c) + GL_4(F_2) CNOT optimality (T10a-T10b)."""
+    lrat = json.loads((ROOT / "results" / "lrat_irreducible_receipt.json").read_text(encoding="utf-8"))
+    cnot = json.loads((ROOT / "results" / "cnot_gl4f2_optimality.json").read_text(encoding="utf-8"))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), gridspec_kw={"width_ratios": [1.22, 1.0]})
+
+    # Panel A: 19 Stab(0) conjugacy classes at d=6 (T9c) + summary annotation for d=3, d=5, d=6
+    cases = lrat["d6"]["cases"]
+    xs = np.arange(len(cases))
+    counts = [c["irreducible_rup_theorems"] for c in cases]
+    # Color by cycle length of 0 in row0 (c00..c06 fix 0, c07..c11 2-cycle, c12..c14 3-cycle, c15..c16 4-cycle, c17 5-cycle, c18 6-cycle)
+    def cyc_len_0(row0):
+        cur, k = row0[0], 1
+        while cur != 0:
+            cur = row0[cur]
+            k += 1
+        return k
+    palette = {1: C_SKY, 2: C_BLUE, 3: C_ORANGE, 4: C_GREEN, 5: C_PURPLE, 6: C_RED}
+    bar_cols = [palette[cyc_len_0(c["row0"])] for c in cases]
+    ax1.bar(xs, counts, color=bar_cols, edgecolor=C_DARK, linewidth=0.65)
+    ax1.set_xticks(xs)
+    ax1.set_xticklabels([f"c{i:02d}" for i in range(len(cases))], rotation=50, fontsize=7.3)
+    ax1.set_ylabel("Strictly Irreducible Pure-RUP Lean 4 Theorems")
+    ax1.set_xlabel(r"Exact $\mathrm{Stab}(0)$ Conjugacy Orbits of $S_6$ (19 Orbits Covering All 720 Permutations)")
+    ax1.set_title(r"(a) Euler-36 Meets YBE ($d{=}6$, T9c): 34,592 Irreducible Theorems")
+    ax1.set_ylim(0, max(counts) * 1.24)
+    ax1.grid(axis="y", linestyle=":", alpha=0.45)
+
+    # Summary callout box for all three Link 9 theorems
+    tot = lrat["summary"]["total_irreducible_rup_theorems"]
+    d3_n = lrat["summary"]["d3_irreducible_theorems"]
+    d5_n = lrat["summary"]["d5_irreducible_theorems"]
+    d6_n = lrat["summary"]["d6_irreducible_theorems"]
+    summary_txt = (
+        f"Link 9 Irreducible Pure-RUP Totals (0 RAT hints):\n"
+        f"  T9a ($d=3$, unreduced): {d3_n:,} theorems\n"
+        f"  T9b ($d=5$, unreduced): {d5_n:,} theorems\n"
+        f"  T9c ($d=6$, 19 orbits): {d6_n:,} theorems\n"
+        f"  Total non-deletable: {tot:,} Lean 4 theorems"
+    )
+    ax1.text(0.02, 0.96, summary_txt, transform=ax1.transAxes, va="top", ha="left", fontsize=7.2,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7FAFC", edgecolor=C_DARK, linewidth=0.7))
+
+    leg_handles = [patches.Patch(facecolor=palette[k], edgecolor=C_DARK, label=f"0-cycle len {k}") for k in range(1, 7)]
+    ax1.legend(handles=leg_handles, loc="upper right", ncol=2, fontsize=6.7, frameon=True, framealpha=0.95)
+
+    # Panel B: Exact GL_4(F_2) CNOT-depth distribution across all 20,160 matrices
+    layers = cnot["gl4f2_layer_counts"]
+    depths = [int(k) for k in layers.keys()]
+    lcnts = [int(v) for v in layers.values()]
+    col_b = [C_GREEN if d <= 3 else (C_SKY if d <= 6 else (C_RED if d == 7 else "#888888")) for d in depths]
+    bars = ax2.bar(depths, lcnts, color=col_b, edgecolor=C_DARK, linewidth=0.75)
+    for b, cnt in zip(bars, lcnts):
+        ax2.text(b.get_x() + b.get_width()/2, cnt + 150, f"{cnt:,}", ha="center", va="bottom", fontsize=7.0)
+
+    ax2.annotate(
+        r"$\mathtt{cs\_4\_12}$ Optimal $= 7$" + "\n" + r"T10a: 7-CNOT" + "\n" + r"T10b: $\leq 6$ ruled out",
+        xy=(7.0, lcnts[7] + 450), xytext=(6.65, 6350),
+        arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.3),
+        fontsize=7.3, fontweight="bold", color=C_RED,
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFF5F0", edgecolor=C_RED, linewidth=0.8),
+    )
+    ax2.set_xticks(depths)
+    ax2.set_xlim(-0.65, 9.75)
+    ax2.set_xlabel(r"Minimum CNOT Gate Count in $\mathrm{GL}_4(\mathbb{F}_2)$ (Order $= 20{,}160$)")
+    ax2.set_ylabel("Number of Invertible 4-Qubit Linear Maps")
+    ax2.set_title(r"(b) Exact $\mathrm{GL}_4(\mathbb{F}_2)$ CNOT Spectrum & Meet-in-the-Middle")
+    ax2.set_ylim(0, max(lcnts) * 1.28)
+    ax2.grid(axis="y", linestyle=":", alpha=0.45)
+
+    lp1 = patches.Patch(facecolor=C_GREEN, edgecolor=C_DARK, label=r"$\mathrm{Ball}_3(I_4)$: 651 states (BST cert.)")
+    lp2 = patches.Patch(facecolor=C_SKY, edgecolor=C_DARK, label=r"Depth 4–6: 14,904 states (ruled out by T10b)")
+    lp3 = patches.Patch(facecolor=C_RED, edgecolor=C_DARK, label=r"Depth 7: 4,058 states (contains $\mathtt{cs\_4\_12}$)")
+    ax2.legend(handles=[lp1, lp2, lp3], loc="upper left", fontsize=6.9, frameon=True, framealpha=0.95)
+
+    fig.tight_layout(w_pad=1.6)
+    save_both(fig, "fig5_lrat_and_gl4f2_optimality")
+
+
 def main():
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
-    print("All 4 polished publication figures generated cleanly!")
+    make_fig5()
+    print("All 5 polished publication figures generated cleanly!")
 
 
 if __name__ == "__main__":

@@ -40,6 +40,12 @@ def build_blueprint():
         ("thm:t6", "Theorem T6", "Strict 4-Tier Quantum-Algebraic Hierarchy", "YbeAtlas.T6_four_tier_entanglement_hierarchy", ["thm:t2", "thm:t3ab", "thm:t3c"]),
         ("thm:t7", "Theorem T7", "Complete 160x160 = 25,600-Theorem Cycle-Set Atlas", "YbeAtlas.AtlasSummary.T7_landmark_equational_atlas_bundle", ["thm:t3c"]),
         ("thm:t8", "Theorems T8a–T8c", "14-CNOT Synthesis, 6q Braid, & Analytic QGT", "YbeAtlas.T8a_d4_perfect_tensor_14cnot_clifford", ["thm:t6"]),
+        ("def:rupcore", "Definition & Kernel", "Zero-Axiom RUP-Resolution Kernel & Constructive Pigeonhole", "YbeAtlas.YBESolution.IsTwoUnitary", ["def:ybesol"]),
+        ("thm:t9a", "Theorem T9a", "Complete d=3 No-Go (112 Irreducible Pure-RUP LRAT Theorems)", "YbeAtlas.NoGoD3.T9a_no_twounitary_ybe_d3", ["def:rupcore"]),
+        ("thm:t9b", "Theorem T9b", "Complete d=5 No-Go (7,733 Irreducible Pure-RUP LRAT Theorems)", "YbeAtlas.NoGoD5.T9b_no_twounitary_ybe_d5", ["def:rupcore"]),
+        ("thm:t9c", "Theorem T9c", "Euler-36 Meets YBE: d=6 No-Go (19 Stab(0) Orbits, 34,592 Irreducible Theorems)", "YbeAtlas.NoGoD6.T9c_no_twounitary_ybe_d6", ["def:rupcore"]),
+        ("thm:t10a", "Theorem T10a", "Exact Globally Optimal 7-CNOT Synthesis & 6q Braid for cs_4_12", "YbeAtlas.CnotOptimal.T10a_d4_perfect_tensor_7cnot_optimal", ["thm:t6", "thm:t8"]),
+        ("thm:t10b", "Theorem T10b", "Global 7-CNOT Optimality over All 20,160 Matrices of GL_4(F_2) (651 ∩ 651 = ∅)", "YbeAtlas.CnotOptimal.T10b_d4_perfect_tensor_no_6cnot_circuit", ["thm:t10a"]),
     ]
 
     # Blueprint LaTeX source (`blueprint/src/content.tex`)
@@ -88,8 +94,8 @@ def build_blueprint():
   </style>
 </head>
 <body>
-  <h1>Lean 4.35.0 Formalization Blueprint</h1>
-  <p class="meta">100% Proved (14/14 blueprint nodes, 25,600 atomic Matrix theorems, 87,026 exported declarations, 0 sorry, 0 Classical.choice, 6 independent kernels). <a href="../index.html">Back to Atlas Explorer</a></p>
+  <h1>Lean 4.35.0 Formalization Blueprint (v1.1.0)</h1>
+  <p class="meta">100% Proved (20/20 blueprint nodes, 68,037 atomic theorems = 25,600 Cycle-Set Atlas + 42,437 strictly irreducible pure-RUP LRAT theorems, 130,560 exported declarations, 0 sorry, 0 Classical.choice, 6 independent kernels). <a href="../index.html">Back to Atlas Explorer</a></p>
   {"".join(cards_html)}
 </body>
 </html>
@@ -160,9 +166,9 @@ def build_site():
   </header>
   <main>
     <div class="stats">
-      <div class="stat"><strong>25,600</strong>Atomic Lean 4 Theorems (0 Undecided)</div>
-      <div class="stat"><strong>6 Kernels</strong>C++ &amp; Rust Typecheckers (87,026 decls)</div>
-      <div class="stat"><strong>d = n&sup2;</strong>Universal SL<sub>4</sub>(&Zopf;) incl. AME(4,36)</div>
+      <div class="stat"><strong>68,037</strong>Atomic Lean 4 Theorems (42,437 Irreducible LRAT + 25,600 Atlas)</div>
+      <div class="stat"><strong>6 Kernels</strong>C++ &amp; Rust Typecheckers (130,560 decls)</div>
+      <div class="stat"><strong>7 CNOTs</strong>Globally Optimal in GL<sub>4</sub>(&Fopf;<sub>2</sub>) (20,160 states)</div>
       <div class="stat"><strong>4.000 bits</strong>Live Moonlab 8q AME(4,4) All 3 Cuts</div>
     </div>
 
@@ -248,20 +254,20 @@ def build_social_preview():
     ax.add_patch(patches.FancyBboxPatch((0.55, 0.55), 11.7, 5.15, boxstyle="round,pad=0.1,rounding_size=0.18",
                                         facecolor="#121A30", edgecolor="#2A3C66", linewidth=2.0))
 
-    ax.text(0.95, 5.34, "0THERNES  ·  LEAN 4.35.0 FORMALIZATION  ·  6 INDEPENDENT KERNELS",
+    ax.text(0.95, 5.34, "0THERNES  ·  v1.1.0  ·  LEAN 4.35.0 FORMALIZATION  ·  6 INDEPENDENT KERNELS",
             fontsize=13, fontweight="bold", color="#56B4E9", family="DejaVu Sans")
-    ax.text(0.95, 4.18, "Yang–Baxter Perfect Tensors & the\n25,600-Theorem Cycle-Set Equational Atlas",
+    ax.text(0.95, 4.18, "Yang–Baxter Perfect Tensors & the\n68,037-Theorem Formal Proof Atlas",
             fontsize=29, fontweight="bold", color="#FFFFFF", family="DejaVu Serif", linespacing=1.22)
     ax.text(0.95, 3.00,
-            "Universal SL₄(ℤ) AME(4, n²) Shattering the pᵖ Barrier · 100%-Closed 160×160 Atlas\n"
-            "Zero Mathlib · Zero Classical.choice · 5 Native Engines · Live Moonlab WASM 8q AME(4,4)",
-            fontsize=14, color="#B8C7E5", family="DejaVu Sans", linespacing=1.45)
+            "42,437 Irreducible Pure-RUP LRAT No-Go Theorems (d=3,5,6) · Global 7-CNOT Optimality\n"
+            "Universal SL₄(ℤ) AME(4,n²) · 25,600-Theorem Cycle-Set Atlas · Live Moonlab 8q AME(4,4)",
+            fontsize=13.5, color="#B8C7E5", family="DejaVu Sans", linespacing=1.45)
 
     pills = [
-        ("25,600 Theorems", "0 Undecided", "#009E73"),
-        ("6 Lean Kernels", "87,026 Decls", "#0072B2"),
-        ("5 Native Engines", "0a294da7a02a5110", "#E69F00"),
-        ("8-Qubit AME(4,4)", "S₂ = 4.000 bits", "#CC79A7"),
+        ("68,037 Theorems", "42,437 Irreducible LRAT", "#009E73"),
+        ("6 Lean Kernels", "130,560 Decls · 0 Choice", "#0072B2"),
+        ("7-CNOT Optimal", "GL₄(𝔽₂) 651∩651=∅", "#E69F00"),
+        ("8-Qubit AME(4,4)", "S₂ = 4.000 bits (Live)", "#CC79A7"),
     ]
     for idx, (top, bot, col) in enumerate(pills):
         px = 0.95 + idx * 2.82

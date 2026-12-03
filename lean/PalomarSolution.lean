@@ -5,12 +5,12 @@ module
 public import YbeAtlas
 
 /-!
-# PalomarSolution — Complete Zero-`sorry`, Zero-`Classical.choice` Proofs of All 20 Palomar Targets
+# PalomarSolution — Complete Zero-`sorry`, Zero-`Classical.choice` Proofs of All 25 Palomar Targets
 -/
 
 namespace YbeAtlas.Palomar
 
-open YbeAtlas YbeAtlas.Laws YbeAtlas.Witnesses YbeAtlas.AtlasSummary
+open YbeAtlas YbeAtlas.Laws YbeAtlas.Witnesses YbeAtlas.AtlasSummary YbeAtlas.CnotOptimal
 
 public theorem prove_t1_universal_dual_unitarity :
     ∀ (d : Nat) (r : YBESolution (Fin d)) (a x a' x' : Fin d),
@@ -190,5 +190,49 @@ public theorem prove_t8c_involutive_braiding_qgt_algebra :
       (c * (-s) + s * c) = 0 ∧
       (∀ N : Int, -N ≤ mu → mu ≤ N → 0 ≤ N * N - mu * mu) :=
   fun c s mu => T8c_involutive_braiding_qgt_algebra c s mu
+
+public theorem prove_t9a_no_twounitary_ybe_d3 :
+    ∀ r : YBESolution (Fin 3), ¬ r.IsTwoUnitary :=
+  YbeAtlas.NoGoD3.T9a_no_twounitary_ybe_d3
+
+public theorem prove_t9b_no_twounitary_ybe_d5 :
+    ∀ r : YBESolution (Fin 5), ¬ r.IsTwoUnitary :=
+  YbeAtlas.NoGoD5.T9b_no_twounitary_ybe_d5
+
+public theorem prove_t9c_no_twounitary_ybe_d6 :
+    ∀ r : YBESolution (Fin 6), ¬ r.IsTwoUnitary :=
+  YbeAtlas.NoGoD6.T9c_no_twounitary_ybe_d6
+
+public theorem prove_t10a_optimal_7cnot_synthesis_and_braid :
+    optimal7CNOTGates.length = 7 ∧
+    (∀ g ∈ optimal7CNOTGates, g.1 ≠ g.2) ∧
+    (∀ x y : Fin 4,
+      let (q0, q1) := fin4ToBits x
+      let (q2, q3) := fin4ToBits y
+      let (o0, o1, o2, o3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      bitsToFin4 (o0, o1) = tier4_ybe.lam x y ∧
+      bitsToFin4 (o2, o3) = tier4_ybe.rho x y) ∧
+    (∀ q0 q1 q2 q3 : Bool,
+      evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3) = clifford4QubitYBE q0 q1 q2 q3) ∧
+    (∀ q0 q1 q2 q3 : Bool,
+      let s1 := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      evalCNOTCircuit optimal7CNOTGates s1 = (q0, q1, q2, q3)) ∧
+    (∀ q0 q1 q2 q3 q4 q5 : Bool,
+      let (a0, a1, a2, a3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      let (b2, b3, b4, b5) := evalCNOTCircuit optimal7CNOTGates (a2, a3, q4, q5)
+      let (l0, l1, l2, l3) := evalCNOTCircuit optimal7CNOTGates (a0, a1, b2, b3)
+      let (c2, c3, c4, c5) := evalCNOTCircuit optimal7CNOTGates (q2, q3, q4, q5)
+      let (d0, d1, d2, d3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, c2, c3)
+      let (r2, r3, r4, r5) := evalCNOTCircuit optimal7CNOTGates (d2, d3, c4, c5)
+      (l0, l1, l2, l3, b4, b5) = (d0, d1, r2, r3, r4, r5)) :=
+  T10a_d4_perfect_tensor_7cnot_optimal
+
+public theorem prove_t10b_global_7cnot_optimality_gl4f2 :
+    ∀ gates : List (Fin 4 × Fin 4),
+      (∀ g ∈ gates, g.1 ≠ g.2) →
+      gates.length ≤ 6 →
+      ¬ (∀ q0 q1 q2 q3 : Bool,
+          evalCNOTCircuit gates (q0, q1, q2, q3) = clifford4QubitYBE q0 q1 q2 q3) :=
+  T10b_d4_perfect_tensor_no_6cnot_circuit
 
 end YbeAtlas.Palomar

@@ -6,13 +6,17 @@ public import YbeAtlas.Core
 public import YbeAtlas.LinearPerfectTensors
 public import YbeAtlas.QuantumBridge
 public import YbeAtlas.AtlasSummary
+public import YbeAtlas.RupCore
+public import YbeAtlas.CnotOptimal
 
 /-!
-# PalomarChallenge — Standalone Machine-Checkable Challenge Specification
+# PalomarChallenge — Standalone Machine-Checkable Challenge Specification (v1.1.0)
 
-This file defines the 20 Palomar Comparator verification targets (`prove_t1` through
-`prove_all_ybe_atlas_theorems`) covering all 8 links of the Yang–Baxter Perfect Tensor
-& 25,600-Theorem Cycle-Set Equational Atlas.
+This file defines the 25 Palomar Comparator verification targets (`prove_t1` through
+`prove_t10b`) covering all 10 links of the Yang–Baxter Perfect Tensor Atlas, the
+25,600-theorem Cycle-Set Equational Atlas, the 42,437-theorem strictly irreducible
+pure-RUP LRAT no-go proofs at `d = 3, 5, 6` (`T9a`–`T9c`), and global 7-CNOT
+optimality over `GL_4(𝔽_2)` (`T10a`–`T10b`).
 
 NOTE: Intentional `sorry` placeholders live EXCLUSIVELY in this challenge specification
 file (excluded from `defaultTargets` in `lakefile.toml`). Every single target is proved
@@ -21,7 +25,7 @@ without `sorry` and without `Classical.choice` in `PalomarSolution.lean`.
 
 namespace YbeAtlas.Palomar
 
-open YbeAtlas YbeAtlas.Laws YbeAtlas.Witnesses YbeAtlas.AtlasSummary
+open YbeAtlas YbeAtlas.Laws YbeAtlas.Witnesses YbeAtlas.AtlasSummary YbeAtlas.CnotOptimal
 
 public theorem prove_t1_universal_dual_unitarity :
     ∀ (d : Nat) (r : YBESolution (Fin d)) (a x a' x' : Fin d),
@@ -176,5 +180,44 @@ public theorem prove_t8c_involutive_braiding_qgt_algebra :
     ∀ (c s mu : Int),
       (c * (-s) + s * c) = 0 ∧
       (∀ N : Int, -N ≤ mu → mu ≤ N → 0 ≤ N * N - mu * mu) := by sorry
+
+public theorem prove_t9a_no_twounitary_ybe_d3 :
+    ∀ r : YBESolution (Fin 3), ¬ r.IsTwoUnitary := by sorry
+
+public theorem prove_t9b_no_twounitary_ybe_d5 :
+    ∀ r : YBESolution (Fin 5), ¬ r.IsTwoUnitary := by sorry
+
+public theorem prove_t9c_no_twounitary_ybe_d6 :
+    ∀ r : YBESolution (Fin 6), ¬ r.IsTwoUnitary := by sorry
+
+public theorem prove_t10a_optimal_7cnot_synthesis_and_braid :
+    optimal7CNOTGates.length = 7 ∧
+    (∀ g ∈ optimal7CNOTGates, g.1 ≠ g.2) ∧
+    (∀ x y : Fin 4,
+      let (q0, q1) := fin4ToBits x
+      let (q2, q3) := fin4ToBits y
+      let (o0, o1, o2, o3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      bitsToFin4 (o0, o1) = tier4_ybe.lam x y ∧
+      bitsToFin4 (o2, o3) = tier4_ybe.rho x y) ∧
+    (∀ q0 q1 q2 q3 : Bool,
+      evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3) = clifford4QubitYBE q0 q1 q2 q3) ∧
+    (∀ q0 q1 q2 q3 : Bool,
+      let s1 := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      evalCNOTCircuit optimal7CNOTGates s1 = (q0, q1, q2, q3)) ∧
+    (∀ q0 q1 q2 q3 q4 q5 : Bool,
+      let (a0, a1, a2, a3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, q2, q3)
+      let (b2, b3, b4, b5) := evalCNOTCircuit optimal7CNOTGates (a2, a3, q4, q5)
+      let (l0, l1, l2, l3) := evalCNOTCircuit optimal7CNOTGates (a0, a1, b2, b3)
+      let (c2, c3, c4, c5) := evalCNOTCircuit optimal7CNOTGates (q2, q3, q4, q5)
+      let (d0, d1, d2, d3) := evalCNOTCircuit optimal7CNOTGates (q0, q1, c2, c3)
+      let (r2, r3, r4, r5) := evalCNOTCircuit optimal7CNOTGates (d2, d3, c4, c5)
+      (l0, l1, l2, l3, b4, b5) = (d0, d1, r2, r3, r4, r5)) := by sorry
+
+public theorem prove_t10b_global_7cnot_optimality_gl4f2 :
+    ∀ gates : List (Fin 4 × Fin 4),
+      (∀ g ∈ gates, g.1 ≠ g.2) →
+      gates.length ≤ 6 →
+      ¬ (∀ q0 q1 q2 q3 : Bool,
+          evalCNOTCircuit gates (q0, q1, q2, q3) = clifford4QubitYBE q0 q1 q2 q3) := by sorry
 
 end YbeAtlas.Palomar

@@ -6,6 +6,9 @@ public import YbeAtlas.Core
 public import YbeAtlas.LinearPerfectTensors
 public import YbeAtlas.QuantumBridge
 public import YbeAtlas.AtlasSummary
+public import YbeAtlas.RupCore
+public import YbeAtlas.CnotOptimal
+public import YbeAtlas.NonVacuity
 
 /-!
 # YbeAtlas.AdversarialTests — Explicit Refutation, Sharpness, and Tamper-Sensitivity Theorems
@@ -98,5 +101,21 @@ public theorem adv10_tampered_13cnot_fails_synthesis :
   intro h
   have hbad := h false true false false
   exact absurd hbad (by decide)
+
+/-- Adv 11: Dropping the 7th CNOT `(3 → 0)` from the globally optimal 7-CNOT circuit destroys synthesis
+    (also directly forced by `T10b` for EVERY 6-CNOT circuit in `GL_4(𝔽_2)`!). -/
+public theorem adv11_tampered_6cnot_fails_synthesis :
+    ¬ (∀ q0 q1 q2 q3 : Bool,
+        YbeAtlas.CnotOptimal.evalCNOTCircuit
+          [(0, 2), (1, 0), (3, 2), (2, 1), (2, 3), (0, 2)] (q0, q1, q2, q3) =
+        clifford4QubitYBE q0 q1 q2 q3) :=
+  YbeAtlas.CnotOptimal.T10b_d4_perfect_tensor_no_6cnot_circuit
+    [(0, 2), (1, 0), (3, 2), (2, 1), (2, 3), (0, 2)] (by decide) (by decide)
+
+/-- Adv 12: Sharpness of the `d = 3, 5, 6` no-go theorems (`T9a`–`T9c`): at `d = 4`, a 2-unitary
+    YBE solution DOES exist (`tier4_ybe`), proving `¬ (∀ d ≥ 3, ∀ r : YBESolution (Fin d), ¬ r.IsTwoUnitary)`. -/
+public theorem adv12_d4_escapes_d3_d5_d6_nogo :
+    ∃ r : YBESolution (Fin 4), r.IsTwoUnitary :=
+  ⟨tier4_ybe, YbeAtlas.NonVacuity.nv9_isTwoUnitary_inhabited_at_d4⟩
 
 end YbeAtlas.AdversarialTests

@@ -39,7 +39,7 @@ def main() -> int:
         return 1
 
     lines = [ln for ln in verbatim.splitlines() if "depends on axioms:" in ln or "does not depend on any axioms" in ln]
-    assert len(lines) == 54, f"Expected 54 audited declarations, found {len(lines)}"
+    assert len(lines) == 70, f"Expected 70 audited declarations, found {len(lines)}"
     print(f"[check_readme_axioms] PASS: README.md matches Lean verbatim output across all {len(lines)} declarations (0 drift, 0 Classical.choice).")
     return 0
 

@@ -37,29 +37,25 @@
 \newcommand{\id}{\operatorname{id}}
 \newcommand{\mpl}{\mathrm{mpl}}
 
-\title[Yang--Baxter Perfect Tensors and the Cycle-Set Equational Atlas]{Yang--Baxter Perfect Tensors, Artin--Schreier and Unimodular Braiding Rigidity, and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas}
+\title[Yang--Baxter Perfect Tensors and the 68,037-Theorem Proof Atlas]{Yang--Baxter Perfect Tensors, Artin--Schreier and Unimodular Braiding Rigidity, Irreducible Pure-RUP No-Go Proofs at $d = 3, 5, 6$, Global 7-CNOT Optimality, and a 25,600-Theorem Cycle-Set Atlas}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026}
+\date{December 3, 2026 (v1.1.0)}
 \subjclass[2020]{Primary 16T25, 81P45; Secondary 05B15, 08B05, 68V15}
-\keywords{Yang--Baxter equation, cycle sets, 2-unitary matrices, perfect tensors, AME states, Artin--Schreier extensions, unimodular matrices, equational theories, Lean 4 formal verification}
+\keywords{Yang--Baxter equation, cycle sets, 2-unitary matrices, perfect tensors, AME states, Artin--Schreier extensions, unimodular matrices, LRAT proof certificates, CNOT optimality, equational theories, Lean 4 formal verification}
 
 \begin{document}
 
 \begin{abstract}
-Set-theoretic solutions $(X, r)$ of the quantum Yang--Baxter equation (YBE) bridge low-dimensional algebra, combinatorial designs, and maximally entangling quantum circuits. We establish an eight-link, machine-checked mathematical and computational framework connecting finite non-degenerate YBE solutions, 2-unitary perfect tensors ($\AME(4,d)$ states), linear braiding rigidity over $\Z$ and $\Z/p\Z$, and universal-algebraic equational logic on Rump's cycle sets.
+We establish a ten-link, machine-checked mathematical and computational framework in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}, strictly within \texttt{[propext, Quot.sound]}) uniting set-theoretic solutions $(X,r)$ of the quantum Yang--Baxter equation (YBE), 2-unitary perfect tensors ($\AME(4,d)$ states), linear braiding rigidity over $\Z$ and $\Z/p\Z$, equational logic on Rump's cycle sets, irreducible SAT/LRAT no-go certificates, and globally optimal quantum circuit synthesis.
 
-First, we prove in Lean~4.35.0 (zero Mathlib, zero \texttt{Classical.choice}, strictly within \texttt{propext} and \texttt{Quot.sound}) that every finite non-degenerate set-theoretic YBE solution induces a dual-unitary quantum gate (Theorem~T1), and that its quartic partial-transpose collision count $K(r) = \Tr((R^\Gamma (R^\Gamma)^\dagger)^2) \in [d^2, d^4]$ yields exact boundary dichotomies characterizing zero entangling power ($K(r)=d^4 \iff \text{Lyubashenko}$) and 2-unitary perfect tensors ($K(r)=d^2 \iff \text{bi-Latin}$, Theorems~T2a--T2d). Every 2-unitary YBE perfect tensor is rigid: both indecomposable and irretractable ($\mpl=\infty$, Theorems~T3a--T3b).
+First, we prove that every finite non-degenerate set-theoretic YBE solution is dual-unitary (Theorem~T1), that its quartic partial-transpose collision count $K(r) = \Tr((R^\Gamma (R^\Gamma)^\dagger)^2) \in [d^2, d^4]$ yields exact boundary dichotomies for zero entangling power ($K=d^4 \iff \text{Lyubashenko}$) and 2-unitary perfect tensors ($K=d^2 \iff \text{bi-Latin}$, Theorems~T2a--T2d), and that every 2-unitary YBE solution is both indecomposable and irretractable ($\mpl=\infty$, Theorems~T3a--T3e). Via a five-line Weyl trace identity $B^{-1}A^{-1}B = A^{-1}-I_m$, linear involutive 2-unitary YBE solutions are impossible in char~$0$ (Theorem~T4a) and force $p \mid m$ ($d = p^m \ge p^p$) in char~$p$, realized by Artin--Schreier algebras $\F_p[t]/(t^p-t-1)$ (Theorems~T4b--T4c). Dropping involutivity shatters $p^p$ down to $d = n^2$ for \emph{every} $n \ge 1$ via a single discovered unimodular matrix $M_{\Z} \in \SL_4(\Z)$ with $(M_{\Z}^2-I_4)^2=0$—yielding classical YBE-$\AME(4,36)$ at $n=6$—alongside a pure-unipotent companion $M_{\mathrm{uni}}$ (Theorems~T5a--T5c).
 
-Second, we resolve linear involutive vs.\ non-involutive 2-unitary YBE realizability. By a five-line Weyl trace obstruction $B^{-1} A^{-1} B = A^{-1} - I_m$, linear involutive 2-unitary YBE solutions are universally impossible in characteristic~$0$ (Theorem~T4a) and require $p \mid m$ in characteristic~$p$, forcing $d = p^m \ge p^p$ (Theorem~T4b), which is achieved by explicit Artin--Schreier realizations over $\F_p[t]/(t^p - t - 1)$ (Theorem~T4c). Dropping involutivity shatters this $p^p$ threshold down to $d = n^2$ for \emph{every} integer $n \ge 1$ via a single discovered universal unimodular matrix $M_{\Z} \in \SL_4(\Z)$ satisfying $(M_{\Z}^2 - I_4)^2 = 0$ (Theorems~T5a--T5b), yielding an explicit classical YBE-certified $\AME(4,36)$ perfect tensor at $n = 6$ together with a pure-unipotent companion $M_{\mathrm{uni}}$ (Theorem~T5c).
-
-Third, we formalize a strict four-tier entanglement hierarchy (Theorem~T6) and construct a 100\%-closed $160 \times 160 = \mathbf{25{,}600}$-theorem Cycle-Set Equational Implication Atlas across 20 landmark classes and 8 syntactically distinct laws per class (Theorem~T7): 6,400 universal positive implications (zero axioms) and 19,200 negative refutations certified by a minimal 14-model finite witness zoo ($d \in \{2,3,4,5,6,9\}$), with zero undecided cells.
-
-Finally, we synthesize the minimal $d=4$ involutive 2-unitary YBE perfect tensor (\texttt{cs\_4\_12}) as an exact 14-CNOT, zero-$X$-gate, zero-ancilla 4-qubit Clifford circuit verified across all 64 six-qubit braid states (Theorems~T8a--T8b), execute it live in unmodified vendored Tsotchke Moonlab WebAssembly on 4, 6, and 8 qubits (certifying $S_2 = 4.000000000000$\,bits across all three balanced $\AME(4,4)$ Choi bipartitions), verify the Fubini--Study Quantum Geometric Tensor and Berry curvature to $2.95 \times 10^{-10}$ (Theorem~T8c), and confirm unbiasedness and strict tier separation in a pre-registered 80,000-state Haar Monte Carlo study. All 87,026 Lean declarations pass six independent typechecker kernels across C++ and Rust, while five native engines (x86-64 Assembly, ISO~C11, ISO~C++20, Zig~0.17.1, and Safe Rust~1.94.1) match bit-for-bit on canonical FNV-1a-64 digest \texttt{0a294da7a02a5110}.
+Second, we establish a strict four-tier entanglement hierarchy (Theorem~T6), close a $160 \times 160 = \mathbf{25{,}600}$-theorem Cycle-Set Equational Atlas (6,400 zero-axiom implications + 19,200 witness refutations, 0 undecided, Theorem~T7), and eliminate all external SAT trust for general 2-unitary YBE non-existence at $d \in \{3, 5, 6\}$ via a constructive 19-orbit $\mathrm{Stab}(0)$ classification of $S_6$ and $\mathbf{42{,}437}$ strictly irreducible, non-deletable pure-RUP LRAT lambda-calculus theorems (0 RAT hints, \texttt{[propext]} only, Theorems~T9a--T9c; non-vacuously inhabited at $d=4$). Finally, we halve our 14-CNOT synthesis (\texttt{T8a}) of the $d=4$ perfect tensor \texttt{cs\_4\_12} to an exact \textbf{7-CNOT} zero-$X$-gate circuit, prove \textbf{global 7-CNOT optimality} over all $20{,}160$ matrices of $\mathrm{GL}_4(\F_2)$ via a $651 \cap 651 = \emptyset$ meet-in-the-middle BST certificate (Theorems~T10a--T10b), replay both circuits live in Tsotchke Moonlab WASM on 4/6/8 qubits ($S_2 = 4.000000000000$\,bits on all three $\AME(4,4)$ cuts), verify Fubini--Study QGT/Berry curvature to $2.95 \times 10^{-10}$ (Theorem~T8c), and confirm unbiasedness in a pre-registered 80,000-state Haar MC study. All \textbf{68,037 atomic theorems} (\textbf{130,560 declarations}) pass six independent C++/Rust kernels; five native engines match bit-for-bit on FNV-1a-64 \texttt{0a294da7a02a5110}.
 
 \medskip
 \noindent\textit{Preprint notice.} Not peer reviewed. Code: Apache-2.0; manuscript: CC-BY-4.0. Repository: \url{https://github.com/0thernes/ybe-perfect-tensor-atlas}.
@@ -88,14 +84,14 @@ Despite this deep convergence, five structural questions at the intersection of 
   \item Can the entire mathematical chain be audited without Mathlib, without \texttt{Classical.choice}, across six independent Lean typechecker kernels and five compiled systems languages?
 \end{enumerate}
 
-This paper answers all five questions in a unified eight-link pipeline. To preserve strict epistemic transparency, Table~\ref{tab:claims} registers every quantitative claim alongside its exact verification tier and explicit boundaries. In particular, this paper claims \textbf{0 / 1,900} external community grand-challenge problems retired; every claim below is self-contained and bounded strictly to what its cited machine artifact certifies.
+This paper answers all five questions in a unified ten-link pipeline (\texttt{v1.1.0}). To preserve strict epistemic transparency, Table~\ref{tab:claims} registers every quantitative claim alongside its exact verification tier and explicit boundaries. In particular, this paper claims \textbf{0 / 1,900} external community grand-challenge problems retired; every claim below is self-contained and bounded strictly to what its cited machine artifact certifies.
 
 \begin{table}[tbp]
 \centering
-\caption{Epistemic claims register separating Lean~4 six-kernel machine-checked theorems, external exact computations, and pre-registered numerical approximations.}
+\caption{Epistemic claims register separating Lean~4 six-kernel machine-checked theorems (\texttt{C1}--\texttt{C10}), external exact computations (\texttt{E1}--\texttt{E3}), and pre-registered numerical approximations (\texttt{N1}--\texttt{N3}).}
 \label{tab:claims}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.8cm}ll@{}}
 \toprule
 ID & Claim Summary & Verification Tier & Primary Artifact \\
@@ -108,12 +104,14 @@ C5 & Universal $\SL_4(\Z)$ perfect tensor for all $n \ge 1$, incl.\ $\AME(4,36)$
 C6 & Strict 4-tier quantum-algebraic entanglement hierarchy (\texttt{T6}) & Lean 4 (6 kernels) & \texttt{QuantumBridge.lean} \\
 C7 & Complete $160 \times 160 = 25{,}600$-theorem Cycle-Set Atlas (0 undecided, \texttt{T7}) & Lean 4 (6 kernels) & \texttt{Matrix/Block00..15.lean} \\
 C8 & Exact 14-CNOT synthesis, 6q braid (64 states), analytic QGT (\texttt{T8a}--\texttt{T8c}) & Lean 4 (6 kernels) & \texttt{QuantumBridge.lean} \\
+C9 & General 2-unitary YBE no-go at $d \in \{3,5,6\}$ via 42,437 irreducible pure-RUP LRAT theorems (\texttt{T9a}--\texttt{T9c}) & Lean 4 (6 kernels) & \texttt{NoGoD3/D5/D6} \\
+C10 & Globally optimal 7-CNOT synthesis \& $\le 6$ impossibility over all 20,160 matrices of $\mathrm{GL}_4(\F_2)$ (\texttt{T10a}--\texttt{T10b}) & Lean 4 (6 kernels) & \texttt{CnotOptimal.lean} \\
 \midrule
 E1 & Exhaustive OEIS A292241 counts ($1,2,5,23,88$) \& full $K(r)$ spectra & Exact C11 + x64 ASM & \texttt{c/ybe\_engine.c} \\
-E2 & Non-existence of 2-unitary YBE at $d \in \{2,3,5,6\}$ (unreduced CNF) & CaDiCaL SAT + DRAT & \texttt{sat\_nogo\_receipts.json} \\
-E3 & Artin--Schreier $p \in \{2..13\}$ \& 5-language digest \texttt{0a294da7a02a5110} & C11/C++20/Zig/Rust & \texttt{native\_engines\_receipt.json} \\
+E2 & Corroborating unreduced CaDiCaL DRAT logs ($d \in \{2..6\}$) & CaDiCaL SAT + DRAT & \texttt{sat\_nogo\_receipts.json} \\
+E3 & Artin--Schreier $p \le 13$, $\mathrm{GL}_4(\F_2)$ BFS, \& digest \texttt{0a294da7a02a5110} & C11/C++20/Zig/Rust & \texttt{native\_engines\_receipt.json} \\
 \midrule
-N1 & Live Moonlab WASM 4q/6q/8q $\AME(4,4)$ Choi cuts ($S_2 = 4.000000$ bits) & Numerical (WASM) & \texttt{moonlab\_replay\_receipt.json} \\
+N1 & Live Moonlab WASM 14- \& 7-CNOT 4q/6q/8q $\AME(4,4)$ ($S_2 = 4.000000$\,bits) & Numerical (WASM) & \texttt{moonlab\_replay\_receipt.json} \\
 N2 & 1D/2D QGTL metric \& Berry curvature (max err $2.95 \times 10^{-10}$) & Numerical (float64) & \texttt{qgt\_and\_haar\_receipt.json} \\
 N3 & Pre-registered 80,000-state Haar MC unbiasedness \& Holm separation & Numerical (MC) & \texttt{qgt\_and\_haar\_receipt.json} \\
 \bottomrule
@@ -218,7 +216,7 @@ Recall~\cite{ess1999,rump2005} that a solution $(X,r)$ is \emph{decomposable} if
 For (a), if $P$ is a $\lambda$-invariant predicate with $P(y)$ and $\neg P(z)$, choosing $x$ with $\lambda_x(y) = z$ by column surjectivity yields $P(z)$, contradiction. For (b), if $\lambda_{x_1} = \lambda_{x_2}$, evaluating at any $y \in X$ gives $x_1 = x_2$ by column injectivity. For (c), involutivity follows immediately from $L_u^{-1}(u \cdot x) = x$, and the three braid coordinates reduce directly to three applications of the cycloid law (formalized axiom-free in \path{Core.lean}, Theorem~\texttt{T3c}). For (d), any $2 \times 2$ Latin square satisfies $f(0,0)=f(1,1)$, colliding $(0,0)$ and $(1,1)$ under $(\lambda,\rho)$. Part (e) holds coordinatewise.
 \end{proof}
 
-Beyond the Lean-kernel-certified $d=2$ no-go, we encoded the exact \emph{unreduced} (zero symmetry breaking) bi-Latin + braid YBE axioms into DIMACS CNF and ran CaDiCaL with DRAT proof logging (Table~\ref{tab:sat}), establishing that no 2-unitary set-theoretic YBE solution—even non-involutive or nonlinear—exists at orders $d \in \{2, 3, 5, 6\}$, while cleanly recovering a witness at $d = 4$ in 44\,ms.
+Beyond the direct combinatorial $d=2$ no-go (\texttt{T3d}), we initially encoded the unreduced bi-Latin + braid YBE axioms into DIMACS CNF and ran CaDiCaL with DRAT proof logging (Table~\ref{tab:sat}), confirming UNSAT at $d \in \{2, 3, 5, 6\}$ and recovering a $d=4$ witness in 44\,ms. In Section~\ref{sec:lrat-cnot} (Link~9, Theorems~\texttt{T9a}--\texttt{T9c}), we eliminate all external SAT solver trust by compiling 42,437 strictly irreducible pure-RUP LRAT lambda-calculus proofs directly inside Lean~4's kernel for $d = 3, 5, 6$.
 
 \begin{table}[tbp]
 \centering
@@ -443,18 +441,18 @@ Encoding $(x,y) \in (\mathrm{Fin}\,4)^2$ as four qubits $(q_0,q_1,q_2,q_3) \in \
 \end{theorem}
 
 \subsection{Live Unmodified Tsotchke Moonlab WebAssembly Replay (4, 6, and 8 Qubits)}
-We replayed the exact 14-CNOT circuit from Theorem~\ref{thm:t8}(a) inside the unmodified vendored Tsotchke Moonlab WebAssembly runtime (\path{third_party/moonlab/moonlab.wasm}, SHA-256 verified before loading) via \path{scripts/replay_moonlab_wasm.mjs}:
+We replayed \emph{both} the 14-CNOT circuit from Theorem~\ref{thm:t8}(a) and the globally optimal 7-CNOT circuit from Theorem~\ref{thm:t10}(a) inside the unmodified vendored Tsotchke Moonlab WebAssembly runtime (\path{third_party/moonlab/moonlab.wasm}, SHA-256 verified before loading) via \path{scripts/replay_moonlab_wasm.mjs}:
 \begin{itemize}[leftmargin=2em]
-  \item \textbf{4-qubit basis \& involution:} Across all 16 basis states, maximum amplitude deviation against Lean \texttt{T8a} is $0.000 \times 10^{0}$, and $R_4^2 = I_{16}$ holds to $0.000 \times 10^{0}$.
-  \item \textbf{6-qubit Yang--Baxter braid:} Across all 64 basis states plus 4 entangled non-Clifford superposition states, $\max \|R_{12}R_{23}R_{12}|\psi\rangle - R_{23}R_{12}R_{23}|\psi\rangle\|_\infty = 0.000 \times 10^{0}$.
-  \item \textbf{8-qubit $\AME(4,4)$ Choi perfect-tensor certification:} Preparing the Choi state $|\Psi_{R_4}\rangle = \frac{1}{4}\sum_{x,y} |x\rangle_A |y\rangle_B R_4|x,y\rangle_{CD}$ on 8 qubits ($\dim = 256$) inside Moonlab WASM yields reduced R\'enyi-2 entropies $S_2(\rho_{AB}) = S_2(\rho_{AC}) = S_2(\rho_{AD}) = 4.000000000000$\,bits ($2.0$ base-4 dits; Frobenius distance to $\frac{1}{16}I_{16}$ below $10^{-15}$) across all three balanced 2-ququart cuts. By contrast, the dual-unitary $\mathrm{SWAP}_4$ baseline ($e_p=0$) achieves $4.0$\,bits on $AB|CD$ and $AC|BD$ but $0.0$\,bits on $AD|BC$ (Figure~\ref{fig:moonlab}).
-  \item \textbf{Negative tamper control:} Dropping the final CNOT $(0 \to 1)$ immediately breaks the 6-qubit braid identity (maximum amplitude discrepancy jumps from $0.0$ to $1.000000$).
+  \item \textbf{4-qubit basis, involution, \& circuit equivalence:} Across all 16 basis states, both the 14-CNOT and globally optimal 7-CNOT networks agree with Lean \texttt{T8a}/\texttt{T10a} and with each other to $0.000 \times 10^{0}$, and satisfy $R_4^2 = I_{16}$ to $0.000 \times 10^{0}$.
+  \item \textbf{6-qubit Yang--Baxter braid:} Across all 64 basis states plus 4 entangled non-Clifford superposition states, $\max \|R_{12}R_{23}R_{12}|\psi\rangle - R_{23}R_{12}R_{23}|\psi\rangle\|_\infty = 0.000 \times 10^{0}$ for both circuits.
+  \item \textbf{8-qubit $\AME(4,4)$ Choi perfect-tensor certification:} Preparing the Choi state $|\Psi_{R_4}\rangle = \frac{1}{4}\sum_{x,y} |x\rangle_A |y\rangle_B R_4|x,y\rangle_{CD}$ on 8 qubits ($\dim = 256$) inside Moonlab WASM yields reduced R\'enyi-2 entropies $S_2(\rho_{AB}) = S_2(\rho_{AC}) = S_2(\rho_{AD}) = 4.000000000000$\,bits ($2.0$ base-4 dits; Frobenius distance to $\frac{1}{16}I_{16}$ below $10^{-15}$) across all three balanced 2-ququart cuts for both the 14-CNOT and optimal 7-CNOT circuits. By contrast, the dual-unitary $\mathrm{SWAP}_4$ baseline ($e_p=0$) achieves $4.0$\,bits on $AB|CD$ and $AC|BD$ but $0.0$\,bits on $AD|BC$ (Figure~\ref{fig:moonlab}).
+  \item \textbf{Dual negative tamper controls:} Dropping the final CNOT $(0 \to 1)$ from the 14-CNOT circuit or the 7th CNOT $(3 \to 0)$ from the optimal 7-CNOT circuit immediately breaks the 6-qubit braid identity (maximum discrepancy jumps from $0.0$ to $1.000000$), and dropping gate~7 collapses both dual-unitary ($AC|BD$) and 2-unitary ($AD|BC$) Choi cut entropies from $4.0$ to $3.0$\,bits.
 \end{itemize}
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_moonlab_4q_6q_braid.pdf}
-  \caption{(a) Live unmodified Tsotchke Moonlab WASM 8-qubit Choi R\'enyi-2 cut entropies $S_2(\rho_S)$ comparing Tier~4 \texttt{cs\_4\_12} (4.0 bits on all three balanced cuts = $\AME(4,4)$ perfect tensor), dual-unitary $\mathrm{SWAP}_4$ ($0.0$ bits on $AD|BC$), and $I_{16}$ ($0.0$ bits on $AC|BD$). (b) Exact 14-CNOT zero-$X$-gate Clifford network certified in Lean~4 (\texttt{T8a}) and Moonlab WASM.}
+  \caption{(a) Live unmodified Tsotchke Moonlab WASM 8-qubit Choi R\'enyi-2 cut entropies $S_2(\rho_S)$ comparing the globally optimal 7-CNOT \texttt{cs\_4\_12} circuit ($4.0$\,bits on all three cuts = $\AME(4,4)$ perfect tensor), the 6-CNOT tampered circuit ($3.0$\,bits on $AC|BD$ and $AD|BC$), dual-unitary $\mathrm{SWAP}_4$ ($0.0$\,bits on $AD|BC$), and $I_{16}$ ($0.0$\,bits on $AC|BD$). (b) Globally optimal 7-CNOT zero-$X$-gate Clifford network certified in Lean~4 (\texttt{T10a}--\texttt{T10b}) and live Moonlab WASM.}
   \label{fig:moonlab}
 \end{figure}
 
@@ -490,33 +488,109 @@ Tier 4 ($d=4$) & $3/5$ ($0.600000$) & $0.599629 \pm 0.000195$ & $[0.5993, 0.6000
 
 \FloatBarrier
 
+\section{Irreducible Pure-RUP No-Go Proofs at \texorpdfstring{$d = 3, 5, 6$}{d = 3, 5, 6} and Global 7-CNOT Optimality over \texorpdfstring{$\mathrm{GL}_4(\F_2)$}{GL\_4(F\_2)} (Links~9--10)}
+\label{sec:lrat-cnot}
+
+While the 25,600 atomic Cycle-Set Atlas theorems of Link~7 close the universal-algebraic implication matrix, we now close the two sharpest verification frontiers left open in v1.0.0 directly inside Lean~4's kernel: (i)~eliminating external SAT solver trust at $d = 3, 5, 6$ via tens of thousands of \emph{strictly irreducible, non-deletable} pure-RUP LRAT lambda-calculus proofs, and (ii)~establishing the exact global minimum CNOT count of \texttt{cs\_4\_12} over $\mathrm{GL}_4(\F_2)$.
+
+\subsection{Zero-Axiom RUP-Resolution Kernel and Exact \texorpdfstring{$\mathrm{Stab}(0)$}{Stab(0)} Classification}
+Define a finite non-degenerate YBE solution $r$ on $\mathrm{Fin}\,d$ to be \emph{2-unitary} (\texttt{IsTwoUnitary}) if $r$ is both bijective as a map $(\mathrm{Fin}\,d)^2 \to (\mathrm{Fin}\,d)^2$ ($R R^\dagger = I_{d^2}$) and bi-Latin ($R^\Gamma (R^\Gamma)^\dagger = I_{d^2}$; dual-unitarity $R^R (R^R)^\dagger = I_{d^2}$ is automatic by Theorem~\ref{thm:t1}). Crucially, this predicate is non-vacuously inhabited at $d = 4$ by \texttt{tier4\_ybe} (witness \texttt{nv9} in \path{NonVacuity.lean}).
+
+In \path{lean/YbeAtlas/RupCore.lean}, we construct a completely axiom-free (\emph{zero} axioms, not even \texttt{propext} or \texttt{Quot.sound}) bridge from \texttt{YBESolution.IsTwoUnitary} to propositional SAT clauses:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Constructive finite pigeonhole surjectivity on $\mathrm{Fin}\,d$ and $\mathrm{Fin}\,d \times \mathrm{Fin}\,d$ (\texttt{fin\_inj\_surj\_neg}, \texttt{fin\_pair\_inj\_surj\_neg}), proving every bi-Latin/orthogonality ``at-least-one'' clause directly from injectivity without \texttt{Classical.choice}.
+  \item Pure intuitionistic unit-propagation combinators \texttt{unitTrue} and \texttt{unitFalse} encoding each learned clause $[\ell_1, \dots, \ell_k]$ as a negated-conjunction continuation type $\neg\ell_1 \to \dots \to \neg\ell_k \to \mathrm{False}$.
+  \item Carrier conjugation \texttt{r.conj $\pi$} by any constructive bijection $\pi : \mathrm{Fin}\,d \simeq \mathrm{Fin}\,d$, proving zero-axiom preservation of \texttt{IsTwoUnitary} (\texttt{YBESolution.conj\_isTwoUnitary}).
+\end{enumerate}
+
+At $d = 6$, conjugating $r$ by $\pi \in \mathrm{Stab}(0) = \{\pi \in S_6 : \pi(0) = 0\}$ ($|\mathrm{Stab}(0)| = 120$) transforms row~$0$ of $\lambda$ via $\lambda'_0 = \pi \circ \lambda_0 \circ \pi^{-1}$. Under $\mathrm{Stab}(0)$, all $720$ permutations of $S_6$ partition into exactly \textbf{19 canonical conjugacy orbits} (\texttt{c00}--\texttt{c18}), indexed by the cycle length $k \in \{1,\dots,6\}$ containing~$0$ and the cycle partition of $6-k$ ($7 + 5 + 3 + 2 + 1 + 1 = 19$). Rather than trusting external symmetry breaking, \path{lean/YbeAtlas/NoGoD6/Stab0.lean} proves \texttt{exists\_stab0\_canon} constructively inside Lean~4 (\texttt{[propext]} only, zero \texttt{Classical.choice}).
+
+Executing CaDiCaL with flags \texttt{--lrat=true}, \texttt{--binary=false}, and \texttt{--inprocessing=false} produces 100\% pure-RUP proofs (exactly \textbf{0} negative/RAT hints across all 21 instances: unreduced $d=3$, unreduced $d=5$, and all 19 $\mathrm{Stab}(0)$ orbits at $d=6$). Backward reachability trimming from the empty clause $\bot$ discards every unused step so that \emph{every emitted \texttt{s\_k} theorem is strictly necessary} to derive \texttt{False}.
+
+\begin{theorem}[T9a--T9c: Complete Kernel-Checked 2-Unitary YBE No-Go at $d = 3, 5, 6$]
+\label{thm:t9}
+No finite non-degenerate set-theoretic Yang--Baxter solution (even non-involutive or nonlinear) is 2-unitary at orders $d = 3$, $d = 5$, or $d = 6$:
+\begin{equation}
+  \forall d \in \{3, 5, 6\},\quad \forall r : \texttt{YBESolution (Fin } d\texttt{)},\quad \neg\, r.\texttt{IsTwoUnitary}.
+\end{equation}
+All three proofs depend only on \texttt{propext} (no \texttt{Classical.choice}, no \texttt{native\_decide}, and no external SAT trust) and compile \textbf{42,437 strictly irreducible, non-deletable pure-RUP lambda-calculus theorems} (Table~\ref{tab:lrat}). Combined with \texttt{T3d} ($d=2$) and \texttt{nv9} ($d=4$), general 2-unitary set-theoretic YBE existence is 100\% kernel-resolved in Lean~4 for all $d \le 6$.
+\end{theorem}
+
+\begin{table}[tbp]
+\centering
+\caption{Link~9 strictly irreducible pure-RUP LRAT proof metrics (\texttt{T9a}--\texttt{T9c}, zero RAT hints, \texttt{[propext]} only) and Link~10 $\mathrm{GL}_4(\F_2)$ meet-in-the-middle optimality certificate (\texttt{T10a}--\texttt{T10b}).}
+\label{tab:lrat}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrll@{}}
+\toprule
+Thm & Scope & Reduction / Method & Irred.\ Thms & Axioms & Module \\
+\midrule
+\texttt{T9a} & 2U-YBE, $d=3$ & Unreduced (0 RAT hints) & 112 & \texttt{[propext]} & \texttt{NoGoD3.lean} \\
+\texttt{T9b} & 2U-YBE, $d=5$ & Unreduced (0 RAT hints) & 7,733 & \texttt{[propext]} & \texttt{NoGoD5/} \\
+\texttt{T9c} & Euler-36 YBE, $d=6$ & 19 $\mathrm{Stab}(0)$ orbits (in Lean) & 34,592 & \texttt{[propext]} & \texttt{NoGoD6/} \\
+\midrule
+\textbf{Link 9} & \textbf{All $d \in \{3,5,6\}$} & \textbf{0 RAT hints; live-tamper tested} & \textbf{42,437} & \texttt{[propext]} & \textbf{3 modules} \\
+\midrule
+\texttt{T10a} & 7-CNOT \texttt{cs\_4\_12} & 16 (4q) + 64 (6q) basis states & --- & \texttt{[propext]} & \texttt{CnotOptimal} \\
+\texttt{T10b} & No $\le 6$-CNOT & $\mathrm{Ball}_3(I_4)\cap\mathrm{Ball}_3(T)=\emptyset$ ($651{\cap}651$) & --- & \texttt{[propext, Quot]} & \texttt{CnotOptimal} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact 7-CNOT Synthesis and Global Optimality over \texorpdfstring{$\mathrm{GL}_4(\F_2)$}{GL\_4(F\_2)}}
+Exact breadth-first search over all $|\mathrm{GL}_4(\F_2)| = 20{,}160$ invertible $4 \times 4$ binary matrices under the 12 four-qubit CNOT generators yields the layer distribution $(1, 12, 96, 542, 2058, 5316, 7530, 4058, 541, 6)$ for depths $0..9$ (Figure~\ref{fig:lrat-cnot}(b)), independently confirmed by Python, Safe Rust~1.94.1, and Zig~0.17.1. Our target linear perfect tensor \texttt{cs\_4\_12} (row nibbles $(6, 15, 7, 10)$, hex \texttt{0x6f7a}) lies at exact depth~$7$, halving the 14-CNOT circuit of Theorem~\ref{thm:t8}(a).
+
+Because every CNOT gate is an involution, a CNOT sequence of length $\le 6$ mapping $I_4$ to $T$ exists if and only if $\mathrm{Ball}_3(I_4) \cap \mathrm{Ball}_3(T) \neq \emptyset$. Both depth-$\le 3$ balls contain exactly $1 + 12 + 96 + 542 = 651$ matrices and are completely disjoint. Encoding $\mathrm{Ball}_3(I_4)$ as a depth-10 balanced binary search tree in \path{lean/YbeAtlas/CnotOptimal.lean} and verifying all $13^3 = 2{,}197$ padded 3-step paths from $I_4$ (all inside) and all $2{,}197$ padded 3-step paths from $T$ (all outside) by definitional reduction (\texttt{rfl}) yields a 22-second, zero-\texttt{Classical.choice} global lower bound:
+
+\begin{theorem}[T10a--T10b: Exact 7-CNOT Synthesis and Global Optimality over $\mathrm{GL}_4(\F_2)$]
+\label{thm:t10}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{Exact 7-CNOT synthesis (\texttt{T10a}):} The 7-gate pure-CNOT, zero-$X$-gate, zero-ancilla network
+  \[
+    (0{\to}2),\;(1{\to}0),\;(3{\to}2),\;(2{\to}1),\;(2{\to}3),\;(0{\to}2),\;(3{\to}0)
+  \]
+  exactly realizes \texttt{tier4\_ybe} (\texttt{cs\_4\_12}) on all 16 four-qubit basis states, is an exact involution, and satisfies the 6-qubit Yang--Baxter braid relation identically across all 64 basis states.
+  \item \emph{Global optimality (\texttt{T10b}):} For \textbf{every} valid list of 4-qubit CNOT gates \texttt{gates : List (Fin 4 $\times$ Fin 4)} with distinct wires and $\texttt{gates.length} \le 6$, the circuit does \emph{not} agree with \texttt{clifford4QubitYBE} (\texttt{cs\_4\_12}). Hence $7$ is the exact global minimum CNOT count of \texttt{cs\_4\_12} in $\mathrm{GL}_4(\F_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_lrat_and_gl4f2_optimality.pdf}
+  \caption{(a) Distribution of the 34,592 strictly irreducible pure-RUP Lean~4 theorems across all 19 exact $\mathrm{Stab}(0)$ conjugacy orbits of $S_6$ (\texttt{T9c}), colored by the length of the cycle containing $0$, with totals for \texttt{T9a} ($d=3$: 112) and \texttt{T9b} ($d=5$: 7,733) totaling 42,437 non-deletable theorems (0 RAT hints). (b) Exact CNOT-depth spectrum of all 20,160 matrices in $\mathrm{GL}_4(\F_2)$, highlighting the 651-state $\mathrm{Ball}_3(I_4)$ BST certificate and the globally optimal depth-7 location of \texttt{cs\_4\_12} (\texttt{T10a}--\texttt{T10b}).}
+  \label{fig:lrat-cnot}
+\end{figure}
+
+\FloatBarrier
+
 \section{Six-Kernel Formal Verification and Five-Language Native Parity}
 \label{sec:verification}
 
-Every formal theorem in this paper (all 20 Palomar Comparator targets, 8 non-vacuity satisfiability witnesses, 10 adversarial refutations, and all 25,600 atomic Cycle-Set Atlas theorems---totalling \textbf{87,026 exported kernel declarations} across 365.52\,MiB of NDJSON) is compiled under Lean~4.35.0 using the \texttt{module} system with zero Mathlib dependencies and audited via \texttt{lean/VerifyAxioms.lean} (54 audited declarations, strictly within \texttt{[propext, Quot.sound]}, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Table~\ref{tab:kernels} summarizes independent multi-kernel verification and five-language native cross-checking. A live negative tamper harness injecting \texttt{by sorry} into a temporary copy of \texttt{PalomarSolution.lean} is detected and rejected automatically.
+Every formal theorem in this paper---all 25 Palomar Comparator targets, 10 non-vacuity satisfiability witnesses, 12 adversarial sharpness refutations, 25,600 atomic Cycle-Set Atlas theorems, 42,437 strictly irreducible pure-RUP LRAT theorems, and the global 7-CNOT optimality proof (totalling \textbf{68,037 atomic theorems} and \textbf{130,560 exported kernel declarations} across 819.18\,MiB of NDJSON)---is compiled under Lean~4.35.0 using the \texttt{module} system with zero Mathlib dependencies and audited via \texttt{lean/VerifyAxioms.lean} (70 audited declarations, strictly within \texttt{[propext, Quot.sound]}, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Table~\ref{tab:kernels} summarizes independent multi-kernel verification and five-language native cross-checking. Dual live negative tamper harnesses confirm both soundness and irreducibility: (i)~injecting \texttt{by sorry} into a temporary copy of \texttt{PalomarSolution.lean} is caught automatically, and (ii)~deleting a single irreducible pure-RUP theorem (\texttt{YbeAtlas.NoGoD5.s\_3500}) causes \texttt{lake build YbeAtlas.NoGoD5} to fail cleanly (rc=1 in 7.9\,s).
 
 \begin{table}[htbp]
 \centering
-\caption{Independent multi-kernel Lean~4.35.0 verification (87,026 declarations) and five-language compiled native parity.}
+\caption{Independent multi-kernel Lean~4.35.0 verification (130,560 exported declarations; 68,037 atomic theorems) and five-language compiled native parity.}
 \label{tab:kernels}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.3pt}
 \begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{4.3cm}r@{}}
 \toprule
 Layer & Engine / Kernel & Impl. & Scope Verified & Result \\
 \midrule
-Kernel 1 & Lean 4.35.0 core & C++ & Full library + 25,600 Matrix thms & PASS (8.0\,s) \\
-Kernel 2 & \texttt{leanchecker --fresh} & C++ & \texttt{PalomarSolution} transitive & PASS (54.51\,s) \\
-Kernel 3 & \texttt{leanchecker-paranoid} & C++ & \texttt{PalomarSolution} paranoid & PASS (66.09\,s) \\
-Kernel 4 & \texttt{con-leche --verified} & Rust & 365.52\,MiB \texttt{leanexport} NDJSON & PASS (12.10\,s) \\
-Kernel 5 & \texttt{con-ron --verified} & Rust & 365.52\,MiB arena-DAG NDJSON & PASS (12.50\,s) \\
-Kernel 6 & \texttt{nanoda\_bin 0.4.19} & Rust & 87,026 decls, 0 typechecker errs & PASS (67.08\,s) \\
+Kernel 1 & Lean 4.35.0 core & C++ & Full 10-link library + 68,037 atomic thms & PASS (3.13\,s) \\
+Kernel 2 & \texttt{leanchecker --fresh} & C++ & \texttt{PalomarSolution} transitive & PASS (97.19\,s) \\
+Kernel 3 & \texttt{leanchecker-paranoid} & C++ & \texttt{PalomarSolution} paranoid & PASS (116.66\,s) \\
+Kernel 4 & \texttt{con-leche --verified} & Rust & 819.18\,MiB NDJSON (129,062 decls) & PASS (21.35\,s) \\
+Kernel 5 & \texttt{con-ron --verified} & Rust & 819.18\,MiB arena-DAG (129,062 decls) & PASS (18.02\,s) \\
+Kernel 6 & \texttt{nanoda\_bin 0.4.19} & Rust & 130,560 decls, 0 typechecker errs & PASS (99.44\,s) \\
 \midrule
-Native 1 & x86-64 Assembly & GAS x64 & $K(r)$ inner loop (200k iters) & 13.0\,ms (EXACT) \\
+Native 1 & x86-64 Assembly & GAS x64 & $K(r)$ inner loop (200k iters) & 12.0\,ms (EXACT) \\
 Native 2 & ISO C11 (\texttt{ybe\_engine.c}) & \texttt{zig cc -O3} & Exhaustive A292241 + ASM parity & 9.0\,ms (EXACT) \\
 Native 3 & ISO C++20 (\texttt{atlas\_graph}) & \texttt{zig c++ -O3} & Tarjan SCC, 32 Hasse, 25,600 atlas & \texttt{0a294da7a02a5110} \\
-Native 4 & Zig 0.17.1 (\texttt{ybe\_search}) & ReleaseFast & $\SL_4(\Z)$ $n{=}2..12$ \& AS $p{=}2..11$ & PASS ($K{=}16$) \\
-Native 5 & Safe Rust 1.94.1 & \texttt{forbid(unsafe)} & Atlas + $\SL_4(\Z)$ + AS $p{=}2..13$ & \texttt{0a294da7a02a5110} \\
+Native 4 & Zig 0.17.1 (\texttt{ybe\_search}) & ReleaseFast & $\SL_4(\Z)$, AS $p{\le}11$, $\mathrm{GL}_4(\F_2)$ BFS & PASS (opt $=7$) \\
+Native 5 & Safe Rust 1.94.1 & \texttt{forbid(unsafe)} & Atlas, $\SL_4(\Z)$, AS $p{\le}13$, $\mathrm{GL}_4(\F_2)$ & \texttt{0a294da7a02a5110} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -528,9 +602,9 @@ Native 5 & Safe Rust 1.94.1 & \texttt{forbid(unsafe)} & Atlas + $\SL_4(\Z)$ + AS
 
 We record five explicit boundaries of this work (expanded in \texttt{LIMITATIONS.md}):
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item \textbf{SAT non-existence vs.\ Lean kernel proof:} While $d=2$ non-existence (\texttt{T3d}) is proved inside Lean~4, non-existence of general 2-unitary YBE solutions at $d \in \{3, 5, 6\}$ is certified by external CaDiCaL DRAT logs rather than verified inside the Lean kernel.
-  \item \textbf{Finite vs.\ infinite linear Artin--Schreier sufficiency:} Lean~4 certifies $p \mid m$ universally for all $p, m$ (\texttt{T4b}) and explicitly certifies the Artin--Schreier realizations at $p = 2$ ($d=4$) and $p = 3$ ($d=27$) (\texttt{T4c}); primes $p \in \{5, 7, 11, 13\}$ are verified in Zig and Safe Rust, while formalizing the polynomial ring $\F_p[t]/(t^p - t - 1)$ symbolically for arbitrary primes $p$ without Mathlib remains future work.
-  \item \textbf{Open existence spectrum for non-square orders:} Theorem~\ref{thm:t5} populates every square order $d = n^2$ ($d = 4, 9, 16, 25, 36, \dots$) with non-involutive 2-unitary YBE perfect tensors, and Theorem~\ref{thm:t4}(c) supplies $d = p^p$ ($d = 27, 3125, \dots$). Determining the smallest \emph{non-square, non-$p^p$} order (e.g., whether a nonlinear 2-unitary YBE solution exists at $d = 7, 8, 10, 12$) remains an open problem.
+  \item \textbf{Open existence spectrum for $d \ge 7$:} Combined with \texttt{T3d} ($d=2$), \texttt{nv9} ($d=4$), and \texttt{T9a}--\texttt{T9c} ($d=3,5,6$), general 2-unitary set-theoretic YBE existence is completely kernel-resolved in Lean~4 for all $d \le 6$, while Theorem~\ref{thm:t5} populates every square order $d = n^2$ and Theorem~\ref{thm:t4}(c) supplies $d = p^p$. Determining whether any nonlinear 2-unitary YBE solution exists at the smallest remaining uncovered orders ($d = 7, 8, 10, 12, \dots$; both $d=7$ and $d=8$ remained unresolved within a 25\,s CaDiCaL probe) remains open.
+  \item \textbf{Fixed-wire $\mathrm{GL}_4(\F_2)$ scope of 7-CNOT optimality:} Theorem~\ref{thm:t10}(b) proves exact global 7-CNOT minimality over all 4-qubit CNOT circuits realizing \texttt{cs\_4\_12} without ancillas or wire-permutation relabeling; permitting arbitrary local Cliffords or output-wire swaps can realize locally equivalent gates with fewer entangling CNOTs.
+  \item \textbf{Finite vs.\ infinite linear Artin--Schreier sufficiency:} Lean~4 certifies $p \mid m$ universally for all $p, m$ (\texttt{T4b}) and explicitly certifies Artin--Schreier realizations at $p = 2$ ($d=4$) and $p = 3$ ($d=27$) (\texttt{T4c}); primes $p \in \{5, 7, 11, 13\}$ are verified in Zig and Safe Rust, while formalizing $\F_p[t]/(t^p - t - 1)$ symbolically for arbitrary primes $p$ without Mathlib remains future work.
   \item \textbf{External \texttt{lean4lean} toolchain note:} Probing the bundled \texttt{lean4lean} binary returned an \texttt{.olean} header mismatch against Lean~4.35.0 \texttt{Std}; accordingly we claim strictly six verified Lean kernels (Table~\ref{tab:kernels}), not seven.
   \item \textbf{Excluded local toolchain:} A local directory named \texttt{eshkol} was inspected and found to contain only an empty \texttt{.git} repository without compiler or source code; therefore zero claims or artifacts involving Eshkol are included.
 \end{enumerate}
@@ -541,7 +615,7 @@ We record five explicit boundaries of this work (expanded in \texttt{LIMITATIONS
 \noindent\textbf{Deterministic Reproduction.} Full one-command reproduction instructions are documented in \path{REPLICATION.md} and automated via \path{justfile} and the workflow \path{.github/workflows/ci.yml}. Executing the verification scripts in \path{scripts/} alongside \texttt{pytest -v tests/} reproduces every theorem, digest, figure, and statistical test from source. Cryptographic SHA-256 digests of all source files, fixtures, receipts, and frozen PDF/arXiv artifacts are recorded in \path{MANIFEST.sha256} and \path{CHECKSUMS.sha256}.
 
 \medskip
-\noindent\textbf{AI-Use Disclosure.} Large-language-model coding and theorem-proving assistance (Google Antigravity) was used under the author's direction to draft Lean~4 proof scripts, generate the 16 sharded Matrix modules, author native verification engines, and prepare manuscript typography. Every formal claim is independently checked by six non-AI typechecker kernels; every empirical result is generated by deterministic scripts with pinned seeds and checksummed receipts. No citations, proofs, or numbers were fabricated.
+\noindent\textbf{AI-Use Disclosure.} Large-language-model coding and theorem-proving assistance (Google Antigravity) was used under the author's direction to draft Lean~4 proof scripts, generate the 16 sharded Matrix modules and Link~9/Link~10 proof shards, author native verification engines, and prepare manuscript typography. Every formal claim is independently checked by six non-AI typechecker kernels; every empirical result is generated by deterministic scripts with pinned seeds and checksummed receipts. No citations, proofs, or numbers were fabricated.
 
 \medskip
 \noindent\textbf{CRediT Author Contribution Statement.} Alexander Stephen Donahue: Conceptualization, Methodology, Formal analysis, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.

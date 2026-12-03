@@ -78,20 +78,55 @@ def test_golden_b08_and_differential_b11_five_native_engines():
     assert native["zig_0_17_1_ybe_search"]["status"] == "PASS"
     assert native["rust_1_94_1_oracle"]["law_total_theorems"] == 25600
     assert native["cpp20_atlas_graph"]["undecided_pairs"] == 0
+    assert native["rust_1_94_1_oracle"]["gl4f2_group_order"] == 20160
+    assert native["zig_0_17_1_ybe_search"]["gl4f2_group_order"] == 20160
+    assert native["rust_1_94_1_oracle"]["cs_4_12_exact_min_cnot"] == 7
+    assert native["zig_0_17_1_ybe_search"]["cs_4_12_exact_min_cnot"] == 7
+    assert native["rust_1_94_1_oracle"]["gl4f2_ball3_size"] == 651
+    assert native["zig_0_17_1_ybe_search"]["gl4f2_ball3_size"] == 651
 
 
-# --- B05: Falsifiable Claim Verification (Lean 6 Kernels, SAT, Moonlab, QGT/Haar) ---
-def test_claim_c1_to_c8_six_lean_kernels_and_axioms():
+# --- B05: Falsifiable Claim Verification (Lean 6 Kernels, Irreducible LRAT, 7-CNOT, SAT, Moonlab, QGT/Haar) ---
+def test_claim_c1_to_c10_six_lean_kernels_and_axioms():
     six = json.loads((ROOT / "results" / "six_kernel_receipt.json").read_text(encoding="utf-8"))
     assert six["passed_kernel_count"] >= 6
     assert six["axioms_audit"]["zero_classical_choice"] is True
     assert six["axioms_audit"]["zero_sorryAx"] is True
     assert six["axioms_audit"]["zero_native_decide"] is True
-    assert six["axioms_audit"]["audited_declarations"] == 54
-    assert six["atomic_atlas"]["total_atomic_theorems"] == 25600
+    assert six["axioms_audit"]["audited_declarations"] == 70
+    assert six["atomic_atlas"]["total_matrix_theorems"] == 25600
     assert six["atomic_atlas"]["positive_implications"] == 6400
     assert six["atomic_atlas"]["negative_refutations"] == 19200
+    assert six["irreducible_lrat"]["d3_irreducible_rup_theorems"] == 112
+    assert six["irreducible_lrat"]["d5_irreducible_rup_theorems"] == 7733
+    assert six["irreducible_lrat"]["d6_irreducible_rup_theorems"] == 34592
+    assert six["irreducible_lrat"]["total_irreducible_rup_theorems"] == 42437
+    assert six["combined_atomic_theorems"] == 68037
+    assert six["palomar_check"]["matched_theorems"] == 25
     assert six["tamper_test"]["status"] == "PASS"
+    assert six["irreducibility_tamper_test"]["status"] == "PASS"
+
+
+def test_claim_c9_irreducible_lrat_receipt_and_zero_rat_hints():
+    lrat = json.loads((ROOT / "results" / "lrat_irreducible_receipt.json").read_text(encoding="utf-8"))
+    assert lrat["summary"]["total_rat_hints"] == 0
+    assert lrat["summary"]["d3_irreducible_theorems"] == 112
+    assert lrat["summary"]["d5_irreducible_theorems"] == 7733
+    assert lrat["summary"]["d6_irreducible_theorems"] == 34592
+    assert lrat["summary"]["total_irreducible_rup_theorems"] == 42437
+    assert lrat["d6"]["stab0_orbits"] == 19
+    assert len(lrat["d6"]["cases"]) == 19
+
+
+def test_claim_c10_gl4f2_7cnot_optimality():
+    cnot = json.loads((ROOT / "results" / "cnot_gl4f2_optimality.json").read_text(encoding="utf-8"))
+    assert cnot["group_order"] == 20160
+    assert cnot["exact_min_cnot_count"] == 7
+    assert len(cnot["optimal_7cnot_gates"]) == 7
+    assert cnot["meet_in_the_middle_certificate"]["ball3_identity_size"] == 651
+    assert cnot["meet_in_the_middle_certificate"]["ball3_target_size"] == 651
+    assert cnot["meet_in_the_middle_certificate"]["ball3_intersection_size"] == 0
+    assert sum(cnot["gl4f2_layer_counts"].values()) == 20160
 
 
 def test_claim_e2_cadical_sat_nogo_receipts():
@@ -109,6 +144,17 @@ def test_claim_n1_moonlab_wasm_ame44_and_tamper():
         assert abs(ame[cut]["renyi2_bits"] - 4.0) < 1e-12
     assert ml["test_1d_negative_tamper_control"]["detected"] is True
     assert ml["test_1d_negative_tamper_control"]["tampered_6q_braid_max_diff"] > 0.5
+    # v1.1.0: Globally optimal 7-CNOT live Moonlab replay & 6-CNOT tamper control
+    assert ml["circuit_7cnot_optimal"]["gate_count"] == 7
+    assert ml["test_2a_optimal_7cnot_4qubit_basis"]["max_abs_amp_err_vs_lean_T10a"] < 1e-12
+    assert ml["test_2a_optimal_7cnot_4qubit_basis"]["max_abs_diff_vs_14cnot"] < 1e-12
+    assert ml["test_2b_optimal_7cnot_6qubit_braid"]["max_abs_amp_diff_basis"] < 1e-12
+    ame7 = ml["test_2c_optimal_7cnot_8qubit_ame44_choi"]["tier4_ybe_cs4_12_optimal_7cnot"]
+    for cut in ("AB|CD_unitarity", "AC|BD_dual_unitarity", "AD|BC_two_unitarity"):
+        assert abs(ame7[cut]["renyi2_bits"] - 4.0) < 1e-12
+    assert ml["test_2d_optimal_7cnot_negative_tamper_control"]["detected"] is True
+    assert ml["test_2d_optimal_7cnot_negative_tamper_control"]["tampered_6q_braid_max_diff"] > 0.5
+    assert abs(ml["test_2d_optimal_7cnot_negative_tamper_control"]["tampered_8q_AD_BC_renyi2_bits"] - 3.0) < 1e-9
 
 
 def test_claim_n2_n3_qgt_and_preregistered_haar():

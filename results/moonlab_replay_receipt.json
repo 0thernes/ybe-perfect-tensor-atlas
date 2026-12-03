@@ -68,6 +68,46 @@
       ]
     ]
   },
+  "circuit_7cnot_optimal": {
+    "gate_count": 7,
+    "x_gates": 0,
+    "ancillas": 0,
+    "globally_optimal_in_gl4f2": true,
+    "lean_theorems": [
+      "T10a_d4_perfect_tensor_7cnot_optimal",
+      "T10b_d4_perfect_tensor_no_6cnot_circuit"
+    ],
+    "gates_ctrl_tgt": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
   "test_1a_4qubit_basis": {
     "basis_states_checked": 16,
     "max_abs_amp_err_vs_lean_T8a": 0,
@@ -140,6 +180,61 @@
     "fault": "Dropped 14th CNOT (0 -> 1)",
     "tampered_6q_braid_max_diff": 1,
     "tampered_8q_AD_BC_renyi2_bits": 3.9999999999999996,
+    "detected": true,
+    "status": "PASS"
+  },
+  "test_2a_optimal_7cnot_4qubit_basis": {
+    "basis_states_checked": 16,
+    "max_abs_amp_err_vs_lean_T10a": 0,
+    "max_abs_involution_err": 0,
+    "max_abs_diff_vs_14cnot": 0,
+    "status": "PASS"
+  },
+  "test_2b_optimal_7cnot_6qubit_braid": {
+    "basis_states_checked": 64,
+    "max_abs_amp_diff_basis": 0,
+    "superposition_states_max_abs_diff": {
+      "plus_all": 0,
+      "ghz6": 0,
+      "non_clifford_a": 0,
+      "non_clifford_b": 0
+    },
+    "status": "PASS"
+  },
+  "test_2c_optimal_7cnot_8qubit_ame44_choi": {
+    "qubits": 8,
+    "hilbert_dim": 256,
+    "tier4_ybe_cs4_12_optimal_7cnot": {
+      "AB|CD_unitarity": {
+        "trace": 1.0000000000000002,
+        "purity": 0.06250000000000003,
+        "renyi2_bits": 3.9999999999999996,
+        "renyi2_base4_dits": 1.9999999999999998,
+        "frob_dist_to_max_mixed": 1.1102230246251565e-16
+      },
+      "AC|BD_dual_unitarity": {
+        "trace": 1.0000000000000002,
+        "purity": 0.06250000000000003,
+        "renyi2_bits": 3.9999999999999996,
+        "renyi2_base4_dits": 1.9999999999999998,
+        "frob_dist_to_max_mixed": 1.1102230246251565e-16
+      },
+      "AD|BC_two_unitarity": {
+        "trace": 1.0000000000000002,
+        "purity": 0.06250000000000003,
+        "renyi2_bits": 3.9999999999999996,
+        "renyi2_base4_dits": 1.9999999999999998,
+        "frob_dist_to_max_mixed": 1.1102230246251565e-16
+      }
+    },
+    "status": "PASS"
+  },
+  "test_2d_optimal_7cnot_negative_tamper_control": {
+    "fault": "Dropped 7th CNOT (3 -> 0)",
+    "tampered_6q_braid_max_diff": 1,
+    "tampered_8q_AB_CD_renyi2_bits": 3.9999999999999996,
+    "tampered_8q_AC_BD_renyi2_bits": 2.9999999999999987,
+    "tampered_8q_AD_BC_renyi2_bits": 2.9999999999999996,
     "detected": true,
     "status": "PASS"
   }

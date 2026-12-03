@@ -6,6 +6,8 @@ public import YbeAtlas.Core
 public import YbeAtlas.LinearPerfectTensors
 public import YbeAtlas.QuantumBridge
 public import YbeAtlas.Witnesses
+public import YbeAtlas.RupCore
+public import YbeAtlas.CnotOptimal
 
 /-!
 # YbeAtlas.NonVacuity — Constructive Non-Vacuity Witnesses for Every Theorem Hypothesis Bundle
@@ -106,5 +108,28 @@ public theorem nv8_prod_d16_perfect_tensor :
     (tier4_ybe.prod tier4_ybe).IsInvolutive ∧ (tier4_ybe.prod tier4_ybe).IsBiLatin :=
   ⟨T3e_prod_preserves_involutive T6_four_tier_entanglement_hierarchy.2.2.2.2.1 T6_four_tier_entanglement_hierarchy.2.2.2.2.1,
    T3e_prod_preserves_bilatin T6_four_tier_entanglement_hierarchy.2.2.2.2.2.2 T6_four_tier_entanglement_hierarchy.2.2.2.2.2.2⟩
+
+/-- Witness 9: `YBESolution.IsTwoUnitary` is NON-VACUOUSLY INHABITED at `d = 4` by `tier4_ybe` (`cs_4_12`),
+    certifying that the kernel-checked no-go theorems `T9a` (`d = 3`), `T9b` (`d = 5`), and `T9c` (`d = 6`)
+    refute a genuinely satisfiable mathematical predicate! -/
+public theorem nv9_isTwoUnitary_inhabited_at_d4 :
+    tier4_ybe.IsTwoUnitary := by
+  refine ⟨?_, T6_four_tier_entanglement_hierarchy.2.2.2.2.2.2⟩
+  have hbij : ∀ x₁ y₁ x₂ y₂ : Fin 4,
+      tier4_ybe.lam x₁ y₁ = tier4_ybe.lam x₂ y₂ →
+      tier4_ybe.rho x₁ y₁ = tier4_ybe.rho x₂ y₂ → x₁ = x₂ ∧ y₁ = y₂ := by decide
+  exact hbij
+
+/-- Witness 10: A valid 7-CNOT synthesis circuit DOES exist (`T10a` non-vacuity alongside `T10b` lower bound). -/
+public theorem nv10_optimal7cnot_inhabited :
+    ∃ gates : List (Fin 4 × Fin 4),
+      gates.length = 7 ∧
+      (∀ g ∈ gates, g.1 ≠ g.2) ∧
+      (∀ q0 q1 q2 q3 : Bool,
+        YbeAtlas.CnotOptimal.evalCNOTCircuit gates (q0, q1, q2, q3) = clifford4QubitYBE q0 q1 q2 q3) :=
+  ⟨YbeAtlas.CnotOptimal.optimal7CNOTGates,
+   YbeAtlas.CnotOptimal.T10a_d4_perfect_tensor_7cnot_optimal.1,
+   YbeAtlas.CnotOptimal.T10a_d4_perfect_tensor_7cnot_optimal.2.1,
+   YbeAtlas.CnotOptimal.T10a_d4_perfect_tensor_7cnot_optimal.2.2.2.1⟩
 
 end YbeAtlas.NonVacuity

@@ -1,0 +1,64 @@
+{
+  "group": "GL_4(F_2)",
+  "group_order": 20160,
+  "target_name": "cs_4_12 (tier4_ybe / clifford4QubitYBE)",
+  "target_rows_nibbles": [
+    6,
+    15,
+    7,
+    10
+  ],
+  "target_code_hex": "0x6f7a",
+  "identity_code_hex": "0x8421",
+  "exact_min_cnot_count": 7,
+  "optimal_7cnot_gates": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "previous_v1_0_0_cnot_count": 14,
+  "cnot_reduction_factor": 2.0,
+  "gl4f2_layer_counts": {
+    "0": 1,
+    "1": 12,
+    "2": 96,
+    "3": 542,
+    "4": 2058,
+    "5": 5316,
+    "6": 7530,
+    "7": 4058,
+    "8": 541,
+    "9": 6
+  },
+  "meet_in_the_middle_certificate": {
+    "ball3_identity_size": 651,
+    "ball3_target_size": 651,
+    "ball3_intersection_size": 0,
+    "padded_3step_paths_per_side": 2197
+  }
+}

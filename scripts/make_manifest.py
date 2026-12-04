@@ -22,6 +22,7 @@ INCLUDE_DIRS = [
     "cpp",
     "dist",
     "docs",
+    "eshkol",
     "examples",
     "fixtures",
     "lean",
@@ -37,8 +38,10 @@ INCLUDE_DIRS = [
 
 INCLUDE_ROOT_FILES = [
     "README.md",
+    "INDEX.md",
     "AGENTS.md",
     "CLAIMS.md",
+    "FALSIFIABILITY.md",
     "LIMITATIONS.md",
     "REPLICATION.md",
     "PREREGISTRATION.md",
@@ -46,7 +49,10 @@ INCLUDE_ROOT_FILES = [
     "GAP-MAP.md",
     "AUDIT_INDEX.md",
     "HARDENING_LOG.md",
+    "LINK_STATUS.tsv",
     "CITATION.cff",
+    ".zenodo.json",
+    "Dockerfile",
     "LICENSE",
     "LICENSE-DOCS",
     "VERSION",
@@ -57,7 +63,7 @@ INCLUDE_ROOT_FILES = [
 ]
 
 EXCLUDE_PARTS = {".lake", "target", "build", "__pycache__", ".venv", ".pytest_cache", ".git", "node_modules"}
-EXCLUDE_EXTS = {".exe", ".obj", ".o", ".pdb", ".ilk", ".olean", ".ilean", ".c.tmp", ".aux", ".bbl", ".blg", ".log", ".out", ".toc", ".fls", ".fdb_latexmk"}
+EXCLUDE_EXTS = {".exe", ".obj", ".o", ".pdb", ".ilk", ".olean", ".ilean", ".c.tmp", ".aux", ".bbl", ".blg", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".tsr", ".ots"}
 
 
 def sha256_file(p: pathlib.Path) -> str:

@@ -1,6 +1,6 @@
-# ybe-perfect-tensor-atlas (`v1.1.0`)
+# ybe-perfect-tensor-atlas (`v1.2.0`)
 
-> Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular SL_4(Z) Braiding Rigidity, 42,437 Irreducible Pure-RUP No-Go Theorems at d = 3, 5, 6, Global 7-CNOT Optimality over GL_4(F_2), and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas (Lean 4.35.0, 68,037 atomic theorems, 6 independent kernels, 5 native languages, live Moonlab WASM).
+> Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular SL_4(Z) Braiding Rigidity, 42,437 Irreducible Pure-RUP No-Go Theorems at d = 3, 5, 6, Global 7-CNOT Optimality over GL_4(F_2), and a Complete Machine-Checked 25,600-Theorem Cycle-Set Equational Atlas (Lean 4.35.0, 68,037 atomic theorems, 6 independent kernels, native Eshkol LLVM v1.3.6 + 5 native languages, live Moonlab WASM, 19/19 live Crossref/arXiv citations, RFC 3161 + OTS provenance).
 
 ## Core Documents
 - [README.md](README.md): Project overview, 10-link discovery chain, quickstart, and 70-declaration verbatim Lean 4 `#print axioms` audit.
@@ -14,7 +14,9 @@
 - [paper/main.tex](paper/main.tex): 18-page publication-grade AMS-LaTeX white paper (zero warnings, 5 vector figures).
 
 ## Verification Artifacts
-- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 & Palomar formalization metadata (`v1.1.0`).
+- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 & Palomar formalization metadata (`v1.2.0`).
+- [results/eshkol_autodiff_receipt.json](results/eshkol_autodiff_receipt.json): Native Eshkol LLVM v1.3.6 7-CNOT algebraic + dual-number QGT autodiff receipt.
+- [results/verified_citations.json](results/verified_citations.json): Live Crossref REST API + arXiv Atom API citation & retraction audit (`19/19` verified, `0` retracted).
 - [results/six_kernel_receipt.json](results/six_kernel_receipt.json): 6-kernel verification receipt (130,560 declarations, 68,037 atomic theorems) + dual tamper tests.
 - [results/lrat_irreducible_receipt.json](results/lrat_irreducible_receipt.json): Link 9 pure-RUP LRAT receipt (42,437 strictly irreducible theorems, 0 RAT hints).
 - [results/cnot_gl4f2_optimality.json](results/cnot_gl4f2_optimality.json): Link 10 exact $\mathrm{GL}_4(\mathbb{F}_2)$ BFS (20,160 states, min CNOT = 7, `651 ∩ 651 = ∅`).

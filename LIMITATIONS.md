@@ -1,6 +1,6 @@
 # Limitations, Scope Boundaries, and Real-vs-Metaphor (`LIMITATIONS.md`)
 
-Per Build Standard v1.2.0 (`B41`) and Defensible Independent AI Research Playbook v1.3, this document records every known boundary, unverified region, and non-claim of `ybe-perfect-tensor-atlas` (`v1.1.0`).
+Per Build Standard v1.2.0 (`B41`) and Defensible Independent AI Research Playbook v1.3, this document records every known boundary, unverified region, and non-claim of `ybe-perfect-tensor-atlas` (`v1.2.0`).
 
 ## 1. Epistemic Boundaries (What Is NOT Kernel-Checked in Lean 4)
 1. **Non-square, non-$p^p$ orders $d \ge 7$ (`G-01`):** Orders $d \in \{2, 3, 5, 6\}$ are now **100% kernel-checked inside Lean 4** (`T3d`, `T9a`, `T9b`, `T9c`, with 42,437 strictly irreducible pure-RUP LRAT theorems and zero external SAT solver trust!). Determining whether any *nonlinear* 2-unitary set-theoretic YBE solution exists at the smallest remaining uncovered orders ($d = 7, 8, 10, 12, \dots$) remains genuinely open (probed with CaDiCaL up to 25 s without resolution).
@@ -16,7 +16,7 @@ Per Build Standard v1.2.0 (`B41`) and Defensible Independent AI Research Playboo
 
 ## 3. Toolchain & Environment Realities
 - **`lean4lean` probe:** Probing the bundled `lean4lean.exe` binary in Lean 4.35.0 returned an `.olean` header version incompatibility against `Std.olean`. Accordingly, we claim strictly **six (6)** independently passing Lean kernels (`Lean 4.35.0 core`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin 0.4.19`) and never claim `lean4lean` passed.
-- **Eshkol excluded honestly:** A local workspace directory `Z:\[Vibe Coded (AI)]\ANTIGRAVITY\eshkol` was inspected and found to contain only an empty `.git` directory with zero source code or compiler binary; consequently, zero claims, benchmarks, or fabricated references to Eshkol appear anywhere in this repository.
+- **Native Eshkol LLVM v1.3.6 (`v1.2.0`):** Compiled and executed live via `Z:\Tools\eshkol\eshkol-v1.3.6-evolve-windows-x64-cuda\bin\eshkol-run.exe` (`eshkol/ybe_qgt_autodiff.esk`, receipt `results/eshkol_autodiff_receipt.json`) to independently cross-check the exact 7-CNOT 16-state permutation, involution, 2-unitarity, 64-triple braided YBE, and dual-number QGT automatic differentiation (`max |AD - analytic| = 3.751e-13`, `max |AD - QGTL_C11| = 4.838e-11`). Floating-point AD outputs remain explicitly tagged `numerical_approximation`.
 - **Peer review status:** This preprint has **not** undergone formal journal peer review.
 
 ## 4. Real-vs-Metaphor Clarifications

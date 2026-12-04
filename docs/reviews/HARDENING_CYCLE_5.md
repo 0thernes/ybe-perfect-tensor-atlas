@@ -1,0 +1,12 @@
+# Hardening Cycle 5 Audit Report (ybe-perfect-tensor-atlas v1.2.0)
+
+### Cycle 5 (`v1.1.0` Pass 2) — Six-Kernel 130,560-Decl Audit, Live Irreducibility Tamper, Moonlab 7-CNOT & Visual Manuscript Polish
+
+**Scope:** All 6 independent Lean kernels on 130,560 exported declarations, dual live tamper tests, live Moonlab WASM 7-CNOT replay, Rust/Zig `GL_4(𝔽_2)` BFS cross-checks, Figures 3 & 5, `social-preview.png`, and all 18 rendered PDF pages.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H5-01** | `blindspot` | `scripts/make_figures.py` (`make_fig3`) | Initial draft of Figure 3(a) hardcoded `3.0` for the tampered 6-CNOT `AC|BD` cut instead of reading it from `results/moonlab_replay_receipt.json`. | Exported all three tampered 6-CNOT Choi cuts (`AB|CD`, `AC|BD`, `AD|BC`) directly from live Moonlab WASM (`4.0, 3.0, 3.0`) and bound all bars in `make_fig3` strictly to live receipt JSON. |
+| **H5-02** | `issue` | `paper/figures/fig5_lrat_and_gl4f2_optimality.png` | Visual inspection via `read_file` caught the Depth-7 callout box overlapping bar 6 (`7,530`), then its arrow crossing the `"5,316"` bar label on the second pass. | Relocated callout box into the open upper-right quadrant (`x = 6.65, y = 6350`) pointing cleanly straight down to bar 7 (`4,058`); visually re-verified 0 overlaps. |
+| **H5-03** | `issue` | `paper/main.tex` (Tectonic log & Page 1 PNG) | Initial `v1.1.0` compile had 3 overfull `\hbox`es (lines 503, 522, Table 8), and visual inspection of `page_01.png` caught `amsart` pushing the entire Abstract onto Page 2! | Tightened Table 8 column widths & line phrasing (0 Tectonic warnings!) and condensed the Abstract to 3 punchy paragraphs preserving every metric; visually verified Page 1 holds Title + Author + full Abstract + MSC/Keywords cleanly on 18 total pages with **0 warnings / 0 overfull / 0 underfull** on clean-room `arxiv_submission.tar.gz`. |
+| **H5-04** | `gap` | `lean/YbeAtlas/NonVacuity.lean` & `scripts/verify_lean_six_kernels.py` | Needed formal proof that `IsTwoUnitary` is non-vacuously inhabited (so `T9a`–`T9c` are non-vacuous) AND live empirical proof that deleting an irreducible LRAT theorem breaks `T9b`. | Added `nv9_isTwoUnitary_inhabited_at_d4`, `nv10_optimal7cnot_inhabited`, `adv11`, `adv12`, AND live tamper test 2 deleting `YbeAtlas.NoGoD5.s_3500` (fails `lake build YbeAtlas.NoGoD5` with `rc=1` in 7.9 s), plus 100.0% backward-reachability audit over all 42,437 theorems in `deep_hardening_scan.py`. |

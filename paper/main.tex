@@ -44,7 +44,7 @@
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 3, 2026 (v1.1.0)}
+\date{December 4, 2026 (v1.2.0)}
 \subjclass[2020]{Primary 16T25, 81P45; Secondary 05B15, 08B05, 68V15}
 \keywords{Yang--Baxter equation, cycle sets, 2-unitary matrices, perfect tensors, AME states, Artin--Schreier extensions, unimodular matrices, LRAT proof certificates, CNOT optimality, equational theories, Lean 4 formal verification}
 
@@ -81,14 +81,14 @@ Despite this deep convergence, five structural questions at the intersection of 
   \item Why do linear \emph{involutive} 2-unitary YBE solutions over $\F_p^m$ hit an exponential dimension barrier $d = p^m \ge p^p$ (observed via Weyl algebras in~\cite{bonatto2025}), and can non-involutive linear solutions shatter this barrier across \emph{all} square orders $d = n^2$—including composite orders like $d = 36$?
   \item Can the landscape of equational identities on Rump's cycle sets be completely charted with 100\% closure (zero undecided pairs) at tens-of-thousands-of-theorems scale in a proof assistant, following the methodology of the Equational Theories Project~\cite{bolan2025}?
   \item Can the minimal involutive 2-unitary YBE perfect tensor ($d=4$) be synthesized with minimal pure-CNOT Clifford resources, verified inside a live statevector quantum simulator across 4, 6, and 8 qubits (direct $\AME(4,4)$ Choi-state certification), and analyzed via its Fubini--Study Quantum Geometric Tensor~\cite{provost1980}?
-  \item Can the entire mathematical chain be audited without Mathlib, without \texttt{Classical.choice}, across six independent Lean typechecker kernels and five compiled systems languages?
+  \item Can the entire mathematical chain be audited without Mathlib, without \texttt{Classical.choice}, across six independent Lean typechecker kernels and six compiled native languages?
 \end{enumerate}
 
-This paper answers all five questions in a unified ten-link pipeline (\texttt{v1.1.0}). To preserve strict epistemic transparency, Table~\ref{tab:claims} registers every quantitative claim alongside its exact verification tier and explicit boundaries. In particular, this paper claims \textbf{0 / 1,900} external community grand-challenge problems retired; every claim below is self-contained and bounded strictly to what its cited machine artifact certifies.
+This paper answers all five questions in a unified ten-link pipeline (\texttt{v1.2.0}). To preserve strict epistemic transparency, Table~\ref{tab:claims} registers every quantitative claim alongside its exact verification tier and explicit boundaries. In particular, this paper claims \textbf{0 / 1,900} external community grand-challenge problems retired; every claim below is self-contained and bounded strictly to what its cited machine artifact certifies.
 
 \begin{table}[tbp]
 \centering
-\caption{Epistemic claims register separating Lean~4 six-kernel machine-checked theorems (\texttt{C1}--\texttt{C10}), external exact computations (\texttt{E1}--\texttt{E3}), and pre-registered numerical approximations (\texttt{N1}--\texttt{N3}).}
+\caption{Epistemic claims register separating Lean~4 six-kernel machine-checked theorems (\texttt{C1}--\texttt{C10}), external exact/AD computations (\texttt{E1}--\texttt{E4}), and pre-registered numerical approximations (\texttt{N1}--\texttt{N3}).}
 \label{tab:claims}
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
@@ -110,6 +110,7 @@ C10 & Globally optimal 7-CNOT synthesis \& $\le 6$ impossibility over all 20,160
 E1 & Exhaustive OEIS A292241 counts ($1,2,5,23,88$) \& full $K(r)$ spectra & Exact C11 + x64 ASM & \texttt{c/ybe\_engine.c} \\
 E2 & Corroborating unreduced CaDiCaL DRAT logs ($d \in \{2..6\}$) & CaDiCaL SAT + DRAT & \texttt{sat\_nogo\_receipts.json} \\
 E3 & Artin--Schreier $p \le 13$, $\mathrm{GL}_4(\F_2)$ BFS, \& digest \texttt{0a294da7a02a5110} & C11/C++20/Zig/Rust & \texttt{native\_engines\_receipt.json} \\
+E4 & 7-CNOT 16-state/64-YBE exact check \& dual-number QGT AD ($4.84{\times}10^{-11}$) & Eshkol LLVM 1.3.6 & \texttt{eshkol\_autodiff\_receipt.json} \\
 \midrule
 N1 & Live Moonlab WASM 14- \& 7-CNOT 4q/6q/8q $\AME(4,4)$ ($S_2 = 4.000000$\,bits) & Numerical (WASM) & \texttt{moonlab\_replay\_receipt.json} \\
 N2 & 1D/2D QGTL metric \& Berry curvature (max err $2.95 \times 10^{-10}$) & Numerical (float64) & \texttt{qgt\_and\_haar\_receipt.json} \\
@@ -571,7 +572,7 @@ Every formal theorem in this paper---all 25 Palomar Comparator targets, 10 non-v
 
 \begin{table}[htbp]
 \centering
-\caption{Independent multi-kernel Lean~4.35.0 verification (130,560 exported declarations; 68,037 atomic theorems) and five-language compiled native parity.}
+\caption{Independent multi-kernel Lean~4.35.0 verification (130,560 exported declarations; 68,037 atomic theorems) and six-language compiled native verification.}
 \label{tab:kernels}
 \footnotesize
 \setlength{\tabcolsep}{3.3pt}
@@ -591,6 +592,7 @@ Native 2 & ISO C11 (\texttt{ybe\_engine.c}) & \texttt{zig cc -O3} & Exhaustive A
 Native 3 & ISO C++20 (\texttt{atlas\_graph}) & \texttt{zig c++ -O3} & Tarjan SCC, 32 Hasse, 25,600 atlas & \texttt{0a294da7a02a5110} \\
 Native 4 & Zig 0.17.1 (\texttt{ybe\_search}) & ReleaseFast & $\SL_4(\Z)$, AS $p{\le}11$, $\mathrm{GL}_4(\F_2)$ BFS & PASS (opt $=7$) \\
 Native 5 & Safe Rust 1.94.1 & \texttt{forbid(unsafe)} & Atlas, $\SL_4(\Z)$, AS $p{\le}13$, $\mathrm{GL}_4(\F_2)$ & \texttt{0a294da7a02a5110} \\
+Native 6 & Eshkol LLVM 1.3.6 & \texttt{eshkol-run} & 7-CNOT 16-st/64-YBE + dual AD & err $4.84{\times}10^{-11}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -606,13 +608,13 @@ We record five explicit boundaries of this work (expanded in \texttt{LIMITATIONS
   \item \textbf{Fixed-wire $\mathrm{GL}_4(\F_2)$ scope of 7-CNOT optimality:} Theorem~\ref{thm:t10}(b) proves exact global 7-CNOT minimality over all 4-qubit CNOT circuits realizing \texttt{cs\_4\_12} without ancillas or wire-permutation relabeling; permitting arbitrary local Cliffords or output-wire swaps can realize locally equivalent gates with fewer entangling CNOTs.
   \item \textbf{Finite vs.\ infinite linear Artin--Schreier sufficiency:} Lean~4 certifies $p \mid m$ universally for all $p, m$ (\texttt{T4b}) and explicitly certifies Artin--Schreier realizations at $p = 2$ ($d=4$) and $p = 3$ ($d=27$) (\texttt{T4c}); primes $p \in \{5, 7, 11, 13\}$ are verified in Zig and Safe Rust, while formalizing $\F_p[t]/(t^p - t - 1)$ symbolically for arbitrary primes $p$ without Mathlib remains future work.
   \item \textbf{External \texttt{lean4lean} toolchain note:} Probing the bundled \texttt{lean4lean} binary returned an \texttt{.olean} header mismatch against Lean~4.35.0 \texttt{Std}; accordingly we claim strictly six verified Lean kernels (Table~\ref{tab:kernels}), not seven.
-  \item \textbf{Excluded local toolchain:} A local directory named \texttt{eshkol} was inspected and found to contain only an empty \texttt{.git} repository without compiler or source code; therefore zero claims or artifacts involving Eshkol are included.
+  \item \textbf{Floating-point scope of Eshkol AD and quantum simulations:} While the compiled native Eshkol LLVM~v1.3.6 driver (\texttt{eshkol/ybe\_qgt\_autodiff.esk}) checks the 7-CNOT permutation, involution, 2-unitarity, and 64-triple braided YBE in exact integers, its forward-mode dual-number QGT derivatives (agreeing with analytic $g_{\theta\theta}$ to $3.75{\times}10^{-13}$ and C11 QGTL to $4.84{\times}10^{-11}$) and all Moonlab WASM / Haar MC outputs remain IEEE-754 \texttt{float64} numerical approximations.
 \end{enumerate}
 
 \section{Reproducibility, AI-Use Disclosure, CRediT, and Availability}
 \label{sec:reproducibility}
 
-\noindent\textbf{Deterministic Reproduction.} Full one-command reproduction instructions are documented in \path{REPLICATION.md} and automated via \path{justfile} and the workflow \path{.github/workflows/ci.yml}. Executing the verification scripts in \path{scripts/} alongside \texttt{pytest -v tests/} reproduces every theorem, digest, figure, and statistical test from source. Cryptographic SHA-256 digests of all source files, fixtures, receipts, and frozen PDF/arXiv artifacts are recorded in \path{MANIFEST.sha256} and \path{CHECKSUMS.sha256}.
+\noindent\textbf{Deterministic Reproduction and Provenance.} Full one-command reproduction instructions are documented in \path{REPLICATION.md} and automated via \path{justfile}, \path{Dockerfile}, and \path{.github/workflows/ci.yml}. Executing the verification scripts in \path{scripts/} alongside \texttt{pytest -v tests/} reproduces every theorem, digest, figure, and statistical test from source. All 19 bibliography entries are live-verified against Crossref and arXiv APIs with zero retractions (\path{LINK_STATUS.tsv}); cryptographic SHA-256 digests (\path{MANIFEST.sha256}, \path{CHECKSUMS.sha256}, \path{data/MANIFEST.sha256}) are independently anchored by live RFC~3161 DigiCert TSA (\texttt{.tsr}) and Bitcoin OpenTimestamps (\texttt{.ots}) proofs.
 
 \medskip
 \noindent\textbf{AI-Use Disclosure.} Large-language-model coding and theorem-proving assistance (Google Antigravity) was used under the author's direction to draft Lean~4 proof scripts, generate the 16 sharded Matrix modules and Link~9/Link~10 proof shards, author native verification engines, and prepare manuscript typography. Every formal claim is independently checked by six non-AI typechecker kernels; every empirical result is generated by deterministic scripts with pinned seeds and checksummed receipts. No citations, proofs, or numbers were fabricated.

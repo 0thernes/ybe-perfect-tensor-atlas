@@ -1,0 +1,70 @@
+'YbeAtlas.Palomar.prove_t1_universal_dual_unitarity' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t2a_collision_lower_bound' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t2b_collision_upper_bound' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t2c_lyubashenko_iff_max_collision' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t2d_bilatin_iff_min_collision' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t3a_bilatin_implies_indecomposable' does not depend on any axioms
+'YbeAtlas.Palomar.prove_t3b_bilatin_implies_irretractable' does not depend on any axioms
+'YbeAtlas.Palomar.prove_t3c_rump_bijection_ybe_involutive' does not depend on any axioms
+'YbeAtlas.Palomar.prove_t3d_no_bilatin_bijection_d2' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t3e_prod_preserves_bilatin_involutive' does not depend on any axioms
+'YbeAtlas.Palomar.prove_t4a_char0_involutive_linear_bilatin_impossible' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t4b_charp_involutive_linear_bilatin_divisibility' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t4c_artin_schreier_d4_and_d27_certified' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t5b_universal_sl4_all_n_and_ame36' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t5c_unipotent_companion_over_z' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t6_four_tier_entanglement_hierarchy' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t7_landmark_equational_atlas_bundle' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t8a_d4_perfect_tensor_14cnot_clifford' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t8b_d4_six_qubit_braid_verified' does not depend on any axioms
+'YbeAtlas.Palomar.prove_t8c_involutive_braiding_qgt_algebra' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Palomar.prove_t9a_no_twounitary_ybe_d3' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t9b_no_twounitary_ybe_d5' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t9c_no_twounitary_ybe_d6' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t10a_optimal_7cnot_synthesis_and_braid' depends on axioms: [propext]
+'YbeAtlas.Palomar.prove_t10b_global_7cnot_optimality_gl4f2' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.NonVacuity.nv1_ybe_solution_inhabited' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.NonVacuity.nv2_strong_bilatin_d36_inhabited' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.NonVacuity.nv3_cycle_set_inhabited' depends on axioms: [propext]
+'YbeAtlas.NonVacuity.nv4_charp_t4b_hypotheses_satisfiable_p2_m2' depends on axioms: [propext]
+'YbeAtlas.NonVacuity.nv5_charp_t4b_hypotheses_satisfiable_p3_m3' depends on axioms: [propext]
+'YbeAtlas.NonVacuity.nv6_trivial_model_satisfies_bottom_class' depends on axioms: [propext]
+'YbeAtlas.NonVacuity.nv7_all_14_witnesses_nonempty' does not depend on any axioms
+'YbeAtlas.NonVacuity.nv8_prod_d16_perfect_tensor' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.NonVacuity.nv9_isTwoUnitary_inhabited_at_d4' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.NonVacuity.nv10_optimal7cnot_inhabited' depends on axioms: [propext]
+'YbeAtlas.AdversarialTests.adv1_not_every_d2_bilatin' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv2_not_every_d4_lyubashenko' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv3_char3_m2_blocked_by_trace_obstruction' depends on axioms: [propext]
+'YbeAtlas.AdversarialTests.adv4_sl4_d9_is_strictly_non_involutive' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv5_irretractable_does_not_imply_bilatin' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv6_intermediate_tier2_neither_extreme' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv7_squarefree_not_implies_lyubashenko' depends on axioms: [propext]
+'YbeAtlas.AdversarialTests.adv8_leftinv_not_implies_diag_t4' depends on axioms: [propext]
+'YbeAtlas.AdversarialTests.adv9_left_p3_not_implies_diag_t6' depends on axioms: [propext]
+'YbeAtlas.AdversarialTests.adv10_tampered_13cnot_fails_synthesis' does not depend on any axioms
+'YbeAtlas.AdversarialTests.adv11_tampered_6cnot_fails_synthesis' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.AdversarialTests.adv12_d4_escapes_d3_d5_d6_nogo' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.Matrix.Block00.imp_009_008' does not depend on any axioms
+'YbeAtlas.Matrix.Block01.imp_017_016' does not depend on any axioms
+'YbeAtlas.Matrix.Block02.sep_024_016' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block03.imp_033_032' does not depend on any axioms
+'YbeAtlas.Matrix.Block04.imp_041_040' does not depend on any axioms
+'YbeAtlas.Matrix.Block05.sep_050_040' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block06.sep_064_112' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block07.sep_072_120' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block08.imp_080_081' does not depend on any axioms
+'YbeAtlas.Matrix.Block09.sep_090_080' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block10.imp_104_105' does not depend on any axioms
+'YbeAtlas.Matrix.Block11.sep_112_104' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block12.imp_120_121' does not depend on any axioms
+'YbeAtlas.Matrix.Block13.sep_136_000' depends on axioms: [propext]
+'YbeAtlas.Matrix.Block14.imp_144_145' does not depend on any axioms
+'YbeAtlas.Matrix.Block15.sep_159_000' depends on axioms: [propext]
+'YbeAtlas.YBESolution.conj_isTwoUnitary' does not depend on any axioms
+'YbeAtlas.NoGoD6.Stab0.exists_stab0_canon' depends on axioms: [propext]
+'YbeAtlas.NoGoD3.s_0' depends on axioms: [propext]
+'YbeAtlas.NoGoD3.s_111' depends on axioms: [propext]
+'YbeAtlas.NoGoD5.s_0' depends on axioms: [propext]
+'YbeAtlas.NoGoD5.s_7732' depends on axioms: [propext]
+'YbeAtlas.NoGoD6.Case12.s_3556' depends on axioms: [propext]

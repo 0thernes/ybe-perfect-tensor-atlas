@@ -3,6 +3,15 @@
 All notable changes to `ybe-perfect-tensor-atlas` are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-04
+
+### Added
+- **Native Eshkol LLVM v1.3.6 Verification & Dual-Number AD (`eshkol/ybe_qgt_autodiff.esk`, `scripts/run_eshkol_autodiff.py`):** Compiled native Eshkol LLVM binary verifying all 16 states of the globally optimal 7-CNOT `tier4_ybe` (`cs_4_12`) circuit, exact involution, 2-unitarity, all 64 braided YBE triples, and forward-mode dual-number automatic differentiation of the 1D braiding QGT metric across all 6 QGTL probe states (`max |AD - analytic| = 3.751e-13`, `max |AD - QGTL_C11| = 4.838e-11`, stationary maximum `dS_L/dtheta(pi) = 4.59e-17`) — completing live execution across all **9** requested polyglot engines (`Eshkol`, `Moonlab WASM`, `QGTL`, `QRNG/CSPRNG`, `Zig`, `Safe Rust`, `C++20`, `C11`, `x86-64 ASM`).
+- **Live Crossref & arXiv Citation/Retraction Audit (`scripts/verify_citations.py`):** Live HTTP audit of all **19/19** entries in `paper/references.bib` (`17/17` Crossref REST API DOIs + `2/2` arXiv Atom API preprints, **0 failed, 0 retracted**) archived to `results/verified_citations.json` and `LINK_STATUS.tsv`.
+- **Cryptographic RFC 3161 + Bitcoin OpenTimestamps Provenance (`scripts/stamp_timestamps.py`):** Live DigiCert TSA (`.tsr`) and multi-calendar Bitcoin OpenTimestamps (`.ots`) timestamp tokens minted and positive/negative tamper-tested for both `data/MANIFEST.sha256` and root `MANIFEST.sha256`.
+- **Defensible Independent AI Research Playbook v1.3 Gold-Standard Governance Pack:** Added `.zenodo.json`, `INDEX.md`, `FALSIFIABILITY.md`, `Dockerfile`, `docs/LITERATURE_SEARCH.md`, `docs/EXPORT_CONTROL_SCREEN.md`, `docs/PROVENANCE_LOG.md`, `docs/VENUE_DISCLOSURES.md`, `docs/reviews/TEN_PASS_REVIEW.md`, per-cycle `docs/reviews/HARDENING_CYCLE_1..7.md`, and canonical `dist/AXIOMS.txt`, `dist/six_kernel_report.json`, and `dist/repo_audit.{json,md}`.
+- **Complete `I:\` Dual Archival Export (`scripts/export_i_drive_bundles.py`):** Exports both the 11+ format White Paper archival bundle + offline `git bundle` to `I:\White Papers\YBE Perfect Tensor Atlas\` and the complete Build Standard v1.2.0 / Playbook v1.3 audit pack to `I:\All GH Repos\Repo Checklist\YBE Perfect Tensor Atlas\`.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

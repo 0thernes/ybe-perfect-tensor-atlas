@@ -1,0 +1,13 @@
+# Hardening Cycle 4 Audit Report (ybe-perfect-tensor-atlas v1.2.0)
+
+### Cycle 4 (`v1.1.0` Pass 1) — Constructive Zero-Axiom RUP Kernel, `Stab(0)` Classification & `CnotOptimal` Rigor
+
+**Scope:** `lean/YbeAtlas/RupCore.lean`, `scripts/generate_lrat_lean.py`, `lean/YbeAtlas/NoGoD3.lean`, `NoGoD5/`, `NoGoD6/` (66 new Lean files, 42,437 pure-RUP theorems), and `lean/YbeAtlas/CnotOptimal.lean`.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H4-01** | `hole` | `lean/YbeAtlas/RupCore.lean` | Initial finite pigeonhole (`fin_inj_surj_neg`, `fin_pair_inj_surj_neg`) using `List.Nodup` + `List.erase` + `omega` silently pulled `Classical.choice` into every `atleast1` original clause. | Replaced with pure structural `InList` / `Distinct` / `eraseDec` + 2-line `nat_beq_refl` + `rfl` inequality checks. Verified via `#print axioms`: **every single `RupCore` helper and `orig_*` lemma has ZERO axioms (`does not depend on any axioms`)**! |
+| **H4-02** | `hole` | `lean/YbeAtlas/NoGoD6/Stab0.lean` | `Fin.instBEq` (`==`) and simultaneous `match k, hk, hr` splitters pulled `Classical.choice` into `exists_stab0_canon`. | Replaced with structural `beq6` (`Nat.beq`), `nat_eq_of_beq6`, `or_false_elim`, and single-variable `k` recursion. Verified via `#print axioms`: `exists_stab0_canon` dropped cleanly to `[propext]` ONLY (0 `Classical.choice`). |
+| **H4-03** | `bug` | `scripts/generate_lrat_lean.py` | Deduplicating literals in original clauses shrank `W2_def` from 3 literals to 2 when `x = y` and `z = u1 = v`, causing `IndexError` against `orig_W2_def`'s 3 positional arguments; unused `h`/`hr0`/`a_i` binders triggered linter warnings. | Kept positional `hlits` for original clauses (deduplicating only when counting unassigned literals) and prefixed unused binders with `_`. All 42,437 theorems across `NoGoD3`, `NoGoD5`, `NoGoD6` built with **0 warnings, 0 errors**. |
+| **H4-04** | `conflict` | `scripts/generate_lrat_lean.py` (`NoGoD6`) | `S_6` conjugacy under `Stab(0)` (`π(0) = 0`) has **19** exact orbits (`7+5+3+2+1+1`), not 11 (which is full `S_6` conjugacy without fixing row `0`). | Computed exact 19 `Stab(0)` orbits covering all 720 permutations and proved the complete 19-orbit classification constructively inside `Stab0.lean`. |
+| **H4-05** | `dilemma` | `lean/YbeAtlas/CnotOptimal.lean` | Naive `Array`/BFS verification over 65,536 states would bloat kernel checking across Rust checkers (`con-leche`, `con-ron`, `nanoda_bin`). | Invented exact **meet-in-the-middle balanced BST separation** ($\mathrm{Ball}_3(I_4) \cap \mathrm{Ball}_3(\text{target}) = \emptyset$, $651 \cap 651 = \emptyset$) checked over $13^3 + 13^3 = 4{,}394$ padded 3-step paths by pure `rfl` in 22 s (0 `Classical.choice`). |

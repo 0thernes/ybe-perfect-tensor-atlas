@@ -10,13 +10,13 @@ Machine-checked Lean 4.35.0 formalization (**68,037 atomic theorems** across 10 
 [![License: Apache-2.0 / CC-BY-4.0](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CC--BY--4.0-E69F00?style=flat-square)](LICENSE)
 [![Repo Status: Active](https://img.shields.io/badge/repostatus-active-brightgreen?style=flat-square)](ROADMAP.md)
 
-**Version:** `v1.1.0` · **Maintenance status:** `status: active` · **Preprint notice:** Not peer reviewed · **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)) · **Frozen PDF:** [`dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf`](dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf)
+**Version:** `v1.2.0` · **Maintenance status:** `status: active` · **Preprint notice:** Not peer reviewed · **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)) · **Frozen PDF:** [`dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf`](dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf) · **Index:** [`INDEX.md`](INDEX.md)
 
 ---
 
 ![Exhaustive Cycle-Set Entangling Spectrum and SL_4(Z) Shattering of the p^p Barrier](docs/media/fig1_entangling_spectrum.png)
 
-## Headline Ten-Link Discovery Chain (`v1.1.0`)
+## Headline Ten-Link Discovery Chain (`v1.2.0`)
 
 | Link | Theorem(s) | Core Result | Verification |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Machine-checked Lean 4.35.0 formalization (**68,037 atomic theorems** across 10 
 | **7** | `T7` | **Complete $160 \times 160 = 25{,}600$-Theorem Cycle-Set Equational Atlas:** 20 landmark classes × 8 laws — **6,400 positive universal implications (0 axioms)** + **19,200 negative refutations** certified by 14 finite models (`W00`–`W13`), **0 undecided**. | Lean 4 (6 kernels) + C++20 + Rust |
 | **8** | `T8a`–`T8c` | **Pure-CNOT Clifford Synthesis, Live Moonlab WASM 8q $\mathrm{AME}(4,4)$, QGTL & Haar MC:** 14-CNOT synthesis (`T8a`), 6q braid across 64 states (`T8b`), Moonlab WASM $S_2 = 4.000000000000$ bits on all 3 cuts, QGTL Berry curvature $|\Omega|=0.821625$ (err $2.95 \times 10^{-10}$), 80,000-state Haar MC. | Lean 4 + Moonlab WASM + Python |
 | **9** | `T9a`–`T9c` | **Kernel-Checked General 2-Unitary YBE No-Go at $d=3, 5, 6$ (Euler-36 Meets Quantum YBE):** Complete Lean 4 refutations with zero external SAT trust via **42,437 strictly irreducible, non-deletable pure-RUP LRAT lambda-calculus theorems** ($d=3$: 112 unreduced; $d=5$: 7,733 unreduced; $d=6$: 34,592 across 19 exact `Stab(0)` orbits proved in `Stab0.lean`), 0 RAT hints, `[propext]` only (0 `Classical.choice`), non-vacuously inhabited at $d=4$ (`nv9`). Deleting ANY single `s_k` breaks the theorem (verified live!). | Lean 4 (6 kernels, `[propext]`) |
-| **10** | `T10a`–`T10b` | **Exact Globally Optimal 7-CNOT Synthesis & Lower Bound over $\mathrm{GL}_4(\mathbb{F}_2)$:** Cuts the 14-CNOT circuit in half to `[(0→2), (1→0), (3→2), (2→1), (2→3), (0→2), (3→0)]` (`T10a`) AND proves no 4-qubit CNOT circuit of length $\le 6$ can synthesize `cs_4_12` over all 20,160 matrices of $\mathrm{GL}_4(\mathbb{F}_2)$ via exact meet-in-the-middle $651 \cap 651 = \emptyset$ BST certification (`T10b`); replayed live in Moonlab WASM & cross-checked by Rust & Zig BFS. | Lean 4 (6 kernels) + Moonlab + Rust + Zig |
+| **10** | `T10a`–`T10b` | **Exact Globally Optimal 7-CNOT Synthesis & Lower Bound over $\mathrm{GL}_4(\mathbb{F}_2)$:** Cuts the 14-CNOT circuit in half to `[(0→2), (1→0), (3→2), (2→1), (2→3), (0→2), (3→0)]` (`T10a`) AND proves no 4-qubit CNOT circuit of length $\le 6$ can synthesize `cs_4_12` over all 20,160 matrices of $\mathrm{GL}_4(\mathbb{F}_2)$ via exact meet-in-the-middle $651 \cap 651 = \emptyset$ BST certification (`T10b`); replayed live in Moonlab WASM, compiled native **Eshkol LLVM v1.3.6** (`max |AD - QGTL| = 4.84e-11`), and cross-checked by Rust & Zig BFS. | Lean 4 (6 kernels) + Eshkol + Moonlab + Rust + Zig |
 
 ![Irreducible Pure-RUP LRAT No-Go Landscape (d=3,5,6) and GL_4(F_2) 7-CNOT Optimality](docs/media/fig5_lrat_and_gl4f2_optimality.png)
 

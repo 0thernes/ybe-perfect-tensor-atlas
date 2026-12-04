@@ -31,8 +31,8 @@ items:
   A04: {status: done, note: "Usage examples in README.md and examples/"}
   A05: {status: done, note: "Embedded publication figures in README.md and docs/media/"}
   A06: {status: done, note: "Apache-2.0 LICENSE and CC-BY-4.0 LICENSE-DOCS"}
-  A07: {status: done, note: "Keep-a-Changelog CHANGELOG.md for 1.1.0 and 1.0.0"}
-  A08: {status: done, note: "VERSION 1.1.0 synced with CHANGELOG.md, CITATION.cff, pyproject.toml, Cargo.toml, lakefile.toml, formalization.yaml"}
+  A07: {status: done, note: "Keep-a-Changelog CHANGELOG.md for 1.2.0, 1.1.0, and 1.0.0"}
+  A08: {status: done, note: "VERSION 1.2.0 synced with CHANGELOG.md, CITATION.cff, .zenodo.json, pyproject.toml, Cargo.toml, lakefile.toml, formalization.yaml"}
   A09: {status: done, note: "pytest + Hypothesis + Rust cargo test + 6-kernel Lean suite (68,037 atomic theorems, 130,560 decls)"}
   A10: {status: done, note: "Informational .github/workflows/ci.yml on push and tags"}
   A11: {status: done, note: "Tag-triggered release checksum and provenance job in ci.yml"}

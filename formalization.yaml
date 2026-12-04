@@ -1,6 +1,6 @@
 schema_version: 1
 name: ybe-perfect-tensor-atlas
-version: 1.1.0
+version: 1.2.0
 author: Alexander Stephen Donahue
 orcid: 0009-0006-8168-9648
 lean_toolchain: leanprover/lean4:v4.35.0

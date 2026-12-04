@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Yang-Baxter Perfect Tensors, Artin-Schreier and Unimodular Braiding Rigidity, Irreducible Kernel-Checked No-Go Proofs at d = 3, 5, 6, Global 7-CNOT Optimality, and a 25,600-Theorem Cycle-Set Equational Atlas"
 message: "If you use this software, Lean 4 formalization, or white paper, please cite it using the metadata below."
 type: software
-version: "1.1.0"
-date-released: "2026-12-03"
+version: "1.2.0"
+date-released: "2026-12-04"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/ybe-perfect-tensor-atlas"
 url: "https://github.com/0thernes/ybe-perfect-tensor-atlas"

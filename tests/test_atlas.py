@@ -246,3 +246,46 @@ def test_readme_axioms_and_offline_citations():
     assert p1.returncode == 0, p1.stdout + p1.stderr
     p2 = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_citations.py"), "--offline"], capture_output=True, text=True)
     assert p2.returncode == 0, p2.stdout + p2.stderr
+
+
+def test_claim_e4_eshkol_llvm_autodiff_and_7cnot():
+    esh = json.loads((ROOT / "results" / "eshkol_autodiff_receipt.json").read_text(encoding="utf-8"))
+    assert esh["verdict"] == "PASS"
+    chk = esh["exact_algebraic_checks"]
+    assert chk["ESHKOL_CNOT7_EXACT_MATCH_16"] == 1
+    assert chk["ESHKOL_CNOT7_INVOLUTION_16"] == 1
+    assert chk["ESHKOL_CNOT7_TWO_UNITARY_16"] == 1
+    assert chk["ESHKOL_CNOT7_YBE_TRIPLES_64"] == 64
+    assert esh["max_abs_err_vs_analytic"] < 1e-11
+    assert esh["max_abs_err_vs_qgtl_c11"] < 1e-9
+    assert len(esh["qgt_probe_comparisons"]) == 6
+
+
+def test_playbook_v13_citations_zenodo_and_timestamps():
+    cites = json.loads((ROOT / "results" / "verified_citations.json").read_text(encoding="utf-8"))
+    assert cites["total_entries"] == 19
+    assert cites["verified_count"] == 19
+    assert cites["failed_count"] == 0
+    assert cites["retracted_count"] == 0
+    zen = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    assert zen["version"] == ver
+    assert zen["creators"][0]["orcid"] == "0009-0006-8168-9648"
+    for req in (
+        "INDEX.md",
+        "FALSIFIABILITY.md",
+        "LINK_STATUS.tsv",
+        "Dockerfile",
+        "docs/LITERATURE_SEARCH.md",
+        "docs/EXPORT_CONTROL_SCREEN.md",
+        "docs/PROVENANCE_LOG.md",
+        "docs/VENUE_DISCLOSURES.md",
+        "docs/reviews/TEN_PASS_REVIEW.md",
+    ):
+        assert (ROOT / req).is_file(), f"Missing Playbook v1.3 artifact: {req}"
+    p = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "stamp_timestamps.py"), "--verify", "--negative-test"],
+        capture_output=True,
+        text=True,
+    )
+    assert p.returncode == 0, p.stdout + p.stderr

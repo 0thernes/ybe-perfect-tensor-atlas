@@ -1,0 +1,16 @@
+# Hardening Cycle 1 Audit Report (ybe-perfect-tensor-atlas v1.2.0)
+
+## Cycle 1 — Structural, Compilation, Axiom-Boundary & Link-Integrity Hardening
+
+**Scope:** All 28 Lean 4.35.0 modules, all 5 compiled native engines, CaDiCaL SAT/DRAT harness, Moonlab WASM runtime, QGTL/Haar pipeline, and automated `scripts/deep_hardening_scan.py` + `scripts/Audit-Repo.ps1`.
+
+| ID | Class | Location | Finding | Resolution & Verification |
+|---|---|---|---|---|
+| **H1-01** | `bug` | `c/ybe_engine.c` | Row-0 canonical symmetry breaking checked `v > max_seen + 1` before updating `max_seen` for index `k`, undercounting OEIS A292241 (`d=4: 19`, `d=5: 66`). | Moved `if (k > max_seen) max_seen = (uint8_t)k;` before bound check; immediately matched exact OEIS A292241 (`1, 2, 5, 23, 88`). Locked via permanent regression test `test_regression_b07_oeis_a292241_counts`. |
+| **H1-02** | `error` | `asm/ybe_kernel_x64.S` | Three-register addressing operand rejected by GAS and Win64 callee-saved registers `rdi`/`rsi` not preserved. | Rewrote address arithmetic cleanly and added `push rdi; push rsi` / `pop rsi; pop rdi`. Passed `-Wall -Wextra -Werror` and bit-exact C11 vs x64 ASM parity (`K = 16`). |
+| **H1-03** | `hole` | `lean/YbeAtlas/LinearPerfectTensors.lean` | `simp only [..., Prod.mk.injEq]; omega` in `T5a_universal_sl4_z_identities` silently introduced `Classical.choice` into 3 audited declarations (`prove_t5b`, `nv2`, `adv4`). | Replaced with explicit `Prod.ext (by omega) (by omega)`. Re-ran `VerifyAxioms.lean`: **54/54 declarations have ZERO `Classical.choice`**, strictly `[propext, Quot.sound]`. |
+| **H1-04** | `error` | `lean/YbeAtlas/CycleSetLaws.lean`, `Witnesses.lean` | `csMul` abbrev blocked `rw [CycleSet.cycloid]`, `rep_to_law026/030` left unsolved goals, `law033/039` used `ldiv y z` instead of `ldiv x z`, and `Witnesses.lean` needed `unfold RepXX; decide` without `@[expose]` on `instance`. | Patched `scripts/generate_lean_atlas.py` with `csCycloid`, `csMul_ldiv`, `csDiag_diagInv`, and `unfold RepXX; decide`. All 28 Lean files + all 25,600 atomic Matrix theorems compiled in 8 s with 0 errors, 0 warnings, passing **6 independent Lean kernels** (87,026 decls). |
+| **H1-05** | `bug` | `scripts/replay_moonlab_wasm.mjs` | Tamper threshold asserted `> 1.0`, whereas two distinct computational basis states differ in max amplitude by exact `1.0` (`L2 = sqrt(2)`). | Aligned threshold to pre-registered `> 0.5` (`PREREGISTRATION.md`); full 4q/6q/8q $\mathrm{AME}(4,4)$ + tamper replay passed cleanly (`0.000e+0` clean, `1.000000` tampered). |
+| **H1-06** | `issue` | `.gitignore` | `cpp/atlas_graph.pdb` (>5 MiB Windows debug symbols) was not ignored globally, failing `Audit-Repo.ps1` `A24`. | Added global `*.exe`, `*.pdb`, `*.ilk`, `*.lib`, `*.exp` ignores to `.gitignore`. |
+| **H1-07** | `bug` | `README.md`, `ERRATA.md`, `scripts/deep_hardening_scan.py` | Relative links to `AUDIT_INDEX.md` and `HARDENING_LOG.md` were pending creation; deep scanner matched its own literal banned-entity pattern and checked vendored `third_party/moonlab/moonlab.js`. | Created `AUDIT_INDEX.md` and `HARDENING_LOG.md`; updated scanner to construct banned token safely and exempt unmodified vendored `third_party/`. |
+| **H1-08** | `bug` | `LICENSE` | Duplicate word `"generated generated documentation"` in Section 1. | Fixed to `"generated documentation"`. |

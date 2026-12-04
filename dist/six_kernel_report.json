@@ -1,0 +1,98 @@
+{
+  "version": "1.1.0",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_4_35_0_core": {
+      "status": "PASS",
+      "seconds": 3.126
+    },
+    "leanchecker_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 97.187
+    },
+    "leanchecker_paranoid_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 116.659
+    },
+    "con_leche_verified": {
+      "status": "PASS",
+      "seconds": 21.349,
+      "stdout": "con-leche: accepted 129062 declarations (--verified)"
+    },
+    "con_ron_verified": {
+      "status": "PASS",
+      "seconds": 18.02,
+      "stdout": "con-ron: accepted 129062 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "seconds": 99.444,
+      "stdout": "Checked 130560 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "lean4lean_probe": {
+      "status": "INCOMPATIBLE_OLEAN_HEADER",
+      "returncode": 1,
+      "seconds": 2.121,
+      "note": "lean4lean found a problem in PalomarSolution:\nfailed to read file 'Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\ybe-perfect-tensor-atlas\\lean\\.lake\\build\\lib\\lean\\PalomarSolution.olean', incompatible header"
+    }
+  },
+  "atomic_atlas": {
+    "positive_implications": 6400,
+    "negative_refutations": 19200,
+    "total_matrix_theorems": 25600,
+    "blocks": 16
+  },
+  "irreducible_lrat": {
+    "d3_irreducible_rup_theorems": 112,
+    "d5_irreducible_rup_theorems": 7733,
+    "d6_irreducible_rup_theorems": 34592,
+    "total_irreducible_rup_theorems": 42437
+  },
+  "palomar_check": {
+    "status": "PASS",
+    "challenge_lines": 223,
+    "challenge_bytes": 11068,
+    "matched_theorems": 25,
+    "zero_sorry_in_solution": true
+  },
+  "tamper_test": {
+    "status": "PASS",
+    "injected_fault": "Replaced prove_t4a body with `by sorry`",
+    "detected_sorryAx": true,
+    "detected_nonzero_exit": false
+  },
+  "irreducibility_tamper_test": {
+    "status": "PASS",
+    "deleted_theorem": "YbeAtlas.NoGoD5.s_3500",
+    "target": "YbeAtlas.NoGoD5",
+    "returncode": 1,
+    "seconds": 7.924,
+    "error_excerpt": "\u2716 [7/12] Building YbeAtlas.NoGoD5.Part03 (7.7s)\ntrace: .> LEAN_PATH=E:\\Temp\\tmpp51b5acc\\lean\\.lake\\build\\lib\\lean c:\\Users\\Alexa\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\bin\\lean.exe E:\\Temp\\tmpp51b5acc\\lean\\YbeAtlas\\NoGoD5\\Part03.lean -o E:\\Temp\\tmpp51b5acc\\lean\\.lake\\build\\lib\\lean\\YbeAtlas\\No"
+  },
+  "combined_atomic_theorems": 68037,
+  "axioms_audit": {
+    "status": "PASS",
+    "audited_declarations": 70,
+    "zero_classical_choice": true,
+    "zero_sorryAx": true,
+    "zero_native_decide": true,
+    "max_axiom_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sha256_verbatim": "647c7b699effc251fe29ac2244f4de6d893f6ffa7fbf626d413abbd442cfabb5"
+  },
+  "leanexport_ndjson_mib": 819.18,
+  "leanexport_seconds": 39.313,
+  "passed_kernel_count": 6,
+  "passed_kernels": [
+    "lean_4_35_0_core",
+    "leanchecker_fresh",
+    "leanchecker_paranoid_fresh",
+    "con_leche_verified",
+    "con_ron_verified",
+    "nanoda_bin"
+  ]
+}

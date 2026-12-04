@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.2.0",
+  "engine": "eshkol_llvm_native",
+  "compiler_version": "Eshkol Compiler v1.3.6-evolve",
+  "execution_mode": "compiled_native_llvm_exe",
+  "source": "eshkol/ybe_qgt_autodiff.esk",
+  "epistemic_tag": "exact_integer_verified_plus_dual_number_autodiff_float64",
+  "exact_algebraic_checks": {
+    "ESHKOL_CNOT7_EXACT_MATCH_16": 1,
+    "ESHKOL_CNOT7_INVOLUTION_16": 1,
+    "ESHKOL_CNOT7_TWO_UNITARY_16": 1,
+    "ESHKOL_CNOT7_YBE_TRIPLES_64": 64
+  },
+  "qgt_probe_comparisons": {
+    "basis_0000_fixed_point": {
+      "mu": 1.0,
+      "g_tt_eshkol_ad": 0.0,
+      "g_tt_analytic": 0.0,
+      "g_tt_qgtl_c11": -0.0,
+      "abs_err_vs_analytic": 0.0,
+      "abs_err_vs_qgtl_c11": 0.0
+    },
+    "basis_0001_non_fixed": {
+      "mu": 0.0,
+      "g_tt_eshkol_ad": 1.0,
+      "g_tt_analytic": 1.0,
+      "g_tt_qgtl_c11": 1.000000000047,
+      "abs_err_vs_analytic": 0.0,
+      "abs_err_vs_qgtl_c11": 4.699995947987645e-11
+    },
+    "uniform_plus_eigenstate": {
+      "mu": 1.0,
+      "g_tt_eshkol_ad": 0.0,
+      "g_tt_analytic": 0.0,
+      "g_tt_qgtl_c11": -0.0,
+      "abs_err_vs_analytic": 0.0,
+      "abs_err_vs_qgtl_c11": 0.0
+    },
+    "ghz_4qubit": {
+      "mu": 0.5,
+      "g_tt_eshkol_ad": 0.75,
+      "g_tt_analytic": 0.75,
+      "g_tt_qgtl_c11": 0.750000000031,
+      "abs_err_vs_analytic": 0.0,
+      "abs_err_vs_qgtl_c11": 3.099998036049101e-11
+    },
+    "tilted_product_AB": {
+      "mu": 0.200321803939,
+      "g_tt_eshkol_ad": 0.9598711748666249,
+      "g_tt_analytic": 0.959871174867,
+      "g_tt_qgtl_c11": 0.959871174915,
+      "abs_err_vs_analytic": 3.751443600208404e-13,
+      "abs_err_vs_qgtl_c11": 4.837508171817717e-11
+    },
+    "generic_haar_4qubit": {
+      "mu": 0.132077598196,
+      "g_tt_eshkol_ad": 0.982555508054776,
+      "g_tt_analytic": 0.982555508055,
+      "g_tt_qgtl_c11": 0.982555508103,
+      "abs_err_vs_analytic": 2.240430063693566e-13,
+      "abs_err_vs_qgtl_c11": 4.822398036452569e-11
+    }
+  },
+  "max_abs_err_vs_analytic": 3.751443600208404e-13,
+  "max_abs_err_vs_qgtl_c11": 4.837508171817717e-11,
+  "braided_linear_entropy_ad": [
+    {
+      "theta": "0",
+      "S_L": 0.0,
+      "dS_L_dtheta": 0.0
+    },
+    {
+      "theta": "pi/2",
+      "S_L": 0.3750000000000001,
+      "dS_L_dtheta": 0.3750000000000001
+    },
+    {
+      "theta": "pi",
+      "S_L": 0.75,
+      "dS_L_dtheta": 4.592425496802574e-17
+    }
+  ],
+  "verdict": "PASS"
+}

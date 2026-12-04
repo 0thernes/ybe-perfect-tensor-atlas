@@ -1,0 +1,44 @@
+{
+  "title": "Yang-Baxter Perfect Tensors, Artin-Schreier and SL_4(Z) Braiding Rigidity, 42,437 Irreducible Pure-RUP No-Go Theorems, Global 7-CNOT Optimality, and a 25,600-Theorem Cycle-Set Equational Atlas",
+  "description": "Zero-Mathlib, zero-Classical.choice Lean 4.35.0 six-kernel constructive formalization (68,037 atomic Lean 4 theorems: 42,437 strictly irreducible pure-RUP LRAT no-go theorems at d=3,5,6 + 25,600 Cycle-Set Equational Atlas theorems; 70 audited declarations strictly within [propext, Quot.sound]; 130,560 kernel declarations checked by nanoda_bin) and polyglot verification suite (native Eshkol LLVM v1.3.6 exact 7-CNOT & dual-number QGT AD, vendored MIT Tsotchke Moonlab WASM 4q/6q/8q replay, QGTL differential geometry & 80,000-state Haar Monte Carlo, Zig 0.17.1, safe Rust 1.94.1, ISO C++20, ISO C11, x86-64 GNU Assembly). Closes both the d=3,5,6 general 2-unitary Yang-Baxter no-go hierarchy inside Lean's kernel with 0 RAT hints and global 7-CNOT optimality over all 20,160 matrices of GL_4(F_2). Status: Preprint — Not peer reviewed.",
+  "upload_type": "software",
+  "version": "1.2.0",
+  "publication_date": "2026-12-04",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "orcid": "0009-0006-8168-9648",
+      "affiliation": "Independent Researcher, Spokane, WA, USA"
+    }
+  ],
+  "keywords": [
+    "Yang-Baxter equation",
+    "perfect tensors",
+    "two-unitary permutations",
+    "AME(4,4) states",
+    "Rump cycle sets",
+    "Artin-Schreier polynomials",
+    "SL_4(Z) braiding",
+    "GL_4(F_2) CNOT synthesis",
+    "LRAT pure-RUP proof verification",
+    "Lean 4 formal verification",
+    "six-kernel verification",
+    "Moonlab WebAssembly",
+    "quantum geometric tensor",
+    "Eshkol LLVM automatic differentiation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/ybe-perfect-tensor-atlas",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://0thernes.github.io/ybe-perfect-tensor-atlas/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # AGENTS.md — Canonical Agent Instructions for `ybe-perfect-tensor-atlas`
 
 ## 1. Purpose & Architecture
-`ybe-perfect-tensor-atlas` (`v1.1.0`) is a zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization (**68,037 atomic theorems** = 25,600 Cycle-Set Equational Atlas + 42,437 strictly irreducible pure-RUP LRAT no-go theorems at $d=3,5,6$, plus global 7-CNOT optimality over $\mathrm{GL}_4(\mathbb{F}_2)$), five-language compiled verification suite (x86-64 Assembly, ISO C11, ISO C++20, Zig 0.17.1, Safe Rust 1.94.1), live Tsotchke Moonlab WebAssembly quantum circuit replay, pre-registered QGTL/Haar empirical benchmark, and 18-page AMS-LaTeX academic monograph.
+`ybe-perfect-tensor-atlas` (`v1.2.0`) is a zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization (**68,037 atomic theorems** = 25,600 Cycle-Set Equational Atlas + 42,437 strictly irreducible pure-RUP LRAT no-go theorems at $d=3,5,6$, plus global 7-CNOT optimality over $\mathrm{GL}_4(\mathbb{F}_2)$), polyglot compiled verification suite (native Eshkol LLVM v1.3.6, x86-64 Assembly, ISO C11, ISO C++20, Zig 0.17.1, Safe Rust 1.94.1), live Tsotchke Moonlab WebAssembly quantum circuit replay, pre-registered QGTL/Haar empirical benchmark, live RFC 3161 + Bitcoin OTS cryptographic provenance, and 18-page AMS-LaTeX academic monograph.
 
 ## 2. Hard Invariants (NEVER Violate)
 1. **Lean 4.35.0 Trust Ceiling:**

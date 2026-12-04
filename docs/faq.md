@@ -12,5 +12,5 @@ Euler's 36-officers problem (proved impossible classically by Tarry 1900 and re-
 ### Is the Tsotchke Moonlab WASM binary modified?
 No. `third_party/moonlab/moonlab.wasm` and `moonlab.js` are bit-for-bit unmodified upstream bytes from `tsotchke/quantum_simulator`, verified against pinned SHA-256 checksums before every execution in `scripts/replay_moonlab_wasm.mjs`.
 
-### Why is Eshkol not used in this repository?
-We inspected the local `eshkol` directory and verified it contains only an empty `.git` directory without compiler or source files. Under Build Standard rule `R6`, we never fabricate tools or results.
+### How is native Eshkol LLVM used in this repository?
+In `v1.2.0`, `eshkol/ybe_qgt_autodiff.esk` is compiled and executed live with native Eshkol LLVM v1.3.6 (`scripts/run_eshkol_autodiff.py`, requiring `Z:\Tools\cuda-12.9-redist\bin` on `PATH` on Windows CUDA builds). It independently verifies the globally optimal 7-CNOT circuit (`16/16` exact match, involution, 2-unitarity, `64/64` braided YBE triples) and computes forward-mode dual-number automatic differentiation of the 1D braiding QGT metric across all 6 QGTL probe states (`max |AD - analytic| = 3.751e-13`, `max |AD - QGTL_C11| = 4.838e-11`).

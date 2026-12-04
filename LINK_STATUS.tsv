@@ -1,0 +1,20 @@
+key	kind	identifier	url	http_status	retracted	verified_year	title_prefix
+drinfeld1992	doi	10.1007/BFb0101175	https://doi.org/10.1007/BFb0101175	200	false	1992	On some unsolved problems in quantum group theory
+ess1999	doi	10.1215/S0012-7094-99-10007-X	https://doi.org/10.1215/S0012-7094-99-10007-X	200	false	1999	Set-theoretical solutions to the quantum Yang-Baxter equation
+rump2005	doi	10.1016/j.aim.2004.03.019	https://doi.org/10.1016/j.aim.2004.03.019	200	false	2005	A decomposition theorem for square-free unitary solutions of the
+rump2007	doi	10.1016/j.jalgebra.2006.03.040	https://doi.org/10.1016/j.jalgebra.2006.03.040	200	false	2007	Braces, radical rings, and the quantum Yang–Baxter equation
+cedok2014	doi	10.1007/s00220-014-1935-y	https://doi.org/10.1007/s00220-014-1935-y	200	false	2014	Braces and the Yang–Baxter Equation
+vendramin2016	doi	10.1016/j.jpaa.2015.10.018	https://doi.org/10.1016/j.jpaa.2015.10.018	200	false	2016	Extensions of set-theoretic solutions of the Yang–Baxter equatio
+gv2017	doi	10.1090/mcom/3161	https://doi.org/10.1090/mcom/3161	200	false	2016	Skew braces and the Yang–Baxter equation
+amv2022	doi	10.1090/mcom/3696	https://doi.org/10.1090/mcom/3696	200	false	2022	Enumeration of set-theoretic solutions to the Yang–Baxter equati
+bonatto2025	arxiv	2501.03660	https://arxiv.org/abs/2501.03660	200	false	2025	Involutive (simple) latin solutions of the Yang-Baxter equation 
+zzf2000	doi	10.1103/PhysRevA.62.030301	https://doi.org/10.1103/PhysRevA.62.030301	200	false	2000	Entangling power of quantum evolutions
+cgss2005	doi	10.1103/PhysRevA.72.012314	https://doi.org/10.1103/PhysRevA.72.012314	200	false	2005	Entangling power of permutations
+goyeneche2015	doi	10.1103/PhysRevA.92.032316	https://doi.org/10.1103/PhysRevA.92.032316	200	false	2015	Absolutely maximally entangled states, combinatorial designs, an
+pastawski2015	doi	10.1007/JHEP06(2015)149	https://doi.org/10.1007/JHEP06(2015)149	200	false	2015	Holographic quantum error-correcting codes: toy models for the b
+ral2020	doi	10.1103/PhysRevLett.125.070501	https://doi.org/10.1103/PhysRevLett.125.070501	200	false	2020	Creating Ensembles of Dual Unitary and Maximally Entangling Quan
+gp2022	doi	10.21468/SciPostPhys.12.3.102	https://doi.org/10.21468/SciPostPhys.12.3.102	200	false	2022	Superintegrable cellular automata and dual unitary gates from  Y
+rather2022	doi	10.1103/PhysRevLett.128.080507	https://doi.org/10.1103/PhysRevLett.128.080507	200	false	2022	Thirty-six Entangled Officers of Euler: Quantum Solution to a Cl
+bose1960	doi	10.4153/CJM-1960-016-5	https://doi.org/10.4153/CJM-1960-016-5	200	false	1960	Further Results on the Construction of Mutually Orthogonal Latin
+provost1980	doi	10.1007/BF02193559	https://doi.org/10.1007/BF02193559	200	false	1980	Riemannian structure on manifolds of quantum states
+bolan2025	arxiv	2512.07087	https://arxiv.org/abs/2512.07087	200	false	2025	The Equational Theories Project: Advancing Collaborative Mathema

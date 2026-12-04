@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.2.0",
+  "verified_utc": "2026-12-04T09:12:23Z",
+  "bib_file": "paper/references.bib",
+  "total_entries": 19,
+  "verified_count": 19,
+  "failed_count": 0,
+  "retracted_count": 0,
+  "verified": [
+    {
+      "key": "drinfeld1992",
+      "kind": "doi",
+      "doi": "10.1007/BFb0101175",
+      "title": "On some unsolved problems in quantum group theory",
+      "authors": [
+        "V. G. Drinfeld"
+      ],
+      "journal": "Lecture Notes in Mathematics",
+      "year": 1992,
+      "bib_year": 1992,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "ess1999",
+      "kind": "doi",
+      "doi": "10.1215/S0012-7094-99-10007-X",
+      "title": "Set-theoretical solutions to the quantum Yang-Baxter equation",
+      "authors": [
+        "Pavel Etingof",
+        "Travis Schedler",
+        "Alexandre Soloviev"
+      ],
+      "journal": "Duke Mathematical Journal",
+      "year": 1999,
+      "bib_year": 1999,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "rump2005",
+      "kind": "doi",
+      "doi": "10.1016/j.aim.2004.03.019",
+      "title": "A decomposition theorem for square-free unitary solutions of the quantum Yang-Baxter equation",
+      "authors": [
+        "Wolfgang Rump"
+      ],
+      "journal": "Advances in Mathematics",
+      "year": 2005,
+      "bib_year": 2005,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "rump2007",
+      "kind": "doi",
+      "doi": "10.1016/j.jalgebra.2006.03.040",
+      "title": "Braces, radical rings, and the quantum Yang\u2013Baxter equation",
+      "authors": [
+        "Wolfgang Rump"
+      ],
+      "journal": "Journal of Algebra",
+      "year": 2007,
+      "bib_year": 2007,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "cedok2014",
+      "kind": "doi",
+      "doi": "10.1007/s00220-014-1935-y",
+      "title": "Braces and the Yang\u2013Baxter Equation",
+      "authors": [
+        "Ferran Ced\u00f3",
+        "Eric Jespers",
+        "Jan Okni\u0144ski"
+      ],
+      "journal": "Communications in Mathematical Physics",
+      "year": 2014,
+      "bib_year": 2014,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "vendramin2016",
+      "kind": "doi",
+      "doi": "10.1016/j.jpaa.2015.10.018",
+      "title": "Extensions of set-theoretic solutions of the Yang\u2013Baxter equation and a conjecture of Gateva-Ivanova",
+      "authors": [
+        "L. Vendramin"
+      ],
+      "journal": "Journal of Pure and Applied Algebra",
+      "year": 2016,
+      "bib_year": 2016,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "gv2017",
+      "kind": "doi",
+      "doi": "10.1090/mcom/3161",
+      "title": "Skew braces and the Yang\u2013Baxter equation",
+      "authors": [
+        "L. Guarnieri",
+        "L. Vendramin"
+      ],
+      "journal": "Mathematics of Computation",
+      "year": 2016,
+      "bib_year": 2017,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "amv2022",
+      "kind": "doi",
+      "doi": "10.1090/mcom/3696",
+      "title": "Enumeration of set-theoretic solutions to the Yang\u2013Baxter equation",
+      "authors": [
+        "\u00d6. Akg\u00fcn",
+        "M. Mereb",
+        "L. Vendramin"
+      ],
+      "journal": "Mathematics of Computation",
+      "year": 2022,
+      "bib_year": 2022,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "bonatto2025",
+      "kind": "arxiv",
+      "eprint": "2501.03660",
+      "title": "Involutive (simple) latin solutions of the Yang-Baxter equation and related (left) quasigroups",
+      "authors": [
+        "Marco Bonatto",
+        "Marco Castelli"
+      ],
+      "year": 2025,
+      "bib_year": 2025,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "zzf2000",
+      "kind": "doi",
+      "doi": "10.1103/PhysRevA.62.030301",
+      "title": "Entangling power of quantum evolutions",
+      "authors": [
+        "Paolo Zanardi",
+        "Christof Zalka",
+        "Lara Faoro"
+      ],
+      "journal": "Physical Review A",
+      "year": 2000,
+      "bib_year": 2000,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "cgss2005",
+      "kind": "doi",
+      "doi": "10.1103/PhysRevA.72.012314",
+      "title": "Entangling power of permutations",
+      "authors": [
+        "Lieven Clarisse",
+        "Sibasish Ghosh",
+        "Simone Severini",
+        "Anthony Sudbery"
+      ],
+      "journal": "Physical Review A",
+      "year": 2005,
+      "bib_year": 2005,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "goyeneche2015",
+      "kind": "doi",
+      "doi": "10.1103/PhysRevA.92.032316",
+      "title": "Absolutely maximally entangled states, combinatorial designs, and multiunitary matrices",
+      "authors": [
+        "Dardo Goyeneche",
+        "Daniel Alsina",
+        "Jos\u00e9 I. Latorre",
+        "Arnau Riera",
+        "Karol \u017byczkowski"
+      ],
+      "journal": "Physical Review A",
+      "year": 2015,
+      "bib_year": 2015,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "pastawski2015",
+      "kind": "doi",
+      "doi": "10.1007/JHEP06(2015)149",
+      "title": "Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence",
+      "authors": [
+        "Fernando Pastawski",
+        "Beni Yoshida",
+        "Daniel Harlow",
+        "John Preskill"
+      ],
+      "journal": "Journal of High Energy Physics",
+      "year": 2015,
+      "bib_year": 2015,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "ral2020",
+      "kind": "doi",
+      "doi": "10.1103/PhysRevLett.125.070501",
+      "title": "Creating Ensembles of Dual Unitary and Maximally Entangling Quantum Evolutions",
+      "authors": [
+        "Suhail Ahmad Rather",
+        "S. Aravinda",
+        "Arul Lakshminarayan"
+      ],
+      "journal": "Physical Review Letters",
+      "year": 2020,
+      "bib_year": 2020,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "gp2022",
+      "kind": "doi",
+      "doi": "10.21468/SciPostPhys.12.3.102",
+      "title": "Superintegrable cellular automata and dual unitary gates from  Yang-Baxter maps",
+      "authors": [
+        "Tam\u00e1s Gombor",
+        "Bal\u00e1zs Pozsgay"
+      ],
+      "journal": "SciPost Physics",
+      "year": 2022,
+      "bib_year": 2022,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "rather2022",
+      "kind": "doi",
+      "doi": "10.1103/PhysRevLett.128.080507",
+      "title": "Thirty-six Entangled Officers of Euler: Quantum Solution to a Classically Impossible Problem",
+      "authors": [
+        "Suhail Ahmad Rather",
+        "Adam Burchardt",
+        "Wojciech Bruzda",
+        "Grzegorz Rajchel-Mieldzio\u0107",
+        "Arul Lakshminarayan",
+        "Karol \u017byczkowski"
+      ],
+      "journal": "Physical Review Letters",
+      "year": 2022,
+      "bib_year": 2022,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "bose1960",
+      "kind": "doi",
+      "doi": "10.4153/CJM-1960-016-5",
+      "title": "Further Results on the Construction of Mutually Orthogonal Latin Squares and the Falsity of Euler's Conjecture",
+      "authors": [
+        "R. C. Bose",
+        "S. S. Shrikhande",
+        "E. T. Parker"
+      ],
+      "journal": "Canadian Journal of Mathematics",
+      "year": 1960,
+      "bib_year": 1960,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "provost1980",
+      "kind": "doi",
+      "doi": "10.1007/BF02193559",
+      "title": "Riemannian structure on manifolds of quantum states",
+      "authors": [
+        "J. P. Provost",
+        "G. Vallee"
+      ],
+      "journal": "Communications in Mathematical Physics",
+      "year": 1980,
+      "bib_year": 1980,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    },
+    {
+      "key": "bolan2025",
+      "kind": "arxiv",
+      "eprint": "2512.07087",
+      "title": "The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale",
+      "authors": [
+        "Matthew Bolan",
+        "Joachim Breitner",
+        "Jose Brox",
+        "Nicholas Carlini",
+        "Mario Carneiro",
+        "Floris van Doorn",
+        "Martin Dvorak",
+        "Andr\u00e9s Goens"
+      ],
+      "year": 2025,
+      "bib_year": 2025,
+      "retracted": false,
+      "http_status": 200,
+      "status": "VERIFIED"
+    }
+  ],
+  "failed": []
+}

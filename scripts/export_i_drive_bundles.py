@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue.
-"""
+r"""
 Export the complete 11+ format White Paper Archival Bundle (+ offline git bundle) to:
   I:\White Papers\YBE Perfect Tensor Atlas\
 and the Build Standard v1.2.0 + Playbook v1.3 Audit Archive to:
@@ -75,19 +75,19 @@ def build_canonical_data() -> dict:
             "irreducible_lrat_breakdown": {
                 "d3": lrat["d3"]["irreducible_rup_theorems"],
                 "d5": lrat["d5"]["irreducible_rup_theorems"],
-                "d6": sum(o["irreducible_rup_theorems"] for o in lrat["d6"]["orbits"]),
-                "d6_stab0_orbits": len(lrat["d6"]["orbits"]),
-                "rat_hints": 0,
+                "d6": lrat["d6"]["total_irreducible_rup_theorems"],
+                "d6_stab0_orbits": lrat["d6"]["stab0_orbits"],
+                "rat_hints": lrat["d6"]["total_rat_hints"],
             },
             "independent_kernels_passed": 6,
             "nanoda_checked_declarations": 130560,
             "kernels": sixk["kernels"],
         },
         "gl4f2_cnot_optimality": {
-            "group_order": cnot["gl4f2_group_order"],
-            "optimal_cnot_count": cnot["optimal_cnot_count"],
+            "group_order": cnot["group_order"],
+            "optimal_cnot_count": cnot["exact_min_cnot_count"],
             "optimal_gates": cnot["optimal_7cnot_gates"],
-            "depth_distribution": cnot["depth_distribution"],
+            "depth_distribution": cnot["gl4f2_layer_counts"],
             "ball3_identity_size": cnot["meet_in_the_middle_certificate"]["ball3_identity_size"],
             "ball3_target_size": cnot["meet_in_the_middle_certificate"]["ball3_target_size"],
             "intersection_size": 0,
@@ -100,7 +100,7 @@ def build_canonical_data() -> dict:
                 "max_abs_err_vs_analytic": esh["max_abs_err_vs_analytic"],
                 "max_abs_err_vs_qgtl_c11": esh["max_abs_err_vs_qgtl_c11"],
             },
-            "moonlab_wasm_optimal_7cnot": moon["optimal_7cnot_replay"]["ame44_choi_cuts_bits"],
+            "moonlab_wasm_optimal_7cnot": moon["test_2c_optimal_7cnot_8qubit_ame44_choi"]["tier4_ybe_cs4_12_optimal_7cnot"],
             "qgtl_2d_max_metric_err": qgt["qgtl_geometry"]["family_2b_2d_braiding_local_phase"]["max_abs_metric_err"],
             "qgtl_2d_max_berry_curvature": qgt["qgtl_geometry"]["family_2b_2d_braiding_local_phase"]["max_abs_berry_curvature"],
         },

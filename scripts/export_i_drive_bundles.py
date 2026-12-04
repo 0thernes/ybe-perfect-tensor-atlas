@@ -266,9 +266,9 @@ def export_xlsx(data: dict, out_path: Path) -> None:
         s2.append([c["cid"], c["name"], c["equation"], c["description"]])
     sheets.append(("20 Cycle-Set Classes", s2))
 
-    s3 = [["WID", "Label", "Order d", "Collision K", "e_p Num", "e_p Den", "Sat Mask (20-bit)"]]
+    s3 = [["WID", "Name", "Order d", "Collision K", "e_p Num", "e_p Den", "Sat Mask (20-bit)"]]
     for w in data["witnesses"]:
-        s3.append([w["wid"], w["label"], w["d"], w["K"], w["ep_num"], w["ep_den"], w["sat_mask_20"]])
+        s3.append([w["wid"], w["name"], w["d"], w["K"], w["ep_num"], w["ep_den"], w["sat_mask_20"]])
     sheets.append(("14 Finite Witnesses", s3))
 
     s4 = [["CNOT Depth", "GL_4(F_2) Matrix Count"]]

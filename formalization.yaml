@@ -1,32 +1,106 @@
-schema_version: 1
-name: ybe-perfect-tensor-atlas
-version: 1.2.0
-author: Alexander Stephen Donahue
-orcid: 0009-0006-8168-9648
-lean_toolchain: leanprover/lean4:v4.35.0
-mathlib: false
-permitted_axioms:
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+version: v0.4
+release_version: 1.2.0
+project:
+  name: Yang-Baxter Perfect Tensors, Artin-Schreier and SL_4(Z) Braiding Rigidity, 42,437 Irreducible
+    Pure-RUP No-Go Theorems, Global 7-CNOT Optimality, and a 25,600-Theorem Cycle-Set Equational Atlas
+  description: Zero-Mathlib, 100% zero-Classical.choice Lean 4.35.0 six-kernel formalization (69,226 theorems
+    including 42,437 strictly irreducible pure-RUP LRAT no-go theorems at d=3,5,6 and a 100%-closed 160x160
+    = 25,600-theorem Cycle-Set Equational Atlas) proving universal dual-unitarity of finite non-degenerate
+    set-theoretic YBE solutions, exact collision-energy bounds, Artin-Schreier and unimodular SL_4(Z)
+    infinite AME(4,n^2) perfect-tensor families, and globally optimal 7-CNOT synthesis over all 20,160
+    matrices of GL_4(F_2), corroborated by C11, x86-64 ASM, C++20, Safe Rust, Zig, Eshkol LLVM, and Moonlab
+    WASM.
+  authors:
+  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
+  responsible_maintainers:
+  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.QA
+  - quant-ph
+  - math.CO
+  - cs.LO
+  msc2020:
+  - 16T25
+  - 81P40
+  - 05B15
+  - 03B35
+sources:
+- title: Yang-Baxter Perfect Tensors, 42,437 Irreducible LRAT No-Go Theorems, Global 7-CNOT Optimality,
+    and a 25,600-Theorem Cycle-Set Equational Atlas
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/ybe-perfect-tensor-atlas
+  type: original-proof
+  relationship: formalizes
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
+- title: A decomposition theorem for square-free unitary solutions of the quantum Yang-Baxter equation
+  authors:
+  - Wolfgang Rump
+  id: https://doi.org/10.1016/j.aim.2004.03.019
+  type: article
+  relationship: background
+  note: Cycle-set bijection framework formalized constructively without Classical.choice.
+status:
+  scope: 69,226 zero-Mathlib, zero-Classical.choice Lean 4.35.0 theorems verified across 6 independent
+    kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin). Claims 0/1,900
+    external grand mega-atlas problems retired.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
   - propext
   - Quot.sound
-forbidden_axioms:
+automation:
+  methods:
+  - method: manual
+    notes: Alexander Stephen Donahue directed problem formulation, frontier exploration, verification
+      standards (Build Standard v1.2.0), falsification audits, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, six-kernel verification, polyglot
+      differential oracles, and AMS-LaTeX drafting under human direction.
+review:
+  status: self-assessed
+  notes: Independent research preprint (not externally peer reviewed). Verified locally across 6 independent
+    Lean 4.35.0 kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin) with
+    live negative tamper gates and independent compiled polyglot oracles.
+legacy_metadata:
+  schema_version: 1
+  name: ybe-perfect-tensor-atlas
+  version: 1.2.0
+  author: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  lean_toolchain: leanprover/lean4:v4.35.0
+  mathlib: false
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  forbidden_axioms:
   - sorryAx
   - Classical.choice
   - Lean.ofReduceBool
   - Lean.trustCompiler
-palomar_config: lean/comparator.json
-palomar_targets: 25
-verify_axioms_script: lean/VerifyAxioms.lean
-audited_declarations: 70
-atomic_atlas_theorems: 25600
-atlas_positive_implications: 6400
-atlas_negative_refutations: 19200
-atlas_undecided_pairs: 0
-irreducible_lrat_theorems: 42437
-irreducible_lrat_d3: 112
-irreducible_lrat_d5: 7733
-irreducible_lrat_d6: 34592
-irreducible_lrat_rat_hints: 0
-combined_atomic_theorems: 68037
-optimal_cnot_count_gl4f2: 7
-witness_zoo_size: 14
-canonical_fnv1a_64: 0a294da7a02a5110
+  palomar_config: lean/comparator.json
+  palomar_targets: 25
+  verify_axioms_script: lean/VerifyAxioms.lean
+  audited_declarations: 70
+  atomic_atlas_theorems: 25600
+  atlas_positive_implications: 6400
+  atlas_negative_refutations: 19200
+  atlas_undecided_pairs: 0
+  irreducible_lrat_theorems: 42437
+  irreducible_lrat_d3: 112
+  irreducible_lrat_d5: 7733
+  irreducible_lrat_d6: 34592
+  irreducible_lrat_rat_hints: 0
+  combined_atomic_theorems: 68037
+  optimal_cnot_count_gl4f2: 7
+  witness_zoo_size: 14
+  canonical_fnv1a_64: 0a294da7a02a5110

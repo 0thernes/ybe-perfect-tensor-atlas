@@ -1,0 +1,93 @@
+{
+  "repo": "ybe-perfect-tensor-atlas",
+  "version": "v1.2.0",
+  "generated_utc": "2026-12-04T23:29:18Z",
+  "manifest_entries": 254,
+  "artifacts": {
+    "MANIFEST.sha256": {
+      "path": "MANIFEST.sha256",
+      "sha256": "9a2988fed146906a8fbb2d8e536997f003efde723172ea162fcf82901186c801",
+      "size_bytes": 24145,
+      "rfc3161": {
+        "file": "dist/provenance/MANIFEST.sha256.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/MANIFEST.sha256.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "Donahue_2026_ybe_perfect_tensor_atlas.pdf": {
+      "path": "dist/Donahue_2026_ybe_perfect_tensor_atlas.pdf",
+      "sha256": "2aaee012eaff929a9ba6c64c33add12c61a4a6572ff7af296ce5e17ffd5b6621",
+      "size_bytes": 446610,
+      "rfc3161": {
+        "file": "dist/provenance/Donahue_2026_ybe_perfect_tensor_atlas.pdf.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/Donahue_2026_ybe_perfect_tensor_atlas.pdf.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "arxiv_submission.tar.gz": {
+      "path": "dist/arxiv_submission.tar.gz",
+      "sha256": "30e2c1035a1873147a439e6ae3088ca9bb2c8de7662f3ae72d31dd8be3e34f18",
+      "size_bytes": 201473,
+      "rfc3161": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "CHECKSUMS.sha256": {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "56b7e76e814fffc7d65c1778e9a33eee784ab90b63bc4ed9c8b368e8aa15825a",
+      "size_bytes": 1954,
+      "rfc3161": {
+        "file": "dist/provenance/CHECKSUMS.sha256.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/CHECKSUMS.sha256.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    }
+  },
+  "all_passed": true
+}

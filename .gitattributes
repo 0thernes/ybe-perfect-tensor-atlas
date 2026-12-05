@@ -4,3 +4,11 @@
 *.png binary
 *.wasm binary
 *.tar.gz binary
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+*.lean text eol=lf
+*.html text eol=lf

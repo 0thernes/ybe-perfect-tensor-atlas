@@ -97,6 +97,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Compile paper/main.tex with zero warnings and verify clean-room arXiv tarball
         run: |
+          mkdir -p paper/build
           (cd paper && tectonic -X compile main.tex --outdir build --keep-intermediates --keep-logs)
           ! (grep -E "Warning|Overfull|Underfull|Undefined|Error" paper/build/main.log | grep -v "Package: infwarerr")
           TMP=$(mktemp -d)

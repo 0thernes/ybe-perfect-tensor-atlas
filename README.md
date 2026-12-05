@@ -140,6 +140,10 @@ Every single declaration below was generated verbatim by `lake env lean VerifyAx
 'YbeAtlas.NoGoD5.s_0' depends on axioms: [propext]
 'YbeAtlas.NoGoD5.s_7732' depends on axioms: [propext]
 'YbeAtlas.NoGoD6.Case12.s_3556' depends on axioms: [propext]
+'YbeAtlas.OQP35Bridge.no_circulant_f4_graph_ame_8_4' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.OQP35Bridge.no_circulant_f3_graph_ame_11_3' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.OQP35Bridge.positive_control_circulant_f4_ame_6_4' depends on axioms: [propext, Quot.sound]
+'YbeAtlas.OQP35Bridge.oqp35_ame84_requires_noncirculant_ansatz' depends on axioms: [propext, Quot.sound]
 ```
 <!-- END_VERBATIM_AXIOMS -->
 

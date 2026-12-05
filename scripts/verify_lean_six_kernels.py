@@ -161,7 +161,7 @@ def main() -> int:
         for ln in out_ax.splitlines()
         if "depends on axioms:" in ln or "does not depend on any axioms" in ln
     ]
-    assert len(ax_lines) == 70, f"Expected 70 audited declarations, got {len(ax_lines)}"
+    assert len(ax_lines) == 74, f"Expected 74 audited declarations, got {len(ax_lines)}"
     (RESULTS_DIR / "lean_axioms_verbatim.txt").write_text(
         out_ax.replace("\r\n", "\n"), encoding="utf-8", newline="\n"
     )

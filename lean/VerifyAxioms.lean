@@ -100,3 +100,9 @@ ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, ZERO custom
 #print axioms YbeAtlas.NoGoD5.s_0
 #print axioms YbeAtlas.NoGoD5.s_7732
 #print axioms YbeAtlas.NoGoD6.Case12.s_3556
+
+-- 4 Sovereign Upstream Bridge Theorems (Open Quantum Problem 35: AME(8,4), AME(11,3), AME(6,4))
+#print axioms YbeAtlas.OQP35Bridge.no_circulant_f4_graph_ame_8_4
+#print axioms YbeAtlas.OQP35Bridge.no_circulant_f3_graph_ame_11_3
+#print axioms YbeAtlas.OQP35Bridge.positive_control_circulant_f4_ame_6_4
+#print axioms YbeAtlas.OQP35Bridge.oqp35_ame84_requires_noncirculant_ansatz

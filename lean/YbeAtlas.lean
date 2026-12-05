@@ -15,6 +15,7 @@ public import YbeAtlas.NoGoD6
 public import YbeAtlas.CnotOptimal
 public import YbeAtlas.NonVacuity
 public import YbeAtlas.AdversarialTests
+public import YbeAtlas.OQP35Bridge
 
 /-!
 # YbeAtlas — Master Root Library (v1.1.0)
